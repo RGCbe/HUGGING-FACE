@@ -2,7 +2,7 @@
  {
   "name": "p01",
   "prompt": "a small roadside tea stall with its metal shutter closed, a long queue of many hunters in armor waiting in front of it, crowd, city street, soft morning light, a giant glowing blue portal far away in the sky",
-  "seed": 7,
+  "seed": 41,
   "w": 1216,
   "h": 832,
   "negative": "empty street, solo, sword",
@@ -51,7 +51,7 @@
  {
   "name": "p03",
   "prompt": "duo, 1boy, 1girl, an old grandmother with deep wrinkles and grey hair in a bun in a white sari, and a dark-skinned young man with short messy black hair in a white kurta with a red sash, crouching side by side at a small clay stove, two small steel pots on the fire, tiny courtyard, morning sunlight, steam, from the side",
-  "seed": 7,
+  "seed": 23,
   "w": 1216,
   "h": 832,
   "negative": "solo, grey-haired boy, night, lantern",
@@ -63,12 +63,12 @@
   "bubbles": [
    {
     "text": "Two pots, beta. Two recipes.",
-    "x": 0.76,
-    "y": 0.12,
-    "w": 0.3,
+    "x": 0.17,
+    "y": 0.09,
+    "w": 0.28,
     "to": [
-     0.64,
-     0.38
+     0.3,
+     0.19
     ]
    }
   ]
@@ -76,7 +76,7 @@
  {
   "name": "p04",
   "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, close-up, face focus, serious, index finger raised, steam, daytime, soft morning light",
-  "seed": 7,
+  "seed": 23,
   "w": 1024,
   "h": 1024,
   "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern, walking stick",
@@ -120,7 +120,7 @@
  {
   "name": "p06",
   "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, holding up a single tiny green cardamom pod between two fingers, gentle smile, daytime, soft morning light, upper body",
-  "seed": 7,
+  "seed": 11,
   "w": 1024,
   "h": 1024,
   "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern, leaf, walking stick",
@@ -289,7 +289,7 @@
  {
   "name": "p13",
   "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, upper body, kind smile, daytime, warm morning light, plain courtyard wall",
-  "seed": 7,
+  "seed": 11,
   "w": 1024,
   "h": 1024,
   "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern",
@@ -312,7 +312,7 @@
  {
   "name": "p14",
   "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, close-up, face focus, wise smile, index finger touching her ear, daytime, soft light",
-  "seed": 7,
+  "seed": 23,
   "w": 1024,
   "h": 1024,
   "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern, walking stick",
@@ -335,7 +335,7 @@
  {
   "name": "p15",
   "prompt": "1boy, male focus, solo, young man, dark-skinned male, dark skin, brown skin, short black hair, messy hair, brown eyes, white kurta, red sash, red string bracelet, both eyes closed, calm, stirring a steel pot with a ladle, soft steam swirling, faint warm glow, quiet, peaceful, upper body",
-  "seed": 7,
+  "seed": 11,
   "w": 1216,
   "h": 832,
   "negative": "wink, one eye closed",
@@ -364,19 +364,19 @@
  {
   "name": "p16",
   "prompt": "close-up of a dark-skinned young man's hands pouring tea from a steel pot into a small steel cup on a wooden table, a long thin stream of tea, steam, warm light, gentle, red string bracelet",
-  "seed": 7,
+  "seed": 23,
   "w": 1024,
   "h": 1024,
   "negative": "big pot, cauldron, pale skin",
   "bubbles": [
    {
     "text": "For you, Viktor. Less sugar.",
-    "x": 0.24,
+    "x": 0.76,
     "y": 0.12,
     "w": 0.3,
     "to": [
-     0.42,
-     0.24
+     0.5,
+     0.22
     ]
    }
   ]
@@ -402,7 +402,7 @@
  {
   "name": "p18",
   "prompt": "1boy, male focus, solo, adult, tall, blonde hair, short hair, slicked back hair, blue eyes, silver armor, black cape, looking down at his own open palms, soft blue glow in his hands, amazed, teary eyes, closed mouth, moved, upper body",
-  "seed": 7,
+  "seed": 23,
   "w": 1024,
   "h": 1024,
   "negative": "shouting, open mouth, angry, white fire, extra hands",
@@ -478,7 +478,7 @@
  {
   "name": "p21",
   "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, upper body, grinning, thumbs up, wink, playful, plain wall, daytime",
-  "seed": 7,
+  "seed": 11,
   "w": 1024,
   "h": 1024,
   "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern, walking stick",
@@ -500,7 +500,7 @@
  {
   "name": "p22",
   "prompt": "1boy, a dark-skinned young man with short messy black hair in a white kurta with a red sash, lifting the metal shutter of a small tea stall with both hands, smiling, a long queue of hunters in armor cheering in front of the stall, street, bright noon sunlight, wide shot",
-  "seed": 7,
+  "seed": 23,
   "w": 1216,
   "h": 832,
   "negative": "corridor, hallway, empty street",
@@ -516,8 +516,8 @@
     "y": 0.12,
     "w": 0.34,
     "to": [
-     0.4,
-     0.34
+     0.48,
+     0.52
     ],
     "size": 24
    }
@@ -556,7 +556,7 @@
  {
   "name": "p24",
   "prompt": "many happy hunters without helmets, faces visible, laughing, each holding a small steel cup of tea, each cup glowing a different colour, red glow, blue glow, green glow, purple glow, in front of a small tea stall, busy street, crowd, bright noon",
-  "seed": 7,
+  "seed": 23,
   "w": 1216,
   "h": 832,
   "negative": "helmet, marching, army, dark knight, sunset, night",
@@ -569,7 +569,7 @@
  {
   "name": "p25",
   "prompt": "scenery, night, a very tall dark glass skyscraper towering over a glowing city, red lights at its top, ominous, low angle",
-  "seed": 7,
+  "seed": 23,
   "w": 832,
   "h": 1216,
   "negative": "logo, sign, emblem, flame symbol",
