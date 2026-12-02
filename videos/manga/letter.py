@@ -61,6 +61,7 @@ def bubble(img, b, box):
         inner = [(cx + (bx - cx) * 0.9, cy + (by - cy) * 0.9) for bx, by in base]
         draw.polygon([inner[0], (tx - (tx - cx) * 0.06, ty - (ty - cy) * 0.06), inner[1]], fill="white")
     text_block(draw, lines, font, cx, cy - th / 2, "black")
+    return cy - ry - 3, cy + ry + 3  # the rows it covers (the tail may cross a slice join; the words must not)
 
 
 def narration(img, n, top):
@@ -104,6 +105,7 @@ def status(img, s, box):
     for line in lines:
         d.text((left + 24, y), line, font=font, fill="white")
         y += font.size * 1.25
+    return top - 16, top + h + 16  # with the glow
 
 
 def card(text, h):
@@ -123,7 +125,28 @@ def sfx(img, s, box):
     ImageDraw.Draw(layer).text((20, 10), s["text"], font=font, fill=s.get("color", "#ffd43b"), stroke_width=7, stroke_fill="black")
     layer = layer.rotate(s.get("rotate", 8), expand=True, resample=Image.BICUBIC)
     left = min(max(x0 + s["x"] * pw - layer.width / 2, x0), x0 + pw - layer.width)
-    img.alpha_composite(layer, (int(left), int(y0 + s["y"] * ph - layer.height / 2)))
+    top = int(y0 + s["y"] * ph - layer.height / 2)
+    img.alpha_composite(layer, (int(left), top))
+    box = layer.getchannel("A").getbbox()  # the drawn letters, not the rotated layer's empty corners
+    return top + box[1], top + box[3]
+
+
+def slice_tops(height, words, size=1280, pad=6):
+    """Where each upload slice starts. A slice is 1280 px tall unless that join would cut through lettering (a
+    bubble, caption box, status window or sound word, given as rows in `words`); then the slice ends just above it.
+    WEBTOON takes shorter slices. With no lettering on a join the slices are the plain 1280 px cuts."""
+    tops = [0]
+    while height - tops[-1] > size:
+        end = tops[-1] + size
+        hit = True
+        while hit:
+            hit = [a for a, b in words if a - pad < end < b + pad]
+            if hit:
+                end = int(min(hit)) - pad
+        if end <= tops[-1] + size // 2:  # lettering taller than half a slice: cut at 1280 after all
+            end = tops[-1] + size
+        tops.append(end)
+    return tops
 
 
 def build(script, out_dir, img_dir=None):
@@ -148,25 +171,28 @@ def build(script, out_dir, img_dir=None):
         strip.paste(im, (0, y))
         boxes.append((0, y, W, im.height))
         y += im.height
+    words = []  # the rows that hold lettering, so that no slice join cuts through it
     for p, box in zip(script, boxes):
         top = box[1] - boxes_h(p.get("before", []))
         for n in p.get("before", []):  # narration in the gap above the panel, ending 20 px above it
-            top += narration(strip, n, top) + 20
+            h = narration(strip, n, top)
+            words.append((top, top + h))
+            top += h + 20
         bottom = box[1] + box[3] + 20
         for n in p.get("after", []):  # and in the gap below it
-            bottom += narration(strip, n, bottom) + 20
-        for s in p.get("status", []):
-            status(strip, s, box)
-        for b in p.get("bubbles", []):
-            bubble(strip, b, box)
-        for s in p.get("sfx", []):
-            sfx(strip, s, box)
+            h = narration(strip, n, bottom)
+            words.append((bottom, bottom + h))
+            bottom += h + 20
+        words += [status(strip, s, box) for s in p.get("status", [])]
+        words += [bubble(strip, b, box) for b in p.get("bubbles", [])]
+        words += [sfx(strip, s, box) for s in p.get("sfx", [])]
     strip = strip.convert("RGB")
     os.makedirs(out_dir, exist_ok=True)
     strip.save(os.path.join(out_dir, "strip.png"))
     # WEBTOON CANVAS takes images up to 800 x 1280 px: cut the strip into slices in reading order
-    for k, top in enumerate(range(0, strip.height, 1280), 1):
-        strip.crop((0, top, W, min(strip.height, top + 1280))).save(os.path.join(out_dir, f"slice_{k:02d}.jpg"), quality=92)
+    tops = slice_tops(strip.height, words)
+    for k, (top, end) in enumerate(zip(tops, tops[1:] + [strip.height]), 1):
+        strip.crop((0, top, W, end)).save(os.path.join(out_dir, f"slice_{k:02d}.jpg"), quality=92)
     json.dump([{"img": p.get("img") or p.get("name"), "top": b[1], "height": b[3]} for p, b in zip(script, boxes)],
               open(os.path.join(out_dir, "panels.json"), "w"), indent=1)
     return strip

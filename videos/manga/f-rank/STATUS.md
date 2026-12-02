@@ -61,7 +61,7 @@ See `videos/manga/LOCAL_SETUP.md`.
 |---|---|---|
 | 3, "Not For Sale" | `ep03/upload/` (14 Nov) | ready; whether it is posted is not recorded here |
 | 4, "The Night Shift" | `ep04/upload/`, 22 slices (21 Nov) | ready; whether it is posted is not recorded here |
-| 5, "The Second Recipe" | `ep05/upload/` (being made) | drawn, checked twice, final check running |
+| 5, "The Second Recipe" | `ep05/upload/`, 21 slices (2 Dec) | ready; waiting for the owner's OK before he posts it |
 
 ### Episode 5 ("The Second Recipe")
 - Story: Paati teaches Arjun the second recipe. The first recipe spends his own life; the second wakes the drinker's
@@ -77,9 +77,19 @@ See `videos/manga/LOCAL_SETUP.md`.
   3. `python3 f-rank/ep05/make_photo_panel.py` makes p27, the old photograph.
   4. `python3 f-rank/ep05/finish_panels.py` adds p18's glow and crops p04, p12, p14 and p21.
   5. `python3 letter.py f-rank/ep05/episode.json f-rank/ep05/out/img f-rank/ep05/out/webtoon`
+  6. `python3 f-rank/ep05/make_pack.py p24 0.72 0.45` writes `ep05/upload/`.
 - Checks: `ep05/review_panels.json` (checker card 08).
   - Round 1 failed 10 panels and round 2 failed 3. All were fixed on 2 Dec.
-  - p01 now shows the stall empty and cold, because no take drew a padlocked shutter.
+  - Round 3 passed p18 and accepted p01 and p24 as minor. p01 shows the stall empty and cold, because no take drew
+    a padlocked shutter. p24's hunters share faces.
+  - Its one fault left was a line of p14's bubble cut by a slice join. Fixed in `letter.py` for every episode:
+    - a slice now ends just above any lettering a 1280 px cut would go through;
+    - WEBTOON accepts shorter slices;
+    - with no lettering on a join, the slices are the same as before.
+- Older packs: re-lettering Episode 4 with the new `letter.py` shows two small cuts in its existing pack.
+  - the bottom of "THWACK!" at the slice_08/09 join;
+  - the top edge of the "Just a tea seller" bubble at the slice_18/19 join (the words are clear).
+  - WEBTOON shows slices joined with no gap, so readers are unlikely to notice. Left as is.
 - The panel pictures are not in git (`out/` is ignored). The upload pack's slices and thumbnails are, as for the
   earlier episodes.
 - The GPU Space `Rggroups/manga-panels` is restarted only to draw and is paused again after each round, on the
