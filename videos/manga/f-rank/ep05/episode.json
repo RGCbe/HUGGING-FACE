@@ -1,11 +1,11 @@
 [
  {
   "name": "p01",
-  "prompt": "a small roadside tea stall with its metal shutter closed, a long queue of many hunters in armor waiting in front of it, crowd, city street, soft morning light, a giant glowing blue portal far away in the sky",
-  "seed": 41,
+  "prompt": "no humans, scenery, close-up of a small roadside tea stall closed for the day, grey metal rolling shutter pulled all the way down, a big padlock on the shutter, small steel cups stacked upside down on a wooden counter, a cold clay stove, street, soft morning light",
+  "seed": 31,
   "w": 1216,
   "h": 832,
-  "negative": "empty street, solo, sword",
+  "negative": "people, 1boy, 1girl, crowd, portal, vortex, door in wall, sign, text, signboard, night, lantern",
   "before": [
    {
     "text": "The next morning."
@@ -89,7 +89,7 @@
     "y": 0.12,
     "w": 0.38,
     "to": [
-     0.45,
+     0.39,
      0.2
     ],
     "size": 22
@@ -134,7 +134,7 @@
     "w": 0.38,
     "to": [
      0.45,
-     0.3
+     0.14
     ],
     "size": 22
    }
@@ -325,7 +325,7 @@
     "y": 0.12,
     "w": 0.36,
     "to": [
-     0.45,
+     0.4,
      0.2
     ],
     "size": 22
@@ -353,8 +353,8 @@
     "y": 0.2,
     "w": 0.36,
     "to": [
-     0.6,
-     0.4
+     0.56,
+     0.5
     ],
     "kind": "thought",
     "size": 22
@@ -416,7 +416,7 @@
     "w": 0.3,
     "to": [
      0.42,
-     0.3
+     0.15
     ]
    },
    {
@@ -491,8 +491,8 @@
     "y": 0.12,
     "w": 0.32,
     "to": [
-     0.58,
-     0.3
+     0.55,
+     0.18
     ]
    }
   ]
@@ -520,6 +520,17 @@
      0.52
     ],
     "size": 24
+   },
+   {
+    "text": "FINALLY!!",
+    "x": 0.86,
+    "y": 0.34,
+    "w": 0.18,
+    "to": [
+     1.0,
+     0.55
+    ],
+    "size": 26
    }
   ]
  },
@@ -542,12 +553,12 @@
    },
    {
     "text": "Ten rupees a glass.",
-    "x": 0.76,
-    "y": 0.6,
+    "x": 0.8,
+    "y": 0.88,
     "w": 0.28,
     "to": [
-     0.96,
-     0.72
+     0.98,
+     0.8
     ],
     "size": 24
    }
@@ -555,11 +566,13 @@
  },
  {
   "name": "p24",
-  "prompt": "many happy hunters without helmets, faces visible, laughing, each holding a small steel cup of tea, each cup glowing a different colour, red glow, blue glow, green glow, purple glow, in front of a small tea stall, busy street, crowd, bright noon",
-  "seed": 23,
+  "prompt": "many happy hunters in fantasy and leather armor without helmets, swords on their backs, laughing, each holding a small steel cup, each person with a soft aura of a different colour, red aura, blue aura, green aura, purple aura, in front of a small tea stall, crowd, noon",
+  "seed": 29,
   "w": 1216,
   "h": 832,
-  "negative": "helmet, marching, army, dark knight, sunset, night",
+  "negative": "school uniform, sailor collar, mask, neon, signboard, text, kanji, creature, monster, night, helmet",
+  "ref": "out/img/p02.png",
+  "ref_scale": 0.35,
   "after": [
    {
     "text": "Every glass glowed a different colour. Their own."
@@ -648,8 +661,8 @@
   "sfx": [
    {
     "text": "KRRRK",
-    "x": 0.8,
-    "y": 0.14,
+    "x": 0.84,
+    "y": 0.48,
     "size": 110,
     "rotate": 8,
     "color": "#ff5a4f"
@@ -665,7 +678,8 @@
      "Gate Break in 7 days."
     ]
    }
-  ]
+  ],
+  "gap": 120
  },
  {
   "name": "end",
