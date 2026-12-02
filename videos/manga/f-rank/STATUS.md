@@ -54,3 +54,33 @@ A fresh container needs the voice tools for the listening check:
 
 ### Working on the owner's computer
 See `videos/manga/LOCAL_SETUP.md`.
+
+## Update 2 Dec 2026: the webtoon episodes
+
+| Episode | Upload pack | State |
+|---|---|---|
+| 3, "Not For Sale" | `ep03/upload/` (14 Nov) | ready; whether it is posted is not recorded here |
+| 4, "The Night Shift" | `ep04/upload/`, 22 slices (21 Nov) | ready; whether it is posted is not recorded here |
+| 5, "The Second Recipe" | `ep05/upload/` (being made) | drawn, checked twice, final check running |
+
+### Episode 5 ("The Second Recipe")
+- Story: Paati teaches Arjun the second recipe. The first recipe spends his own life; the second wakes the drinker's
+  own power.
+  - Viktor feels his own power for the first time.
+  - The Red Lotus boss holds an old photograph of the young Kettle Queen with a little girl.
+  - The Gate's eye starts counting: "Gate Break in 7 days".
+- Script and lettering: `ep05/make_episode.py` writes `ep05/episode.json` (29 panels).
+- Making it, in order (from `videos/manga`):
+  1. `python3 draw.py f-rank/ep05/episode.json f-rank/ep05/out/img`
+  2. The redraws: `takes.json`, `takes2.json` and `takes3.json` go into `out/takes/`. The chosen seed is written into
+     each panel, and the chosen take is copied to `out/img/`.
+  3. `python3 f-rank/ep05/make_photo_panel.py` makes p27, the old photograph.
+  4. `python3 f-rank/ep05/finish_panels.py` adds p18's glow and crops p04, p12, p14 and p21.
+  5. `python3 letter.py f-rank/ep05/episode.json f-rank/ep05/out/img f-rank/ep05/out/webtoon`
+- Checks: `ep05/review_panels.json` (checker card 08).
+  - Round 1 failed 10 panels and round 2 failed 3. All were fixed on 2 Dec.
+  - p01 now shows the stall empty and cold, because no take drew a padlocked shutter.
+- The panel pictures are not in git (`out/` is ignored). The upload pack's slices and thumbnails are, as for the
+  earlier episodes.
+- The GPU Space `Rggroups/manga-panels` is restarted only to draw and is paused again after each round, on the
+  free daily time only.
