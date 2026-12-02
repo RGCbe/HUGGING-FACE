@@ -1,0 +1,300 @@
+[
+ {
+  "id": "p01",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "No queue: one lone girl with a sword walks an empty street. The story needs a line of hunters waiting at the closed stall.",
+   "No tea stall can be picked out: only generic shuttered shops.",
+   "Two glowing blue swirl 'portal screens' on the shop walls; the far portal is a floating blue tornado or island."
+  ],
+  "fix": "Redraw with 3 takes (seeds 11, 23, 41). Drop 'scenery' (it pushes people out of the frame). Prompt: 'wide shot, morning, a small roadside tea stall with its metal rolling shutter pulled down and closed, a long queue of many hunters in armor standing in a line in front of the closed stall, waiting, crowd, different faces, a giant glowing blue portal in the sky far away, soft morning light'. Pick the take with a clear shutter and a clear line."
+ },
+ {
+  "id": "p02",
+  "ok": true,
+  "problems": [],
+  "notes": "Four hunters in a line, sweatdrops, and the leftmost holds the steel cup. The right bubble sits on the woman's hair, not her face. Both tails point at the right people."
+ },
+ {
+  "id": "p03",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "Paati is MISSING: only Arjun is drawn, and his hair is half grey because her grey hair bled into him.",
+   "One pot, not two side by side.",
+   "A dark, night-looking cellar instead of a morning courtyard.",
+   "Lettering: 'Two pots, beta. Two recipes.' is Paati's line, but its tail points at Arjun (wrong speaker)."
+  ],
+  "fix": "Root cause: the ARJUN tag string begins '1boy, male focus, solo', which forces one person. For p03, do not use ARJUN. Prompt: 'duo, 1boy, 1girl, an old grandmother with deep wrinkles and grey hair in a bun in a white cotton sari, and a dark-skinned young man with short black hair in a white kurta and red sash, crouching side by side at a small clay stove, two small steel pots side by side on the fire, steam, tiny outdoor courtyard behind a tea stall, morning sunlight, from the side'. No ref. Make 3 takes (seeds 11, 23, 41). After the redraw, point the bubble's tail at Paati's head."
+ },
+ {
+  "id": "p04",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "Bare skin of her leg shows at the bottom centre below the sari hem (series rule: no bare legs or knees).",
+   "Two sticks: a thin diagonal one and the thick walking stick cross in her hands.",
+   "Two ghostly old faces in the background on the left (copied from the old man in the ref).",
+   "Not a face close-up and no raised finger. Night lanterns, but the scene is morning.",
+   "Lettering: the bubble's tail tip lands on her eye."
+  ],
+  "fix": "Redraw, new seed (11). Prompt: PAATI without 'wooden walking stick', plus 'close-up, portrait, face focus, serious, index finger raised, holding up one finger, steam, plain warm background, daytime, morning sunlight'. Use a cleaner Paati reference: crop ep03/out/img/p29.png to her head and shoulders (no lanterns, no old man in the shop) and use that as ref, or keep PAATI_REF at ref_scale 0.4. Add 'daytime, morning sunlight' to the prompt. Move the tail tip to her hair, to (0.42, 0.2)."
+ },
+ {
+  "id": "p05",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Lettering: the tail tip of 'And the second one?' lands on his left eye.",
+   "His skin is a little lighter than on the sheet (still reads as Arjun)."
+  ],
+  "fix": "Lettering only: set the tail 'to' to (0.6, 0.16), the top of his hair. No redraw needed."
+ },
+ {
+  "id": "p06",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "She holds a big green leaf, not a small cardamom pod between two fingers.",
+   "Few wrinkles: she reads about 60, younger than in p04 or the ref.",
+   "The forked stick on the right does not line up with the stick in her hand (it could read as a second stick).",
+   "Night lanterns in a morning scene. The tail tip touches the edge of her face."
+  ],
+  "fix": "Optional redraw, seed 11: add 'deep wrinkles, very old, tiny green cardamom pod held between thumb and index finger, daytime' and drop 'wooden walking stick'. Use a cleaner Paati reference: crop ep03/out/img/p29.png to her head and shoulders (no lanterns, no old man in the shop) and use that as ref, or keep PAATI_REF at ref_scale 0.4. Add 'daytime, morning sunlight' to the prompt. Lettering: tail 'to' (0.42, 0.22)."
+ },
+ {
+  "id": "p07",
+  "ok": true,
+  "problems": [],
+  "notes": "Arjun is on model: hand at chin (looked at close up), steaming steel pot, red bracelet. The thought bubble is clear of his face."
+ },
+ {
+  "id": "p08",
+  "ok": true,
+  "problems": [],
+  "notes": "Arjun panicking, white foam spilling over, red sash, bracelet and black pants. Both hands are on the pot handles. 'BLUB BLUB BLUB' sits in empty space."
+ },
+ {
+  "id": "p09",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Viktor holds the whole tray of cups out like a waiter. He does not drink from one cup with the tray beside him.",
+   "No hiccup or puffed cheeks. The tray floats above his gloved hand, which shows about 4 digits.",
+   "Brown leather leggings; his sheet has black."
+  ],
+  "fix": "Optional redraw, seed 11: 'sitting on a small wooden stool, drinking from a small steel cup held in one hand, hiccup, cheeks puffed, sweatdrop, a tray of empty steel cups on a table beside him, black pants'. Lettering is fine."
+ },
+ {
+  "id": "p10",
+  "ok": true,
+  "problems": [],
+  "notes": "Viktor shocked, hair standing up, static bolts, on model. 'bzzt' is on his arm, clear of his face."
+ },
+ {
+  "id": "p11",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "A second braid tail hangs at her right hip. The front braid ends at her chest with a tie, so she has two braids.",
+   "She does not cover her mouth with her hand (she is laughing with her mouth open).",
+   "Lettering: the bubble covers the top of the staff head."
+  ],
+  "fix": "Optional redraw, seed 11: add 'single braid, hand over mouth'. Lettering: move the bubble to the empty upper left (x 0.22, y 0.1, tail 'to' (0.38, 0.2)) so the staff head shows."
+ },
+ {
+  "id": "p12",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Bare thighs and knees show along the bottom: no black pants, so Arjun is off model.",
+   "The kurta cuffs are black with gold edges, like Meera's robe.",
+   "Lettering: the tail tip lands on his eye."
+  ],
+  "fix": "Cheapest fix: crop the bottom 190 px (1024x834) so the legs are gone. Or redraw with seed 11 adding 'black pants, plain white kurta'. Lettering: tail 'to' (0.36, 0.2)."
+ },
+ {
+  "id": "p13",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "Bare shins and calves show from below the knee to her feet. This breaks the series rule (the sari covers her to her feet), and it is clearly visible in the strip.",
+   "Night lantern sky in a morning scene."
+  ],
+  "fix": "Redraw, new seed (11). Avoid the sitting pose that bares her legs: 'upper body, from the chest up, kind smile, warm morning sunlight, daytime', or keep her seated with 'ankle-length white sari covering her legs and feet'. Use a cleaner Paati reference: crop ep03/out/img/p29.png to her head and shoulders (no lanterns, no old man in the shop) and use that as ref, or keep PAATI_REF at ref_scale 0.4. Add 'daytime, morning sunlight' to the prompt. Do not crop: the bare legs fill the lower third."
+ },
+ {
+  "id": "p14",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "Bare shins below the knee again (series rule).",
+   "She touches the corner of her mouth instead of tapping her ear, but the line 'Listen to who you're making it for' needs the ear tap.",
+   "Not a face close-up. Night lanterns.",
+   "Lettering: the tail tip touches her eyebrow."
+  ],
+  "fix": "Redraw, seed 11. Prompt: PAATI without 'wooden walking stick', plus 'close-up, portrait, face focus, wise smile, index finger touching her ear, hand at ear, daytime, soft morning light'. Use a cleaner Paati reference: crop ep03/out/img/p29.png to her head and shoulders (no lanterns, no old man in the shop) and use that as ref, or keep PAATI_REF at ref_scale 0.4. Add 'daytime, morning sunlight' to the prompt. Tail tip to her hair, (0.42, 0.18)."
+ },
+ {
+  "id": "p15",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Only ONE eye is closed, so it reads as a wink, not calm listening with both eyes closed.",
+   "The spoon in his hand is not in the pot, and an odd red ribbon or splash flies off the pot at bottom right.",
+   "Lettering: the thought bubble pokes about 20 px above the panel top into the gutter, almost touching the 'Attempt twenty.' box. Only one tiny thought dot is visible."
+  ],
+  "fix": "Redraw, seed 11: 'both eyes closed, closed eyes, calm, stirring a steel pot with a ladle in the pot, soft steam, faint warm glow'. Lettering: bubble y 0.12 -> 0.2, tail 'to' (0.55, 0.45) so the dot trail shows."
+ },
+ {
+  "id": "p16",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "The tea pours into a big pot, not a small steel cup for Viktor.",
+   "The pouring hand is pale, but Arjun is dark-skinned.",
+   "Lettering: the tail points into the pot instead of toward the speaker (the hand at top right, or off panel)."
+  ],
+  "fix": "Optional redraw, seed 11: 'close-up of a dark-skinned hand with a red string bracelet pouring tea from a steel pot into a small steel cup, long thin stream, steam, warm light'. Lettering: tail 'to' (0.9, 0.06) toward the hand."
+ },
+ {
+  "id": "p17",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "The blue glow is a wisp rising from the mug and his mouth, not a soft glow from his chest. The beat is weak but readable."
+  ],
+  "fix": "Accept, or redraw with seed 11 and 'soft blue glow on his chest, blue aura rising from his body'. 'fwoosh...' placement is fine."
+ },
+ {
+  "id": "p18",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "The energy is WHITE flame swirls, not a soft BLUE glow. Viktor's own blue power is the reveal.",
+   "He shouts angrily with his mouth wide open instead of looking amazed and moved, and he looks to the side, not down at his hands.",
+   "Malformed hands: one is mitten-like, and the lower one is a lump of fused fingers."
+  ],
+  "fix": "Redraw with 3 takes (seeds 11, 23, 41), ref viktor.jpg at 0.45: 'looking down at his own open palms, both palms up, soft blue glow in his hands, blue light, amazed, moved, teary eyes, gentle smile, closed mouth, upper body'. Check that each hand has five fingers."
+ },
+ {
+  "id": "p19",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Her hair reads grey-lavender, not the blue-black of meera_face.jpg, and her skin is lighter than on the sheet.",
+   "The staff head looks like a gold spear blade; the crystal is not visible.",
+   "Lettering: the tail tip lands on her eye, and the bubble covers the top of the staff ring."
+  ],
+  "fix": "Lettering: tail 'to' (0.5, 0.1), her hair. Optional redraw, seed 11: 'blue-black hair, dark skin, staff with a blue crystal', ref meera_face.jpg at 0.55."
+ },
+ {
+  "id": "p20",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Lettering: the tail tip touches the outer corner of his eye. The art is on model."
+  ],
+  "fix": "Lettering only: tail 'to' (0.36, 0.18)."
+ },
+ {
+  "id": "p21",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "A bare knee or shin shows at the bottom edge under the sari (series rule).",
+   "Two background old women both give thumbs up, so they read as Paati clones (the background people come from the ref).",
+   "New round glasses that are not on her sheet. Night lanterns in a morning scene.",
+   "Lettering: the tail tip touches her glasses and cheek."
+  ],
+  "fix": "Redraw, seed 11: PAATI plus 'solo, upper body, grinning, one thumb up, wink, plain wooden wall background, daytime, morning sunlight', no other people. Use a cleaner Paati reference: crop ep03/out/img/p29.png to her head and shoulders (no lanterns, no old man in the shop) and use that as ref, or keep PAATI_REF at ref_scale 0.4. Add 'daytime, morning sunlight' to the prompt. A crop of the bottom 60 px would hide the knee, but the clones and glasses would stay, so redraw."
+ },
+ {
+  "id": "p22",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "Story miss: Arjun walks down a wooden corridor. He lifts no shutter, there is no stall front, no queue of hunters and no noon street. 'Sorry for the wait!' is said to nobody.",
+   "Two different red wrist bands (a string on one wrist, a cuff on the other) and a loose red cord in his hand."
+  ],
+  "fix": "Do not use ARJUN, because its 'solo' tag removes the crowd. Prompt: 'wide shot, from the street, a dark-skinned young man with short black hair in a white kurta and red sash lifting the metal rolling shutter of a small roadside tea stall with both hands, smiling, a long queue of many hunters in armor cheering in front of the stall, crowd, bright noon sunlight'. No ref, or arjun.jpg at 0.25 at most. Make 3 takes (seeds 11, 23, 41)."
+ },
+ {
+  "id": "p23",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Lettering: the tail tip of 'Same price?' lands on his eyebrow. 'Ten rupees a glass.' overlaps the edge of his beard. Its tail leaving the panel to the right for the off-panel Arjun is fine.",
+   "The art is fine: a bearded hunter with a steaming steel cup and a suspicious glare."
+  ],
+  "fix": "Lettering only: 'Same price?' tail 'to' (0.36, 0.16). Move 'Ten rupees a glass.' to x 0.8, y 0.88 with tail 'to' (1.0, 0.96)."
+ },
+ {
+  "id": "p24",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "The colours are there (teal, green, purple, red, blue), but the people are faceless, helmeted dark knights marching like an army. The spiky red-glowing ones read as villains.",
+   "No cups or glasses, no faces, no laughing. The narration 'Every glass glowed a different colour' has no glass to point to.",
+   "Sunset sky, not noon. The rendering is muddier than the other panels."
+  ],
+  "fix": "Redraw with 3 takes (seeds 11, 23, 41): 'wide shot, bright noon sunlight, blue sky, a busy street in front of a small tea stall, many happy hunters without helmets, faces visible, different faces, laughing, each holding a small steel cup of tea, each cup glowing a different colour, red glow, blue glow, green glow, purple glow, white glow, joyful'."
+ },
+ {
+  "id": "p25",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "A red sign with a white flame icon on the building at left reads as a logo or brand mark.",
+   "Seen from high above, not a low angle. The red glow is mid-tower, not at the top. The panel still reads as an ominous Red Lotus Tower at night."
+  ],
+  "fix": "Paint out the flame sign with a small masked local patch (card 22, step 5): fill it with dark windows. A redraw is not needed."
+ },
+ {
+  "id": "p26",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "No wooden box can be seen: her hands are hidden in front of her.",
+   "Her hair is a high top bun (ep04 p19 and the BOSS tags say a low bun). The room looks like a wooden cabin, not a tower office.",
+   "Good: only the back of her head is shown, so her face stays hidden. Red blazer and red earrings match."
+  ],
+  "fix": "Optional redraw, seed 11: 'seen from behind, over the shoulder, a small old wooden box open on the desk in front of her, her hands lifting the lid, low bun, dark office in a skyscraper at night, city lights through the window, red light'. Check that the face stays hidden."
+ },
+ {
+  "id": "p27",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "Not a photograph: a full-colour live scene of a young long-haired woman in white, with her face shown, holding a steel cup beside a kettle and a red lotus plant.",
+   "No sepia, no worn photo edges, no little girl with a red ribbon, no fingers with red nails holding it.",
+   "The narration 'An old photograph.' contradicts the art. A young woman in red light could also be read as the Boss unmasked. The story's main reveal is lost."
+  ],
+  "fix": "Redraw with 3 takes (seeds 11, 23, 41), with the object tags first: 'holding photo, photo (object), close-up of a woman's hand with red nails and a red lotus ring holding an old faded sepia photograph with worn white edges, inside the photo a young woman in a white sari holding a steel tea kettle next to a little girl with a red ribbon holding a small steel cup, dark desk, red light'. If the model still paints a live scene, build it in two parts: draw the photo content alone, give it a sepia tone and a worn border in PIL, and composite it into a drawn 'hand with red nails holding a blank photograph' panel."
+ },
+ {
+  "id": "p28",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "A big red lotus floats over her eyes and most of her mouth, so the 'cold small smile' cannot be read.",
+   "Her hair hangs long and loose (p26 has a bun).",
+   "Good: her face stays hidden in shadow, and the red lips and lotus earring show. Both bubbles are clear of the lips."
+  ],
+  "fix": "Accept, or redraw with seed 11: 'extreme close-up of red lips with a cold small smile, lower face only, the face above the nose in deep shadow, red lotus earring, black hair in a low bun, red light'. No floating flower."
+ },
+ {
+  "id": "p29",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "The pupil is a 4-point star, not a slit. The cracks run over the orb itself, not through the air. No small tea stall far below.",
+   "Good: it matches the Gate eye in ep04 p31, there are no humans, and KRRRK and the [WARNING] box stay clear of the eye."
+  ],
+  "fix": "Accept for this episode. A redraw is optional, and the tea stall below is the only story point missing."
+ },
+ {
+  "summary": "Checker 08 review of F-Rank Ep05 'The Second Recipe', started 28 Nov 2026 and finished 2 Dec 2026. Every one of the 29 panels (p01-p29) was looked at at full size, with close crops of hands, legs, props and crowds. All 21 lettered slices (slice_01-slice_21) were looked at. References compared: ref/arjun.jpg, arjun_face.jpg, viktor.jpg, meera.jpg, meera_face.jpg, ep03/out/img/p29.png (Paati), and ep04 contact sheets p01-p31. characters.json holds only Arjun/Viktor prompts, so Meera, Paati and the Boss were judged against the sheets and the series rules in the brief. RESULT: 4 pass (p02, p07, p08, p10). 10 MAJOR, must be redrawn before upload: p01 (no queue), p03 (Paati missing, Arjun's hair half grey), p04 (bare leg, two sticks, ghost faces), p13 and p14 (bare shins, the sari rule), p18 (white not blue power, angry not moved, malformed hands), p21 (bare knee, Paati clones, glasses), p22 (no shutter, stall or queue), p24 (faceless dark army, no glasses, not noon), p27 (not a photograph: a live young woman with her face shown). 15 MINOR, acceptable with faults or a lettering move: p05, p06, p09, p11, p12, p15, p16, p17, p19, p20, p23, p25, p26, p28, p29. Lettering-only fixes: p05, p20, p23; tail moves in p11, p12, p15, p16, p19. LETTERING: no text is cut off at any slice edge, and every narration and status box is whole. Faults: p03's tail points at Arjun for Paati's line (she is not drawn); p16's tail points into the pot, not at the speaker; p15's thought bubble rises about 20 px above the panel into the gutter, with one visible dot. Tail tips land on eyes or eyebrows in p04, p05, p12, p14, p19, p20 and p23: the 'to' y of 0.3 is eye level in square close-ups, so use about 0.16-0.22. ROOT CAUSES for the maker: (1) the ARJUN tag string contains 'solo' (and 'male focus'), which breaks every multi-person panel (p03, p22). (2) PAATI_REF is a night lantern alley with an old man in the background, which brought night lanterns and ghost old faces into p04, p06, p13, p14 and p21; crop it to Paati alone and add 'daytime'. (3) The PAATI string always adds the walking stick, which doubled it in the p04 close-up. (4) Paati sitting poses bare her legs (p13, p14); prefer upper-body framing. (5) draw.py sends an empty negative prompt to the Space; an optional per-panel 'negative' field (e.g. 'bare legs, knees, barefoot, glasses, extra people') would help with guidance 5, but that is a code change for the maker. After the redraws, re-letter and send only the changed panels and their slices back to the checker. Remakes can break other things (SKILL.md, 26 Nov). Nothing was fixed, redrawn, uploaded or committed by the checker."
+ }
+]

@@ -2,7 +2,7 @@
 
     python draw.py SHOTS.json OUT_DIR
 
-SHOTS.json is a list of {"name", "prompt", "seed"?, "ref"?, "ref_scale"?, "w"?, "h"?, "steps"?}. "ref" is a picture
+SHOTS.json is a list of {"name", "prompt", "seed"?, "ref"?, "ref_scale"?, "w"?, "h"?, "steps"?, "negative"?}. "ref" is a picture
 to copy the character from (a character sheet or an earlier panel), a path relative to SHOTS.json. A panel whose
 OUT_DIR/NAME.png already exists is skipped, so delete one to redraw it. Needs HF_TOKEN; each panel uses about
 5 seconds of the account's daily ZeroGPU time (5 minutes free, 40 with PRO).
@@ -17,6 +17,9 @@ from gradio_client import Client, handle_file
 from huggingface_hub import get_zero_gpu_quota
 
 SPACE = "Rggroups/manga-panels"
+# the Space's own default negative (space/app.py NEGATIVE), kept when a panel adds its own "negative"
+BASE_NEGATIVE = ("lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, "
+                 "worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry")
 
 shots_file, out_dir = sys.argv[1], sys.argv[2]
 base = os.path.dirname(os.path.abspath(shots_file))
@@ -28,7 +31,9 @@ for s in json.load(open(shots_file)):
         continue
     ref = s.get("ref")
     t = time.time()
-    img = client.predict(s["prompt"], "", s.get("seed", 7), s.get("w", 832), s.get("h", 1216), s.get("steps", 28), 5,
+    # an optional per-panel "negative" is added to the Space's default negative (which an empty one keeps)
+    negative = f"{BASE_NEGATIVE}, {s['negative']}" if s.get("negative") else ""
+    img = client.predict(s["prompt"], negative, s.get("seed", 7), s.get("w", 832), s.get("h", 1216), s.get("steps", 28), 5,
                          handle_file(os.path.join(base, ref)) if ref else None, s.get("ref_scale", 0.55),
                          api_name="/draw")
     shutil.copy(img, out)

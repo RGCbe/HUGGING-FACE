@@ -1,10 +1,11 @@
 [
  {
   "name": "p01",
-  "prompt": "scenery, morning, a small tea stall with its metal shutter pulled down, a long line of hunters in armor waiting in the street in front of it, a giant glowing blue portal in the distance, soft morning light",
+  "prompt": "a small roadside tea stall with its metal shutter closed, a long queue of many hunters in armor waiting in front of it, crowd, city street, soft morning light, a giant glowing blue portal far away in the sky",
   "seed": 7,
   "w": 1216,
   "h": 832,
+  "negative": "empty street, solo, sword",
   "before": [
    {
     "text": "The next morning."
@@ -49,10 +50,11 @@
  },
  {
   "name": "p03",
-  "prompt": "1boy, male focus, solo, young man, dark-skinned male, dark skin, brown skin, short black hair, messy hair, brown eyes, white kurta, red sash, red string bracelet, and an old woman with grey hair in a bun and a white sari, crouching side by side at a small clay stove in a tiny courtyard behind a tea stall, two small steel pots side by side on the fire, steam, morning light, from the side",
+  "prompt": "duo, 1boy, 1girl, an old grandmother with deep wrinkles and grey hair in a bun in a white sari, and a dark-skinned young man with short messy black hair in a white kurta with a red sash, crouching side by side at a small clay stove, two small steel pots on the fire, tiny courtyard, morning sunlight, steam, from the side",
   "seed": 7,
   "w": 1216,
   "h": 832,
+  "negative": "solo, grey-haired boy, night, lantern",
   "before": [
    {
     "text": "Behind the stall..."
@@ -73,12 +75,13 @@
  },
  {
   "name": "p04",
-  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari covering her body down to her feet, wooden walking stick, close-up, face focus, serious, holding up one finger, steam, morning light",
+  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, close-up, face focus, serious, index finger raised, steam, daytime, soft morning light",
   "seed": 7,
   "w": 1024,
   "h": 1024,
-  "ref": "../ep03/out/img/p29.png",
-  "ref_scale": 0.55,
+  "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern, walking stick",
+  "ref": "../ref/paati.jpg",
+  "ref_scale": 0.5,
   "bubbles": [
    {
     "text": "The first recipe pours YOUR life into the glass. Strong. But it empties you.",
@@ -87,7 +90,7 @@
     "w": 0.38,
     "to": [
      0.45,
-     0.32
+     0.2
     ],
     "size": 22
    }
@@ -109,18 +112,19 @@
     "w": 0.28,
     "to": [
      0.58,
-     0.3
+     0.2
     ]
    }
   ]
  },
  {
   "name": "p06",
-  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari covering her body down to her feet, wooden walking stick, holding up a single small green cardamom pod between two fingers, gentle smile, soft morning light, upper body",
+  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, holding up a single tiny green cardamom pod between two fingers, gentle smile, daytime, soft morning light, upper body",
   "seed": 7,
   "w": 1024,
   "h": 1024,
-  "ref": "../ep03/out/img/p29.png",
+  "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern, leaf, walking stick",
+  "ref": "../ref/paati.jpg",
   "ref_scale": 0.5,
   "bubbles": [
    {
@@ -276,7 +280,7 @@
     "w": 0.34,
     "to": [
      0.42,
-     0.3
+     0.2
     ],
     "size": 24
    }
@@ -284,11 +288,12 @@
  },
  {
   "name": "p13",
-  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari covering her body down to her feet, wooden walking stick, sitting on a low wooden stool, kind smile, warm morning light, upper body",
+  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, upper body, kind smile, daytime, warm morning light, plain courtyard wall",
   "seed": 7,
   "w": 1024,
   "h": 1024,
-  "ref": "../ep03/out/img/p29.png",
+  "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern",
+  "ref": "../ref/paati.jpg",
   "ref_scale": 0.5,
   "bubbles": [
    {
@@ -306,11 +311,12 @@
  },
  {
   "name": "p14",
-  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari covering her body down to her feet, wooden walking stick, close-up, face focus, wise, tapping her ear with one finger, soft light",
+  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, close-up, face focus, wise smile, index finger touching her ear, daytime, soft light",
   "seed": 7,
   "w": 1024,
   "h": 1024,
-  "ref": "../ep03/out/img/p29.png",
+  "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern, walking stick",
+  "ref": "../ref/paati.jpg",
   "ref_scale": 0.55,
   "bubbles": [
    {
@@ -320,7 +326,7 @@
     "w": 0.36,
     "to": [
      0.45,
-     0.3
+     0.2
     ],
     "size": 22
    }
@@ -328,10 +334,11 @@
  },
  {
   "name": "p15",
-  "prompt": "1boy, male focus, solo, young man, dark-skinned male, dark skin, brown skin, short black hair, messy hair, brown eyes, white kurta, red sash, red string bracelet, eyes closed, calm, gently stirring a steel pot, soft steam swirling, faint warm glow, quiet, peaceful, upper body",
+  "prompt": "1boy, male focus, solo, young man, dark-skinned male, dark skin, brown skin, short black hair, messy hair, brown eyes, white kurta, red sash, red string bracelet, both eyes closed, calm, stirring a steel pot with a ladle, soft steam swirling, faint warm glow, quiet, peaceful, upper body",
   "seed": 7,
   "w": 1216,
   "h": 832,
+  "negative": "wink, one eye closed",
   "ref": "../ref/arjun_face.jpg",
   "ref_scale": 0.45,
   "before": [
@@ -343,11 +350,11 @@
    {
     "text": "Viktor. Loud. Scared of looking weak. Hasn't slept since the live stream.",
     "x": 0.76,
-    "y": 0.12,
+    "y": 0.2,
     "w": 0.36,
     "to": [
-     0.62,
-     0.34
+     0.6,
+     0.4
     ],
     "kind": "thought",
     "size": 22
@@ -356,10 +363,11 @@
  },
  {
   "name": "p16",
-  "prompt": "close-up of hands pouring tea from a steel pot into a small steel cup, a long thin stream of tea, steam, warm light, gentle",
+  "prompt": "close-up of a dark-skinned young man's hands pouring tea from a steel pot into a small steel cup on a wooden table, a long thin stream of tea, steam, warm light, gentle, red string bracelet",
   "seed": 7,
   "w": 1024,
   "h": 1024,
+  "negative": "big pot, cauldron, pale skin",
   "bubbles": [
    {
     "text": "For you, Viktor. Less sugar.",
@@ -367,8 +375,8 @@
     "y": 0.12,
     "w": 0.3,
     "to": [
-     0.4,
-     0.3
+     0.42,
+     0.24
     ]
    }
   ]
@@ -393,12 +401,13 @@
  },
  {
   "name": "p18",
-  "prompt": "1boy, male focus, solo, adult, tall, blonde hair, short hair, slicked back hair, blue eyes, silver armor, black cape, looking down at his own open hands glowing soft blue, amazed, moved, emotional, upper body",
+  "prompt": "1boy, male focus, solo, adult, tall, blonde hair, short hair, slicked back hair, blue eyes, silver armor, black cape, looking down at his own open palms, soft blue glow in his hands, amazed, teary eyes, closed mouth, moved, upper body",
   "seed": 7,
   "w": 1024,
   "h": 1024,
+  "negative": "shouting, open mouth, angry, white fire, extra hands",
   "ref": "../ref/viktor.jpg",
-  "ref_scale": 0.5,
+  "ref_scale": 0.45,
   "bubbles": [
    {
     "text": "This isn't your power...",
@@ -439,7 +448,7 @@
     "w": 0.3,
     "to": [
      0.58,
-     0.3
+     0.2
     ]
    }
   ]
@@ -460,7 +469,7 @@
     "w": 0.28,
     "to": [
      0.42,
-     0.3
+     0.2
     ],
     "size": 26
    }
@@ -468,11 +477,12 @@
  },
  {
   "name": "p21",
-  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari covering her body down to her feet, wooden walking stick, grinning, thumbs up, wink, playful, morning light, upper body",
+  "prompt": "1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, grey hair in a bun, white cotton sari, upper body, grinning, thumbs up, wink, playful, plain wall, daytime",
   "seed": 7,
   "w": 1024,
   "h": 1024,
-  "ref": "../ep03/out/img/p29.png",
+  "negative": "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern, walking stick",
+  "ref": "../ref/paati.jpg",
   "ref_scale": 0.5,
   "bubbles": [
    {
@@ -489,12 +499,11 @@
  },
  {
   "name": "p22",
-  "prompt": "1boy, male focus, solo, young man, dark-skinned male, dark skin, brown skin, short black hair, messy hair, brown eyes, white kurta, red sash, red string bracelet, lifting the metal shutter of a small tea stall, smiling, a long line of hunters in armor cheering in front of the stall, bright noon sunlight, wide shot",
+  "prompt": "1boy, a dark-skinned young man with short messy black hair in a white kurta with a red sash, lifting the metal shutter of a small tea stall with both hands, smiling, a long queue of hunters in armor cheering in front of the stall, street, bright noon sunlight, wide shot",
   "seed": 7,
   "w": 1216,
   "h": 832,
-  "ref": "../ref/arjun.jpg",
-  "ref_scale": 0.35,
+  "negative": "corridor, hallway, empty street",
   "before": [
    {
     "text": "Noon."
@@ -528,7 +537,7 @@
     "w": 0.22,
     "to": [
      0.38,
-     0.3
+     0.2
     ]
    },
    {
@@ -546,10 +555,11 @@
  },
  {
   "name": "p24",
-  "prompt": "many hunters in armor drinking tea from small steel cups in a busy street, each person glowing a different colour, red glow, blue glow, green glow, purple glow, white glow, joyful, laughing, wide shot, noon",
+  "prompt": "many happy hunters without helmets, faces visible, laughing, each holding a small steel cup of tea, each cup glowing a different colour, red glow, blue glow, green glow, purple glow, in front of a small tea stall, busy street, crowd, bright noon",
   "seed": 7,
   "w": 1216,
   "h": 832,
+  "negative": "helmet, marching, army, dark knight, sunset, night",
   "after": [
    {
     "text": "Every glass glowed a different colour. Their own."
@@ -562,6 +572,7 @@
   "seed": 7,
   "w": 832,
   "h": 1216,
+  "negative": "logo, sign, emblem, flame symbol",
   "before": [
    {
     "text": "That night. Red Lotus Tower."
@@ -577,10 +588,11 @@
  },
  {
   "name": "p27",
-  "prompt": "old faded sepia photograph, a young woman in a white sari holding a steel tea kettle, smiling, standing next to a little girl with long black hair and a red ribbon holding a small steel cup, worn photo edges, held between two fingers with red nails, red lotus ring, dark office, red light",
+  "prompt": "holding photo, photo (object), close-up of a hand with red nails holding an old faded sepia photograph, a young woman in a white sari holding a steel tea kettle, smiling, standing next to a little girl with long black hair and a red ribbon holding a small steel cup, worn photo edges, red lotus ring, dark desk, red light",
   "seed": 7,
   "w": 1024,
   "h": 1024,
+  "negative": "full color scene, standing woman, teapot on table",
   "before": [
    {
     "text": "An old photograph."

@@ -14,13 +14,20 @@ GOONS = "several big men in red armor with red lotus symbols on their chests"
 BOSS = "1girl, solo, woman seen from behind, long black hair in a low bun, red blazer, red lotus earrings"
 
 L, P, S = (1216, 832), (832, 1216), (1024, 1024)
-PAATI_REF = "../ep03/out/img/p29.png"
+# Paati alone, cropped from ep03 p29 (the full panel brought its night lanterns and a second old face into ep05)
+PAATI_REF = "../ref/paati.jpg"
+# close-ups and upper-body shots: no walking stick in the words (the p04 close-up got two)
+PAATI_FACE = ("1girl, solo, elderly woman, old woman, grandmother, about 70 years old, wrinkled face, deep wrinkles, "
+              "grey hair in a bun, white cotton sari")
+NEG_PAATI = "bare legs, knees, thighs, glasses, extra people, multiple girls, young woman, night, lantern"
 LIEUT_REF = "../ep03/out/img/p12.png"
 
 
 def panel(name, prompt, size, before=None, after=None, bubbles=None, sfx=None, status=None, ref=None, ref_scale=None,
-          gap=None, seed=7):
+          gap=None, seed=7, negative=None):
     p = {"name": name, "prompt": prompt, "seed": seed, "w": size[0], "h": size[1]}
+    if negative:
+        p["negative"] = negative
     if ref:
         p["ref"], p["ref_scale"] = ref, ref_scale or 0.5
     for key, val in (("before", before), ("after", after), ("bubbles", bubbles), ("sfx", sfx), ("status", status),
@@ -56,26 +63,28 @@ LEFT, RIGHT = (0.24, 0.12), (0.76, 0.12)
 YOUNG_QUEEN = ("old faded sepia photograph, a young woman in a white sari holding a steel tea kettle, smiling, standing "
                "next to a little girl with long black hair and a red ribbon holding a small steel cup, worn photo edges")
 eps = [
-    panel("p01", "scenery, morning, a small tea stall with its metal shutter pulled down, a long line of hunters in "
-          "armor waiting in the street in front of it, a giant glowing blue portal in the distance, soft morning light",
-          L, before=nar("The next morning."), after=nar("For the first time, the tea stall did not open.")),
+    panel("p01", "a small roadside tea stall with its metal shutter closed, a long queue of many hunters in armor "
+          "waiting in front of it, crowd, city street, soft morning light, a giant glowing blue portal far away in the "
+          "sky", L, negative="empty street, solo, sword", before=nar("The next morning."), after=nar("For the first time, the tea stall did not open.")),
     panel("p02", "several hunters in armor standing in a line in a street, disappointed, comedy, one big man holding an "
           "empty small steel cup, sweatdrops, morning, upper body", L,
           bubbles=[b("CLOSED?!", *LEFT, 0.2, [0.36, 0.34], size=30),
                    b("But I have a dungeon at nine!", *RIGHT, 0.3, [0.66, 0.36], size=24)]),
-    panel("p03", f"{ARJUN}, and an old woman with grey hair in a bun and a white sari, crouching side by side at a "
-          "small clay stove in a tiny courtyard behind a tea stall, two small steel pots side by side on the fire, "
-          "steam, morning light, from the side", L, before=nar("Behind the stall..."),
+    panel("p03", "duo, 1boy, 1girl, an old grandmother with deep wrinkles and grey hair in a bun in a white sari, and a "
+          "dark-skinned young man with short messy black hair in a white kurta with a red sash, crouching side by side "
+          "at a small clay stove, two small steel pots on the fire, tiny courtyard, morning sunlight, steam, from the "
+          "side", L, negative="solo, grey-haired boy, night, lantern", before=nar("Behind the stall..."),
           bubbles=[b("Two pots, beta. Two recipes.", *RIGHT, 0.3, [0.64, 0.38])]),
-    panel("p04", f"{PAATI}, close-up, face focus, serious, holding up one finger, steam, morning light", S,
-          ref=PAATI_REF, ref_scale=0.55,
+    panel("p04", f"{PAATI_FACE}, close-up, face focus, serious, index finger raised, steam, daytime, soft morning light",
+          S, ref=PAATI_REF, ref_scale=0.5, negative=NEG_PAATI + ", walking stick",
           bubbles=[b("The first recipe pours YOUR life into the glass. Strong. But it empties you.", *LEFT, 0.38,
-                     [0.45, 0.32], size=22)]),
+                     [0.45, 0.2], size=22)]),
     panel("p05", f"{ARJUN}, curious, leaning forward, eager, morning light, upper body", S,
           ref="../ref/arjun_face.jpg", ref_scale=0.55,
-          bubbles=[b("And the second one?", *RIGHT, 0.28, [0.58, 0.3])]),
-    panel("p06", f"{PAATI}, holding up a single small green cardamom pod between two fingers, gentle smile, soft "
-          "morning light, upper body", S, ref=PAATI_REF, ref_scale=0.5,
+          bubbles=[b("And the second one?", *RIGHT, 0.28, [0.58, 0.2])]),
+    panel("p06", f"{PAATI_FACE}, holding up a single tiny green cardamom pod between two fingers, gentle smile, "
+          "daytime, soft morning light, upper body", S, ref=PAATI_REF, ref_scale=0.5,
+          negative=NEG_PAATI + ", leaf, walking stick",
           bubbles=[b("The second one gives nothing. It wakes up the fire that's already inside them.", *LEFT, 0.38,
                      [0.45, 0.3], size=22)]),
     panel("p07", f"{ARJUN}, thoughtful, hand on his chin, looking at a steaming steel pot, morning, upper body", S,
@@ -97,55 +106,62 @@ eps = [
           bubbles=[b("Should I heal that... or film it?", *RIGHT, 0.3, [0.58, 0.3])]),
     panel("p12", f"{ARJUN}, sitting on the ground, head in his hands, frustrated, tired, a steel pot beside him, "
           "morning", S, ref="../ref/arjun_face.jpg", ref_scale=0.5,
-          bubbles=[b("I can't do it, Paati. The first recipe was easy!", *LEFT, 0.34, [0.42, 0.3], size=24)]),
-    panel("p13", f"{PAATI}, sitting on a low wooden stool, kind smile, warm morning light, upper body", S,
-          ref=PAATI_REF, ref_scale=0.5,
+          bubbles=[b("I can't do it, Paati. The first recipe was easy!", *LEFT, 0.34, [0.42, 0.2], size=24)]),
+    panel("p13", f"{PAATI_FACE}, upper body, kind smile, daytime, warm morning light, plain courtyard wall", S,
+          ref=PAATI_REF, ref_scale=0.5, negative=NEG_PAATI,
           bubbles=[b("The first was easy because it was about you. This one is about them.", *RIGHT, 0.36,
                      [0.56, 0.3], size=22)]),
-    panel("p14", f"{PAATI}, close-up, face focus, wise, tapping her ear with one finger, soft light", S, ref=PAATI_REF,
-          ref_scale=0.55,
-          bubbles=[b("Don't push into the pot, beta. Listen to who you're making it for.", *LEFT, 0.36, [0.45, 0.3],
+    panel("p14", f"{PAATI_FACE}, close-up, face focus, wise smile, index finger touching her ear, daytime, soft light",
+          S, ref=PAATI_REF, ref_scale=0.55, negative=NEG_PAATI + ", walking stick",
+          bubbles=[b("Don't push into the pot, beta. Listen to who you're making it for.", *LEFT, 0.36, [0.45, 0.2],
                      size=22)]),
-    panel("p15", f"{ARJUN}, eyes closed, calm, gently stirring a steel pot, soft steam swirling, faint warm glow, "
-          "quiet, peaceful, upper body", L, ref="../ref/arjun_face.jpg", ref_scale=0.45,
-          before=nar("Attempt twenty."),
-          bubbles=[b("Viktor. Loud. Scared of looking weak. Hasn't slept since the live stream.", *RIGHT, 0.36,
-                     [0.62, 0.34], "thought", size=22)]),
-    panel("p16", "close-up of hands pouring tea from a steel pot into a small steel cup, a long thin stream of tea, "
-          "steam, warm light, gentle", S,
-          bubbles=[b("For you, Viktor. Less sugar.", *LEFT, 0.3, [0.4, 0.3])]),
+    panel("p15", f"{ARJUN}, both eyes closed, calm, stirring a steel pot with a ladle, soft steam swirling, faint warm "
+          "glow, quiet, peaceful, upper body", L, ref="../ref/arjun_face.jpg", ref_scale=0.45,
+          negative="wink, one eye closed", before=nar("Attempt twenty."),
+          bubbles=[b("Viktor. Loud. Scared of looking weak. Hasn't slept since the live stream.", 0.76, 0.2, 0.36,
+                     [0.6, 0.4], "thought", size=22)]),
+    panel("p16", "close-up of a dark-skinned young man's hands pouring tea from a steel pot into a small steel cup on a "
+          "wooden table, a long thin stream of tea, steam, warm light, gentle, red string bracelet", S,
+          negative="big pot, cauldron, pale skin",
+          bubbles=[b("For you, Viktor. Less sugar.", *LEFT, 0.3, [0.42, 0.24])]),
     panel("p17", f"{VIKTOR}, drinking from a small steel cup, a soft blue glow rising from his chest, surprised, eyes "
           "wide, morning light", P, ref="../ref/viktor.jpg", ref_scale=0.45,
           sfx=[fx("fwoosh...", 0.74, 0.86, 90, -6)]),
-    panel("p18", f"{VIKTOR}, looking down at his own open hands glowing soft blue, amazed, moved, emotional, upper "
-          "body", S, ref="../ref/viktor.jpg", ref_scale=0.5,
+    panel("p18", f"{VIKTOR}, looking down at his own open palms, soft blue glow in his hands, amazed, teary eyes, closed "
+          "mouth, moved, upper body", S, ref="../ref/viktor.jpg", ref_scale=0.45,
+          negative="shouting, open mouth, angry, white fire, extra hands",
           bubbles=[b("This isn't your power...", *LEFT, 0.3, [0.42, 0.3]),
                    b("...It's mine.", 0.78, 0.56, 0.22, [0.68, 0.66], size=26)]),
     panel("p19", f"{MEERA}, gentle smile, looking at someone off to the side, morning light, upper body", S,
           ref="../ref/meera_face.jpg", ref_scale=0.55,
-          bubbles=[b("And you, Arjun? How do you feel?", *RIGHT, 0.3, [0.58, 0.3])]),
+          bubbles=[b("And you, Arjun? How do you feel?", *RIGHT, 0.3, [0.58, 0.2])]),
     panel("p20", f"{ARJUN}, stretching both arms up, energetic, big smile, bright morning light, upper body", S,
           ref="../ref/arjun.jpg", ref_scale=0.5,
-          bubbles=[b("...Not tired at all!", *LEFT, 0.28, [0.42, 0.3], size=26)]),
-    panel("p21", f"{PAATI}, grinning, thumbs up, wink, playful, morning light, upper body", S, ref=PAATI_REF,
-          ref_scale=0.5,
+          bubbles=[b("...Not tired at all!", *LEFT, 0.28, [0.42, 0.2], size=26)]),
+    panel("p21", f"{PAATI_FACE}, upper body, grinning, thumbs up, wink, playful, plain wall, daytime", S, ref=PAATI_REF,
+          ref_scale=0.5, negative=NEG_PAATI + ", walking stick",
           bubbles=[b("Costs you nothing. That's the second recipe.", *RIGHT, 0.32, [0.58, 0.3])]),
-    panel("p22", f"{ARJUN}, lifting the metal shutter of a small tea stall, smiling, a long line of hunters in armor "
-          "cheering in front of the stall, bright noon sunlight, wide shot", L, ref="../ref/arjun.jpg", ref_scale=0.35,
+    panel("p22", "1boy, a dark-skinned young man with short messy black hair in a white kurta with a red sash, lifting "
+          "the metal shutter of a small tea stall with both hands, smiling, a long queue of hunters in armor cheering "
+          "in front of the stall, street, bright noon sunlight, wide shot", L,
+          negative="corridor, hallway, empty street",
           before=nar("Noon."),
           bubbles=[b("Sorry for the wait! New recipe today!", *LEFT, 0.34, [0.4, 0.34], size=24)]),
     panel("p23", "a big bearded hunter in heavy armor holding a small steel cup of tea, suspicious squint, comedy, "
           "noon, upper body", S,
-          bubbles=[b("Same price?", *LEFT, 0.22, [0.38, 0.3]),
+          bubbles=[b("Same price?", *LEFT, 0.22, [0.38, 0.2]),
                    b("Ten rupees a glass.", 0.76, 0.6, 0.28, [0.96, 0.72], size=24)]),
-    panel("p24", "many hunters in armor drinking tea from small steel cups in a busy street, each person glowing a "
-          "different colour, red glow, blue glow, green glow, purple glow, white glow, joyful, laughing, wide shot, "
-          "noon", L, after=nar("Every glass glowed a different colour. Their own.")),
+    panel("p24", "many happy hunters without helmets, faces visible, laughing, each holding a small steel cup of tea, "
+          "each cup glowing a different colour, red glow, blue glow, green glow, purple glow, in front of a small tea "
+          "stall, busy street, crowd, bright noon", L, negative="helmet, marching, army, dark knight, sunset, night",
+          after=nar("Every glass glowed a different colour. Their own.")),
     panel("p25", "scenery, night, a very tall dark glass skyscraper towering over a glowing city, red lights at its "
-          "top, ominous, low angle", P, before=nar("That night. Red Lotus Tower.")),
+          "top, ominous, low angle", P, negative="logo, sign, emblem, flame symbol",
+          before=nar("That night. Red Lotus Tower.")),
     panel("p26", f"{BOSS}, sitting at a dark desk, opening a small old wooden box, dark office, red light, "
           "mysterious", L),
-    panel("p27", f"{YOUNG_QUEEN}, held between two fingers with red nails, red lotus ring, dark office, red light", S,
+    panel("p27", f"holding photo, photo (object), close-up of a hand with red nails holding an {YOUNG_QUEEN}, red "
+          "lotus ring, dark desk, red light", S, negative="full color scene, standing woman, teapot on table",
           before=nar("An old photograph.")),
     panel("p28", "close-up of a woman's mouth with red lipstick, a cold small smile, the rest of her face in deep "
           "shadow, red lotus earring, dark, red light, dramatic", L,
@@ -160,4 +176,12 @@ eps = [
     {"name": "end", "card": "To be continued", "h": 360},
 ]
 json.dump(eps, open("episode.json", "w"), indent=1, ensure_ascii=False)
+# 2 Dec 2026: the panel check (review_panels.json) failed p01 p03 p04 p13 p14 p18 p21 p22 p24 p27 (major) and noted
+# p06 p15 p16 p25 (minor). Each is redrawn in a few seeds into out/takes/ (python draw.py f-rank/ep05/takes.json
+# f-rank/ep05/out/takes); the chosen take is copied to out/img/ and its seed written into the panel above.
+TAKES = {n: [11, 23, 41] for n in ("p01", "p03", "p18", "p22", "p24", "p27")}
+TAKES.update({n: [11, 23] for n in ("p04", "p06", "p13", "p14", "p15", "p16", "p21", "p25")})
+takes = [dict(p, name=f"{p['name']}_s{seed}", seed=seed) for p in eps if p["name"] in TAKES for seed in TAKES[p["name"]]]
+json.dump(takes, open("takes.json", "w"), indent=1, ensure_ascii=False)
+print(len(takes), "takes")
 print(len(eps), "items")
