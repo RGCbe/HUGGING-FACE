@@ -1,5 +1,5 @@
 {
- "note": "Each topic is ONE sharp Why/How question about something viewers remember, answered in a 30-50 second Short (the owner's choice, 21 Nov 2026, after studying Tamil Marvel Shorts channels: Tharamana Talks, Comic Kathai). 'match' must appear in the video's title (that is how next_topic.py knows a topic is done). A question marked (spoilers) waits until its plot is on Wikipedia. Pictures: only the 'look' ideas, never a character, costume, mask, shield or weapon design. Topics with \"kind\": \"easter-eggs\" (the owner, 3 Dec 2026: \"show the Easter eggs also\") are 3 hidden details in one film or trailer: see the skill's Easter-egg section.",
+ "note": "Each topic is ONE sharp Why/How question about something viewers remember, answered in a 30-50 second Short (the owner's choice, 21 Nov 2026, after studying Tamil Marvel Shorts channels: Tharamana Talks, Comic Kathai). 'match' must appear in the video's title (that is how next_topic.py knows a topic is done). A question marked (spoilers) waits until its plot is on Wikipedia. Pictures: only the 'look' ideas, never a character, costume, mask, shield or weapon design. Topics with \"kind\": \"easter-eggs\" (the owner, 3 Dec 2026: \"show the Easter eggs also\") are 3 hidden details in one film or trailer: see the skill's Easter-egg section. Not only Marvel (the owner, 3 Dec 2026: \"not just focus on marvel other movies also\"): any well-known film; those topics have the playlist \"hollywood\". The same picture rules hold for every film.",
  "topics": [
   {
    "slug": "doctor-doom",
@@ -87,18 +87,38 @@
    "look": "a flower ring floating on a calm lake at dusk, an old motorcycle in a garage, two planets nearly touching in the sky"
   },
   {
+   "slug": "dune-spice",
+   "question": "Why is the spice the most important thing in Dune?",
+   "match": "Spice in Dune",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "an endless orange desert, glowing orange dust drifting in the wind, a giant sand ridge moving under the dunes"
+  },
+  {
+   "slug": "doomsday-watch-order",
+   "question": "What should you watch before Avengers: Doomsday?",
+   "match": "Watch Before Avengers",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a cosy room with a TV glowing, a timeline of light, popcorn"
+  },
+  {
+   "slug": "interstellar-hour",
+   "question": "Why did 3 hours on Miller's planet cost 23 years in Interstellar?",
+   "match": "Miller's Planet",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a black hole with a bright ring of light, a water planet with mountain-high waves, a clock melting into stars"
+  },
+  {
    "slug": "snap-killed-tony",
    "question": "Why did the snap kill Tony Stark but not the Hulk?",
    "match": "Snap Kill",
    "playlists": [],
    "look": "a burned glowing metal glove shape lying on stone (plain, no stones), a giant green-tinged silhouette with a scorched arm, rain on a battlefield"
-  },
-  {
-   "slug": "thor-stormbreaker",
-   "question": "How did Thor get his new axe, Stormbreaker?",
-   "match": "Stormbreaker",
-   "playlists": [],
-   "look": "a dead star forge in deep space, a dwarf giant's silhouette at a cooling forge, molten metal pouring, a small tree sapling growing a handle"
   },
   {
    "slug": "ff-first-steps-eggs",
@@ -111,6 +131,24 @@
    "look": "a 1960s retro-future city, a glowing TV set in a 1960s living room, a giant shadow rising from under a street"
   },
   {
+   "slug": "titanic-door",
+   "question": "Why couldn't Jack fit on the door in Titanic?",
+   "match": "Fit on the Door",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a wooden door panel floating on a dark icy sea at night, stars above, a ship's lights far away"
+  },
+  {
+   "slug": "doomsday-biggest",
+   "question": "Why is Avengers: Doomsday the biggest Avengers film since Endgame?",
+   "match": "Biggest Avengers",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a packed cinema, storm over a city, many silhouettes facing one masked figure"
+  },
+  {
    "slug": "why-doom-mask",
    "question": "Why does Doctor Doom wear a mask? Every version of the story",
    "match": "Wear a Mask",
@@ -120,6 +158,50 @@
    "look": "a plain iron mask in a forge, a mountain monastery, a cracked mirror"
   },
   {
+   "slug": "pixar-a113-eggs",
+   "question": "3 Easter eggs Pixar hides in almost every film",
+   "match": "Pixar Easter Eggs",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "an old art-school classroom door, a small toy-sized delivery truck parked on a toy street, a plain bouncing ball in a desk-lamp light",
+   "kind": "easter-eggs"
+  },
+  {
+   "slug": "battleworld",
+   "question": "Why does Doom build Battleworld?",
+   "match": "Battleworld",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a patchwork planet of stitched worlds, walls of light between kingdoms, a throne above clouds"
+  },
+  {
+   "slug": "inception-top",
+   "question": "Is Cobb still dreaming at the end of Inception?",
+   "match": "End of Inception",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a small metal spinning top on a wooden table, a city folding up into the sky, a sunny garden with two children seen from behind"
+  },
+  {
+   "slug": "thor-stormbreaker",
+   "question": "How did Thor get his new axe, Stormbreaker?",
+   "match": "Stormbreaker",
+   "playlists": [],
+   "look": "a dead star forge in deep space, a dwarf giant's silhouette at a cooling forge, molten metal pouring, a small tree sapling growing a handle"
+  },
+  {
+   "slug": "jurassic-trex-still",
+   "question": "Why couldn't the T. rex see Alan Grant when he stood still?",
+   "match": "Stood Still",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a jeep in the rain at night, a giant reptile eye in the dark, a broken electric fence"
+  },
+  {
    "slug": "loki-god-of-stories",
    "question": "Why did Loki become the God of Stories?",
    "match": "God of Stories",
@@ -127,15 +209,6 @@
     "doomsday"
    ],
    "look": "a lone throne at the end of time, branches of green light, a man holding glowing threads"
-  },
-  {
-   "slug": "galactus-eats-planets",
-   "question": "Why does Galactus eat planets?",
-   "match": "Galactus",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a planet-sized silhouette in space, a planet glowing as it is drained, a silver light streaking ahead"
   },
   {
    "slug": "thunderbolts-eggs",
@@ -148,11 +221,47 @@
    "look": "a tall tower at night with its old sign taken down, black shadows burned on a city wall, an empty office at the top"
   },
   {
+   "slug": "dark-knight-scars",
+   "question": "Why does the Joker tell a different story about his scars every time?",
+   "match": "Joker Scars",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a playing card on wet asphalt, a dark city skyline in rain, a cracked mirror in a dim room"
+  },
+  {
+   "slug": "galactus-eats-planets",
+   "question": "Why does Galactus eat planets?",
+   "match": "Galactus",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a planet-sized silhouette in space, a planet glowing as it is drained, a silver light streaking ahead"
+  },
+  {
+   "slug": "avatar-blue",
+   "question": "Why are the Na'vi in Avatar blue?",
+   "match": "Na'vi Blue",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a glowing blue jungle at night, floating mountains with waterfalls, glowing seeds drifting in the air"
+  },
+  {
    "slug": "steve-shield-sam",
    "question": "Why did Steve give his shield to Sam?",
    "match": "Shield to Sam",
    "playlists": [],
    "look": "an old man on a bench by a lake (seen from behind), a round object wrapped in cloth (no star), a younger man's silhouette with metal wings"
+  },
+  {
+   "slug": "oppenheimer-no-cgi",
+   "question": "How did Oppenheimer show the bomb without computer graphics?",
+   "match": "Without CGI",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a desert test tower at dawn, a giant fireball made of light and dust, a man's silhouette in a hat watching"
   },
   {
    "slug": "tva-arrest-loki",
@@ -232,15 +341,6 @@
    "look": "two Earths touching in the sky, a cracked sky, falling light"
   },
   {
-   "slug": "battleworld",
-   "question": "Why does Doom build Battleworld?",
-   "match": "Battleworld",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a patchwork planet of stitched worlds, walls of light between kingdoms, a throne above clouds"
-  },
-  {
    "slug": "brand-new-day",
    "question": "What happened in Spider-Man: Brand New Day? (spoilers)",
    "match": "Brand New Day",
@@ -256,24 +356,6 @@
    "look": "a city street at dawn, a small apartment with old photos on a wall, web-like light lines in the sky"
   },
   {
-   "slug": "doomsday-watch-order",
-   "question": "What should you watch before Avengers: Doomsday?",
-   "match": "Watch Before Avengers",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a cosy room with a TV glowing, a timeline of light, popcorn"
-  },
-  {
-   "slug": "doomsday-biggest",
-   "question": "Why is Avengers: Doomsday the biggest Avengers film since Endgame?",
-   "match": "Biggest Avengers",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a packed cinema, storm over a city, many silhouettes facing one masked figure"
-  },
-  {
    "slug": "doomsday-eggs",
    "kind": "easter-eggs",
    "question": "3 Easter eggs you missed in Avengers: Doomsday (spoilers)",
@@ -282,6 +364,16 @@
     "doomsday"
    ],
    "look": "a ruined city under two moons, a broken throne in an empty hall, a field of many flags"
+  },
+  {
+   "slug": "dune-three-eggs",
+   "question": "3 Easter eggs you missed in Dune: Part Three (spoilers)",
+   "match": "Dune Part Three Easter",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a desert palace at sunset, a sand-coloured throne room, two suns low over dunes",
+   "kind": "easter-eggs"
   }
  ]
 }

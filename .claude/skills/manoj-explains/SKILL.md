@@ -1,6 +1,6 @@
 ---
 name: manoj-explains
-description: Make and schedule the next Manoj Explains videos - Marvel and movie lore questions as vertical Tamil Shorts (English viewers get YouTube's automatic dub and translated titles), narrated by Manoj's 3D anime self, with only our own pictures, music and voice (no film clips, stills, posters, comic panels, logos or AI pictures of Marvel characters), checked, uploaded private and scheduled on the Manoj Explains channel. Use for "make this week's Manoj Explains videos", "run Manoj Explains", or when a scheduled task asks for a Manoj Explains run.
+description: Make and schedule the next Manoj Explains videos - Marvel and other well-known films' questions and Easter eggs as vertical Tamil Shorts (English viewers get YouTube's automatic dub and translated titles), narrated by Manoj's 3D anime self, with only our own pictures, music and voice (no film clips, stills, posters, comic panels, logos or AI pictures of any film's characters), checked, uploaded private and scheduled on the Manoj Explains channel. Use for "make this week's Manoj Explains videos", "run Manoj Explains", or when a scheduled task asks for a Manoj Explains run.
 ---
 
 # Manoj Explains: one run
@@ -18,14 +18,18 @@ automatic dubbing gives English viewers an English track. Until 27 Nov each ques
 
 ## The rules that are never broken
 
-- No film or trailer clips, stills, posters, comic panels, Marvel/Disney logos or title fonts, film music, actors'
-  photos or faces, and no AI pictures of Marvel characters, their costumes, masks, shields or weapons. Characters
-  appear only as a name card (the name as text) and as plain silhouettes, places and objects of our own design.
-- Every fact has a source written in `sources.md` (official Marvel/Disney pages, Wikipedia, Variety, The Hollywood
+- No film or trailer clips, stills, posters, comic panels, studio logos or title fonts, film music, actors'
+  photos or faces, and no AI pictures of any film's characters, creatures, costumes, masks, props, vehicles or
+  mascots as designed in the film (Marvel or any other: no Na'vi, no T. rex as the film drew it, no Pixar toys).
+  Characters appear only as a name card (the name as text) and as plain silhouettes, places and objects of our own
+  design.
+- Not only Marvel (the owner, 3 Dec 2026: "not just focus on marvel other movies also"): `topics.json` mixes Marvel
+  with other well-known films (Dune, Interstellar, Titanic, Pixar, Inception...). The same rules hold for all.
+- Every fact has a source written in `sources.md` (the studio's official pages, Wikipedia, Variety, The Hollywood
   Reporter, Deadline). A theory is called a theory. Spoilers only once the plot is published, with "(spoilers)" in
   the title.
 - Every description says: the pictures, music and voice are made with AI tools; this is a fan channel, not made by,
-  linked to or endorsed by Marvel, Disney or any studio; and lists the sources.
+  linked to or endorsed by the film's studio or any studio; and lists the sources.
 
 ## 1. Ready the container
 
@@ -88,7 +92,7 @@ film, an older show). Everything in the rules above still holds, and so do steps
 
 - **"Showing" an egg never means a still, a clip or a screenshot.** We show it the way this channel shows everything:
   our own picture of the place or plain object (a flower ring on a lake, an old motorcycle, a 1960s TV), never a
-  Marvel design (no arc reactor, shield, suit, logo or poster), plus words on screen:
+  design from the film (no arc reactor, shield, suit, creature, logo or poster), plus words on screen:
   - a card `1`, `2`, `3` (`cards`, colour 35D7FF) as each egg starts;
   - a name card saying where it points back to, e.g. `FANTASTIC FOUR #1 · 1961` or `ENDGAME · 2019`
     (`names`, with a Tamil text that keeps the title and the number);
@@ -138,7 +142,7 @@ GPU time is used up. The first picture may wait a few minutes while the Space wa
 Manoj's own Spaces and private datasets, never to anyone else's Space.
 
 Look at every picture (contact sheets with ffmpeg, open with Read). Redo (delete, new seed, sharper prompt) any with
-text, a copied Marvel design, extra limbs, wrong counts (the model cannot count objects: never let the script depend
+text, a copied design from any film, extra limbs, wrong counts (the model cannot count objects: never let the script depend
 on a number of things in a picture), or anything that contradicts the script.
 
 ## 7. The videos
@@ -178,18 +182,22 @@ Upload `$WORK` (pictures, voices, shots.json, scripts, out/*/video.mp4) to the P
   topic's `match` words (that is how the next run knows it is done); end with `#shorts`. Tamil title: Tamil question
   plus the English `match` words.
 - Description: two lines on what the video answers; "Sources:" and the sources; "Pictures, music and voice made with
-  AI tools. Fan channel: not made by, linked to or endorsed by Marvel, Disney or any studio."; 3 hashtags.
-- Tags: config.json `tags_always` (`tags_always_ta` for Tamil) plus the topic's names.
+  AI tools. Fan channel: not made by, linked to or endorsed by Marvel, Disney or any studio." (for another film, name its studio instead
+  of Marvel, Disney: e.g. "Warner Bros., Legendary or any studio"); 3 hashtags.
+- Tags: config.json `tags_always` (`tags_always_ta` for Tamil) plus the topic's names; for a non-Marvel film
+  leave out "Marvel Tamil" and "MCU Tamil" and add "<film> Tamil" and "<film> explained".
 - Playlists: find their ids with playlists.list (part=snippet, mine=true) by title: "Marvel Lore Explained" for
-  English, "Marvel Lore in Tamil | மார்வெல் கதைகள் தமிழில்" for Tamil, and "Before Avengers: Doomsday" when the
-  topic's `playlists` has "doomsday" (both languages).
+  English, "Marvel Lore in Tamil | மார்வெல் கதைகள் தமிழில்" for Tamil, "Before Avengers: Doomsday" when the
+  topic's `playlists` has "doomsday", and "Hollywood Explained in Tamil | ஹாலிவுட் கதைகள் தமிழில்"
+  (`PLaIVldQgZfLk`, made 3 Dec 2026) instead of the Marvel one when it has "hollywood".
 
 - `"localizations"` on the Tamil video: `"en"` (the English title, under 100 characters with `#shorts`, and the
-  English description with global hashtags #Marvel #MCU and the topic's), and a translated title and description for
+  English description with global hashtags: #Marvel #MCU for Marvel, #Movies #Hollywood for other films, and the topic's), and a translated title and description for
   every language in config.json `localize_to` (Spanish, Portuguese, Hindi, Indonesian, Arabic, French, German), so
   viewers abroad see it in their own language and hear YouTube's automatic English dub.
 - Time: `ta_at` from next_topic.py (8 pm India time). `en_at` is no longer used.
-- Playlists: the Tamil one (and "Before Avengers: Doomsday" when the topic has it); no English video goes in "Marvel
+- Playlists: the Tamil Marvel one or, for "hollywood" topics, the Hollywood one (and "Before Avengers: Doomsday"
+  when the topic has it); no English video goes in "Marvel
   Lore Explained" any more.
 
 `python3 videos/doodle/upload.py $WORK/upload.json`
