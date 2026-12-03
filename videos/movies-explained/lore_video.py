@@ -1,4 +1,5 @@
-"""A vertical lore video (1080x1920, a 30-second Short up to 3 minutes) from a script's voice pieces, our own pictures and our own sound:
+"""A lore video, vertical (1080x1920, a 30-second Short up to 3 minutes) or with "size": "landscape" in shots.json a
+long 1920x1080 video (5-10 minutes, the owner, 3 Dec 2026), from a script's voice pieces, our own pictures and our own sound:
 pictures that move (a camera moving through each picture in 3D, doodle/depthmove.py, or with --motion flat slow
 zooms and pans; a small punch-in on every cut), big captions a few words at a time,
 "ONE / TWO / THREE" cards, name cards, original music (doodle/score.py), whooshes and booms made here, loudness
@@ -10,7 +11,9 @@ WORK_DIR holds:
   shots.json          {"sections": [{"mood": "curious", "items": [{"pic": "k_intro", "w": 1.3}, {"pic": "p01"}, ...],
                                      "cards": [{"text": "ONE", "f": 0.0}], "names": [{"text": "DOCTOR DOOM",
                                      "color": "2E7D32", "f": 0.1}]}, ...],
-                       "caption_replace": {"ta": [["spoken words", "shown"], ...]}}
+                       "caption_replace": {"ta": [["spoken words", "shown"], ...]},
+                       "size": "landscape" (optional: 1920x1080, pictures 16:9), "music_style": "beat" or "score"
+                       (optional: overrides config.json for this video)}
                       One section per script line. "w" is a picture's share of its section (default 1); "f" is where in
                       the section a card or name appears (0 = its start, 1 = its end). A card's "text" may be a dict
                       {"en": "...", "ta": "..."}.
@@ -38,7 +41,11 @@ CFG = json.load(open(os.path.join(HERE, "config.json")))
 # "score" (the story moods of doodle/score.py); with "beat", a warm or sad section gets the softer beat
 BEAT_FOR = {"warm": "beat_warm", "sad": "beat_warm"}
 MUSIC_UNDER_VOICE_DB = 9  # the bed 9 dB under the voice's average: about 20 dB under it in the gaps between words (theirs: 15)
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, 30  # set to 1920x1080 in main() for a landscape video
+# where the captions, cards and name cards sit, as parts of the frame height: vertical (the Shorts safe band) and landscape
+LAYOUT = {"vertical": {"cap": 1390 / 1920, "card": 820 / 1920, "name": 240 / 1920, "scale": 1.0},
+          "landscape": {"cap": 960 / 1080, "card": 470 / 1080, "name": 60 / 1080, "scale": 0.72}}
+L = LAYOUT["vertical"]
 SR = 44100
 GAP = 0.18  # silence between sections
 LEAD, TAIL = 0.25, 1.2
@@ -167,8 +174,8 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{font},{CAP_SIZE[lang]},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,{sp},0,1,9,4,5,60,60,0,1
-Style: Card,{FONT['en'] if lang == 'en' else font},{210 if lang == 'en' else 170},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,{sp * 2},0,1,12,6,5,40,40,0,1
+Style: Cap,{font},{round(CAP_SIZE[lang] * L["scale"])},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,{sp},0,1,9,4,5,60,60,0,1
+Style: Card,{FONT['en'] if lang == 'en' else font},{round((210 if lang == 'en' else 170) * L['scale'])},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,{sp * 2},0,1,12,6,5,40,40,0,1
 Style: Name,{font},{88 if lang == 'en' else 72},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,{sp * 2},0,1,0,0,7,0,0,0,1
 
 [Events]
@@ -180,19 +187,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for k, w in enumerate(group):
             txt = w["w"].replace("{", "").replace("}", "")
             parts.append(("{\\c" + YELLOW + "}" + txt + "{\\c&H00FFFFFF&}") if is_key(txt, lang, w.get("start")) else txt)
-        ev.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Cap,,0,0,0,,{{\\pos({W // 2},1390)\\fscx118\\fscy118\\t(0,90,\\fscx100\\fscy100)}}" + " ".join(parts))
+        ev.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1)},Cap,,0,0,0,,{{\\pos({W // 2},{round(H * L["cap"])})\\fscx118\\fscy118\\t(0,90,\\fscx100\\fscy100)}}" + " ".join(parts))
     for c in cards:
         t0 = c["t"]
         col = c.get("color", "35D7FF")
         bgr = col[4:6] + col[2:4] + col[0:2]
-        ev.append(f"Dialogue: 2,{ass_time(t0)},{ass_time(t0 + c.get('dur', 1.3))},Card,,0,0,0,,{{\\pos({W // 2},820)\\fad(60,180)\\c&H00{bgr}&\\fscx150\\fscy150\\t(0,140,\\fscx100\\fscy100)}}{c['text']}")
+        ev.append(f"Dialogue: 2,{ass_time(t0)},{ass_time(t0 + c.get('dur', 1.3))},Card,,0,0,0,,{{\\pos({W // 2},{round(H * L["card"])})\\fad(60,180)\\c&H00{bgr}&\\fscx150\\fscy150\\t(0,140,\\fscx100\\fscy100)}}{c['text']}")
     for n in names:
         t0, t1 = n["t"], n["t"] + n.get("dur", 2.6)
         col = n.get("color", "2E7D32")
         bgr = col[4:6] + col[2:4] + col[0:2]
         text = n["text"]
         width = int(len(text) * (44 if lang == "en" else 30)) + 80
-        x0, y0 = 60, 240
+        x0, y0 = 60, round(H * L["name"])
         box = f"m 0 0 l {width} 0 {width} 130 0 130"
         ev.append(f"Dialogue: 3,{ass_time(t0)},{ass_time(t1)},Name,,0,0,0,,{{\\an7\\move({x0 - 400},{y0},{x0},{y0},0,180)\\fad(0,200)\\p1\\bord0\\shad0\\1c&H00{bgr}&\\1a&H10&}}{box}{{\\p0}}")
         ev.append(f"Dialogue: 3,{ass_time(t0)},{ass_time(t1)},Name,,0,0,0,,{{\\an7\\move({x0 - 400},{y0 + 8},{x0},{y0 + 8},0,180)\\fad(0,200)\\p1\\bord0\\shad0\\1c&H00FFFFFF&}}m 0 0 l 14 0 14 114 0 114{{\\p0}}")
@@ -261,6 +268,9 @@ def main():
             a.motion = "flat"
     work, lang = os.path.abspath(a.work), a.lang
     spec = json.load(open(os.path.join(work, "shots.json")))
+    global W, H, L
+    if spec.get("size") == "landscape":
+        W, H, L = 1920, 1080, LAYOUT["landscape"]
     lines = [l.strip() for l in open(os.path.join(work, f"script_{lang}.txt"), encoding="utf-8") if l.strip()]
     secs = spec["sections"]
     if len(secs) != len(lines):
@@ -343,7 +353,7 @@ def main():
     run("ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", picture)
 
     # 4) sound: voice, our own music in the sections' moods, a whoosh on every cut, a boom on every card
-    beat = CFG.get("music_style", "score") == "beat"
+    beat = spec.get("music_style", CFG.get("music_style", "score")) == "beat"
     mood = lambda s: (BEAT_FOR.get(s.get("mood"), "beat") if beat else s.get("mood", "suspense"))
     events = [{"kind": "mood", "t": round(p["t0"] if i else 0.0, 2), "mood": mood(s)}
               for i, (s, p) in enumerate(zip(secs, plan))]
