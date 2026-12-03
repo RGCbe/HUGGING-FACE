@@ -1,5 +1,5 @@
 {
- "note": "Each topic is ONE sharp Why/How question about something viewers remember, answered in a 30-50 second Short (the owner's choice, 21 Nov 2026, after studying Tamil Marvel Shorts channels: Tharamana Talks, Comic Kathai). 'match' must appear in the video's title (that is how next_topic.py knows a topic is done). A question marked (spoilers) waits until its plot is on Wikipedia. Pictures: only the 'look' ideas, never a character, costume, mask, shield or weapon design.",
+ "note": "Each topic is ONE sharp Why/How question about something viewers remember, answered in a 30-50 second Short (the owner's choice, 21 Nov 2026, after studying Tamil Marvel Shorts channels: Tharamana Talks, Comic Kathai). 'match' must appear in the video's title (that is how next_topic.py knows a topic is done). A question marked (spoilers) waits until its plot is on Wikipedia. Pictures: only the 'look' ideas, never a character, costume, mask, shield or weapon design. Topics with \"kind\": \"easter-eggs\" (the owner, 3 Dec 2026: \"show the Easter eggs also\") are 3 hidden details in one film or trailer: see the skill's Easter-egg section.",
  "topics": [
   {
    "slug": "doctor-doom",
@@ -77,6 +77,16 @@
    "look": "a 1960s university lab at night, a machine exploding with blue fire, two young students' silhouettes, a burned blueprint"
   },
   {
+   "slug": "doomsday-trailer-eggs",
+   "kind": "easter-eggs",
+   "question": "3 Easter eggs hidden in the Avengers: Doomsday trailers",
+   "match": "Doomsday Trailer Easter",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a flower ring floating on a calm lake at dusk, an old motorcycle in a garage, two planets nearly touching in the sky"
+  },
+  {
    "slug": "snap-killed-tony",
    "question": "Why did the snap kill Tony Stark but not the Hulk?",
    "match": "Snap Kill",
@@ -89,6 +99,16 @@
    "match": "Stormbreaker",
    "playlists": [],
    "look": "a dead star forge in deep space, a dwarf giant's silhouette at a cooling forge, molten metal pouring, a small tree sapling growing a handle"
+  },
+  {
+   "slug": "ff-first-steps-eggs",
+   "kind": "easter-eggs",
+   "question": "3 Easter eggs you missed in The Fantastic Four: First Steps",
+   "match": "First Steps Easter",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a 1960s retro-future city, a glowing TV set in a 1960s living room, a giant shadow rising from under a street"
   },
   {
    "slug": "why-doom-mask",
@@ -116,6 +136,16 @@
     "doomsday"
    ],
    "look": "a planet-sized silhouette in space, a planet glowing as it is drained, a silver light streaking ahead"
+  },
+  {
+   "slug": "thunderbolts-eggs",
+   "kind": "easter-eggs",
+   "question": "3 Easter eggs you missed in Thunderbolts*",
+   "match": "Thunderbolts Easter",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a tall tower at night with its old sign taken down, black shadows burned on a city wall, an empty office at the top"
   },
   {
    "slug": "steve-shield-sam",
@@ -218,6 +248,14 @@
    "look": "a city skyline at dawn, web-like light lines (no costume), an empty apartment"
   },
   {
+   "slug": "brand-new-day-eggs",
+   "kind": "easter-eggs",
+   "question": "3 Easter eggs you missed in Spider-Man: Brand New Day (spoilers)",
+   "match": "Brand New Day Easter",
+   "playlists": [],
+   "look": "a city street at dawn, a small apartment with old photos on a wall, web-like light lines in the sky"
+  },
+  {
    "slug": "doomsday-watch-order",
    "question": "What should you watch before Avengers: Doomsday?",
    "match": "Watch Before Avengers",
@@ -234,6 +272,16 @@
     "doomsday"
    ],
    "look": "a packed cinema, storm over a city, many silhouettes facing one masked figure"
+  },
+  {
+   "slug": "doomsday-eggs",
+   "kind": "easter-eggs",
+   "question": "3 Easter eggs you missed in Avengers: Doomsday (spoilers)",
+   "match": "Doomsday Easter Eggs",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a ruined city under two moons, a broken throne in an empty hall, a field of many flags"
   }
  ]
 }

@@ -80,6 +80,37 @@ Wikipedia's API may refuse direct requests from this machine). Write every fact 
   சிக்ஸ்டி டூல" or leave the year out. Numbers in words in the script, their digits in `shots.json`
   `caption_replace.ta`. No "..." (each one makes the voice stop).
 
+## 4b. Easter-egg topics (`"kind": "easter-eggs"`)
+
+The owner, 3 Dec 2026: "show the Easter eggs also". A topic with `"kind": "easter-eggs"` is not a Why question but
+**3 hidden details in one film or trailer**, each tied to what it points back to (a comic issue and year, an earlier
+film, an older show). Everything in the rules above still holds, and so do steps 5 to 10. Only these change:
+
+- **"Showing" an egg never means a still, a clip or a screenshot.** We show it the way this channel shows everything:
+  our own picture of the place or plain object (a flower ring on a lake, an old motorcycle, a 1960s TV), never a
+  Marvel design (no arc reactor, shield, suit, logo or poster), plus words on screen:
+  - a card `1`, `2`, `3` (`cards`, colour 35D7FF) as each egg starts;
+  - a name card saying where it points back to, e.g. `FANTASTIC FOUR #1 · 1961` or `ENDGAME · 2019`
+    (`names`, with a Tamil text that keeps the title and the number);
+  - where in the film or trailer it is, said in words ("the last shot of the trailer", "in Times Square"), never
+    a timestamp we have not read in a source.
+- **Sources for an egg:** Marvel.com, the filmmakers in an interview (Variety, The Hollywood Reporter, Deadline,
+  Collider, Empire), or Wikipedia. An egg found only on fan sites (GamesRadar, ScreenCrush, Den of Geek, IGN,
+  ComicBookMovie) needs two of them that agree, and is said as "fans spotted"; one that nobody confirms and only one
+  site has is left out. Write each egg's source lines in `sources.md`, with what the reference points back to and its
+  source (Wikipedia for the comic issue and year).
+- **Spoilers:** a released film's eggs only once its plot is on Wikipedia, with "(spoilers)" in the title. Trailer eggs
+  are from the trailers only, never from leaks.
+- **Script, 5 or 6 lines, 90 to 120 words:** line 1 opens on the most surprising egg as a claim with its detail and
+  asks the question ("In the Doomsday trailer, a ring of flowers floats on a lake. It is Tony's. Did you see the other 2?");
+  then one line per egg (what you see, then what it points back to; the best egg last); the last line asks which one they
+  spotted, with a one-word reply ("Which did you catch? Type 1, 2 or 3."). Hook score 60 or more as usual.
+- **Pictures:** about 3 per egg, from the topic's `look`; the narrator in outfit 2 (with the robot sidekick, which
+  "spots" things) for `k_intro` and `k_outro`.
+- **Title:** "3 Easter eggs" plus the film, containing the topic's `match` words, e.g. Tamil "Doomsday Trailer Easter
+  Eggs 🥚 நீங்க கவனிச்சீங்களா? #shorts"; English "3 Doomsday Trailer Easter Eggs You Missed #shorts".
+  Description line 1 names the 3 eggs in a few words; tags add "<film> easter eggs" and "easter eggs tamil".
+
 ## 5. Voice and the listening check
 
 ```bash
