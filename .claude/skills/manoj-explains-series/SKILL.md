@@ -1,6 +1,6 @@
 ---
 name: manoj-explains-series
-description: Make and schedule the next part of "MCU முழு கதை" on Manoj Explains - the whole Marvel Cinematic Universe story, in order, up to Avengers: Doomsday, in 20 long Tamil videos (16:9, 5-8 minutes each), narrated by Manoj's 3D anime self with only our own pictures, music and voice (no film clips, stills, posters, logos or AI pictures of Marvel characters), checked, uploaded private and scheduled. Use for "make the next MCU part", "run the MCU series", or when a scheduled task asks for an MCU series run.
+description: Make and schedule the next part of a long-video series on Manoj Explains: "MCU முழு கதை" (--series mcu-story) or one video per MCU character (--series mcu-characters) - the whole Marvel Cinematic Universe story, in order, up to Avengers: Doomsday, in 20 long Tamil videos (16:9, 5-8 minutes each), narrated by Manoj's 3D anime self with only our own pictures, music and voice (no film clips, stills, posters, logos or AI pictures of Marvel characters), checked, uploaded private and scheduled. Use for "make the next MCU part", "run the MCU series", or when a scheduled task asks for an MCU series run.
 ---
 
 # MCU முழு கதை: one run makes one part
@@ -100,6 +100,34 @@ Back up `$WORK` to the private dataset `Rggroups/manoj-explains-work` under `mcu
 
 `python3 videos/doodle/upload.py $WORK/upload.json`. A thumbnail refused with 403 (the channel is not phone-verified)
 does not stop the run: say so in the report.
+
+## The character series (`--series mcu-characters`)
+
+The owner, 4 Dec 2026: "post long video about each character in mcu ... from today onward". The plan is
+`videos/movies-explained/series/mcu-characters.json`: 40 characters, Doomsday's heroes first, one a day at 13:00
+India time from 4 Dec. Everything above holds, with these changes:
+
+- **Which part:** `python3 videos/movies-explained/next_part.py --series mcu-characters --max-ahead-days 2`. Exit
+  status 3 (too_far_ahead) means the series is far enough ahead: make nothing, report one line and stop.
+  `$WORK=$HOME/manoj-explains/mcu-char-NN/`; back up under `mcu-char-NN/`.
+- **Research:** the character's own English Wikipedia page (the "Marvel Cinematic Universe" sections, or the
+  character's MCU article such as "Thor (Marvel Cinematic Universe)") and the Plot of each film where they matter.
+  Verbatim text only, as above.
+- **Script, 12-16 sections, 5-8 minutes:** the hook (the character's most surprising fact or moment, in "you" words);
+  who they are and where they come from; their journey film by film, in release order, each with the year (the 3-5
+  moments everyone remembers, not every scene); what they can do (powers, skills, weapons named, never drawn); where
+  they are before Avengers: Doomsday (or how their story ended); the comment question and subscribe line. A theory is
+  called a theory.
+- **Pictures:** places, objects and silhouettes from the character's story (Asgard's golden halls, a frozen ship in
+  ice, a lab at night), never the character's costume, armour, mask, shield, hammer or face. Narrator outfit 1
+  (`kavi_1.jpg`) for `k_intro` and `k_outro`.
+- **Name cards:** the character's name (English and the plan's `name_ta`) at the start, and each film with its year.
+- **Thumbnail:** "#N" plus the character's name in big letters (2-3 words), the narrator on one side.
+- **Upload:** title `MCU Characters #N | <name_ta> முழு கதை | <English name>` (under 100 characters; must contain
+  "MCU Characters #N"); playlists: the plan's `playlist_id` (`PLTAQipftAD1I`, "MCU Characters தமிழில்"), plus "Before
+  Avengers: Doomsday" (`PLZRvSHPm-ZK4`) for characters listed in Doomsday's cast. English title "MCU Characters #N:
+  The Whole Story of <name>". Description line 3: "MCU Characters #N: one Marvel character's whole story, every day."
+- **Report:** as above, naming the character.
 
 ## Every video: the comment question and the subscribe line (the owner, 4 Dec 2026)
 

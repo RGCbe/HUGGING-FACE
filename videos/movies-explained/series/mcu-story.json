@@ -193,5 +193,7 @@
    "publish_at": "2026-12-17T12:30:00Z",
    "work": "~/manoj-explains/long-avengers-status (made 3-4 Dec in the owner's session)"
   }
- ]
+ ],
+ "match": "MCU",
+ "number_re": "Part\\s*(\\d+)\\b"
 }
