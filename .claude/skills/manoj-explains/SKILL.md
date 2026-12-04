@@ -202,6 +202,21 @@ Upload `$WORK` (pictures, voices, shots.json, scripts, out/*/video.mp4) to the P
 
 `python3 videos/doodle/upload.py $WORK/upload.json`
 
+## Every video: the comment question and the subscribe line (the owner, 4 Dec 2026)
+
+Views are not turning into subscribers (Manoj Explains on 4 Dec: 6,044 views, 9 subscribers, no comments on the Marvel
+Shorts). So every video, Short or long:
+
+- **The last spoken line** asks ONE question with a one-word answer, then says when the next one comes and asks for the
+  subscribe, in the same breath: e.g. "Thanos பக்கமா, Avengers பக்கமா? ஒரே வார்த்தை கமெண்ட்ல. அடுத்த கேள்வி நாளைக்கு
+  எட்டு மணிக்கு, subscribe பண்ணுங்க." Say the real next time from the schedule; never promise one that is not
+  scheduled. Keep it one line, after the story's own ending, never instead of it.
+- **The description** carries the same question in its first two lines (the only lines people see), with the one-word
+  answers in capitals ("THANOS or AVENGERS? 👇").
+- **The comment to pin:** write it in `$WORK/pin_comment.txt` (the question, the one-word answers, and "இந்த மாதிரி
+  ... தினமும் ...: subscribe பண்ணுங்க") and put it in the report under "Comment to pin". The YouTube API cannot pin a
+  comment, and runs do not post comments: the owner posts and pins it in YouTube Studio once the video is public.
+
 ## 10. Report
 
 One message with send_message to session_01CysHuPAVRvMwaMX52ZGwXv: the questions made, the Tamil video's link and when
