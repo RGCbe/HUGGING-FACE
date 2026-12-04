@@ -1,0 +1,197 @@
+{
+ "note": "The whole MCU story up to Avengers: Doomsday in 20 long Tamil videos (the owner, 4 Dec 2026: \"cover the entire marvel universe upto doomsday\", 20 parts). 16:9, 5-8 minutes, own pictures only. Each upload's title has 'MCU' and 'Part N'; next_part.py finds the first part not uploaded.",
+ "playlist_id": "PLHBRptfmH7Kk",
+ "doomsday_playlist_id": "PLZRvSHPm-ZK4",
+ "parts": [
+  {
+   "part": 1,
+   "title_en": "The beginning: Iron Man and the Hulk",
+   "covers": [
+    "Iron Man (2008)",
+    "The Incredible Hulk (2008)"
+   ],
+   "publish_at": "2026-12-05T03:30:00Z"
+  },
+  {
+   "part": 2,
+   "title_en": "Iron Man 2 and Thor",
+   "covers": [
+    "Iron Man 2 (2010)",
+    "Thor (2011)"
+   ],
+   "publish_at": "2026-12-05T12:30:00Z"
+  },
+  {
+   "part": 3,
+   "title_en": "Captain America and the Tesseract",
+   "covers": [
+    "Captain America: The First Avenger (2011)"
+   ],
+   "publish_at": "2026-12-06T03:30:00Z"
+  },
+  {
+   "part": 4,
+   "title_en": "The Avengers assemble",
+   "covers": [
+    "The Avengers (2012)"
+   ],
+   "publish_at": "2026-12-06T12:30:00Z"
+  },
+  {
+   "part": 5,
+   "title_en": "Iron Man 3 and Thor: The Dark World",
+   "covers": [
+    "Iron Man 3 (2013)",
+    "Thor: The Dark World (2013)"
+   ],
+   "publish_at": "2026-12-07T03:30:00Z"
+  },
+  {
+   "part": 6,
+   "title_en": "The Winter Soldier and the Guardians",
+   "covers": [
+    "Captain America: The Winter Soldier (2014)",
+    "Guardians of the Galaxy (2014)"
+   ],
+   "publish_at": "2026-12-07T12:30:00Z"
+  },
+  {
+   "part": 7,
+   "title_en": "Age of Ultron and Ant-Man",
+   "covers": [
+    "Avengers: Age of Ultron (2015)",
+    "Ant-Man (2015)"
+   ],
+   "publish_at": "2026-12-08T03:30:00Z"
+  },
+  {
+   "part": 8,
+   "title_en": "Civil War: the Avengers split",
+   "covers": [
+    "Captain America: Civil War (2016)"
+   ],
+   "publish_at": "2026-12-08T12:30:00Z"
+  },
+  {
+   "part": 9,
+   "title_en": "Doctor Strange, Guardians 2 and Spider-Man",
+   "covers": [
+    "Doctor Strange (2016)",
+    "Guardians of the Galaxy Vol. 2 (2017)",
+    "Spider-Man: Homecoming (2017)"
+   ],
+   "publish_at": "2026-12-09T03:30:00Z"
+  },
+  {
+   "part": 10,
+   "title_en": "Ragnarok and Black Panther",
+   "covers": [
+    "Thor: Ragnarok (2017)",
+    "Black Panther (2018)"
+   ],
+   "publish_at": "2026-12-09T12:30:00Z"
+  },
+  {
+   "part": 11,
+   "title_en": "Infinity War: Thanos wins",
+   "covers": [
+    "Avengers: Infinity War (2018)",
+    "Ant-Man and the Wasp (2018)"
+   ],
+   "publish_at": "2026-12-10T03:30:00Z"
+  },
+  {
+   "part": 12,
+   "title_en": "Captain Marvel and Endgame",
+   "covers": [
+    "Captain Marvel (2019)",
+    "Avengers: Endgame (2019)"
+   ],
+   "publish_at": "2026-12-10T12:30:00Z"
+  },
+  {
+   "part": 13,
+   "title_en": "After Endgame: Far From Home, WandaVision, Falcon",
+   "covers": [
+    "Spider-Man: Far From Home (2019)",
+    "WandaVision (2021)",
+    "The Falcon and the Winter Soldier (2021)"
+   ],
+   "publish_at": "2026-12-11T03:30:00Z"
+  },
+  {
+   "part": 14,
+   "title_en": "The multiverse opens: Loki, Black Widow, Shang-Chi, Eternals",
+   "covers": [
+    "Loki season 1 (2021)",
+    "Black Widow (2021)",
+    "Shang-Chi and the Legend of the Ten Rings (2021)",
+    "Eternals (2021)"
+   ],
+   "publish_at": "2026-12-11T12:30:00Z"
+  },
+  {
+   "part": 15,
+   "title_en": "Hawkeye and No Way Home",
+   "covers": [
+    "Hawkeye (2021)",
+    "Spider-Man: No Way Home (2021)"
+   ],
+   "publish_at": "2026-12-12T12:30:00Z"
+  },
+  {
+   "part": 16,
+   "title_en": "Multiverse of Madness and Love and Thunder",
+   "covers": [
+    "Moon Knight (2022)",
+    "Doctor Strange in the Multiverse of Madness (2022)",
+    "Ms. Marvel (2022)",
+    "Thor: Love and Thunder (2022)",
+    "She-Hulk: Attorney at Law (2022)"
+   ],
+   "publish_at": "2026-12-13T12:30:00Z"
+  },
+  {
+   "part": 17,
+   "title_en": "Wakanda Forever, Kang and Guardians 3",
+   "covers": [
+    "Black Panther: Wakanda Forever (2022)",
+    "Ant-Man and the Wasp: Quantumania (2023)",
+    "Guardians of the Galaxy Vol. 3 (2023)",
+    "Loki season 2 (2023)",
+    "The Marvels (2023)"
+   ],
+   "publish_at": "2026-12-14T12:30:00Z"
+  },
+  {
+   "part": 18,
+   "title_en": "Deadpool & Wolverine and a new Captain America",
+   "covers": [
+    "Deadpool & Wolverine (2024)",
+    "Captain America: Brave New World (2025)",
+    "Daredevil: Born Again (2025)"
+   ],
+   "publish_at": "2026-12-15T12:30:00Z"
+  },
+  {
+   "part": 19,
+   "title_en": "Thunderbolts, the Fantastic Four and Brand New Day",
+   "covers": [
+    "Thunderbolts* (2025)",
+    "The Fantastic Four: First Steps (2025)",
+    "Ironheart (2025)",
+    "Spider-Man: Brand New Day (2026)"
+   ],
+   "publish_at": "2026-12-16T12:30:00Z"
+  },
+  {
+   "part": 20,
+   "title_en": "Where every Avenger is before Doomsday",
+   "covers": [
+    "Avengers: Doomsday (2026): the set-up"
+   ],
+   "publish_at": "2026-12-17T12:30:00Z",
+   "work": "~/manoj-explains/long-avengers-status (made 3-4 Dec in the owner's session)"
+  }
+ ]
+}

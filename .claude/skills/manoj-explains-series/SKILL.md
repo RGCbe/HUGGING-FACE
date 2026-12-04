@@ -1,0 +1,108 @@
+---
+name: manoj-explains-series
+description: Make and schedule the next part of "MCU முழு கதை" on Manoj Explains - the whole Marvel Cinematic Universe story, in order, up to Avengers: Doomsday, in 20 long Tamil videos (16:9, 5-8 minutes each), narrated by Manoj's 3D anime self with only our own pictures, music and voice (no film clips, stills, posters, logos or AI pictures of Marvel characters), checked, uploaded private and scheduled. Use for "make the next MCU part", "run the MCU series", or when a scheduled task asks for an MCU series run.
+---
+
+# MCU முழு கதை: one run makes one part
+
+The owner, 3-4 Dec 2026: "I need long video for marvel ... 5 to 10 min" and "cover the entire marvel universe upto
+doomsday ... 20" parts. The plan is `videos/movies-explained/series/mcu-story.json`: 20 parts, each with the films and
+shows it covers and its publish time (two a day 5-11 Dec, one a day 12-16 Dec, part 20 on 17 Dec, the day before
+Doomsday opens). Part 20 ("where every Avenger is") is the worked example: its work files are in the private dataset
+`Rggroups/manoj-explains-work` under `long-avengers-status/` (`script_en.txt`, `script_ta.txt`, `sources.md`,
+`shots.json`, `pics/images.json`).
+
+Everything in `.claude/skills/manoj-explains/SKILL.md` holds unless this page says otherwise: read its "rules that are
+never broken" (no clips, stills, posters, logos, actors' faces, or AI pictures of any character, costume, mask, shield
+or weapon; every fact sourced; the AI and fan-channel lines in the description) and its steps 1 (ready the container),
+5 (voice and listening check), 7 (clarity) and 8 (keep the work files). The owner decided on 4 Dec 2026 to keep the
+series clip-free ("own pictures now").
+
+**Do not commit or push. Never print a key.** Work in `$WORK=$HOME/manoj-explains/mcu-part-NN/` (NN = 01-20).
+
+## 1. Which part
+
+```bash
+python3 videos/movies-explained/next_part.py   # {"part": {part, title_en, covers, publish_at}, "publish_at": ...}
+```
+
+Exit status 2: every part is uploaded; report that and stop. Part 20 is already made: if it is next, upload it from
+the dataset's `long-avengers-status/` (step 7) with its `out/ta/video.mp4`, and stop.
+
+## 2. Research: `sources.md`
+
+For every film or show in `covers`, read its English Wikipedia page's Plot (and the mid- and post-credits scenes) with
+the web-fetch agent. Use only what is in the verbatim text it quotes; when it says a part was only summarised, leave
+that fact out or read that section again. Write each fact with its page.
+
+## 3. Script: 12-16 sections, 5-8 minutes
+
+- `script_en.txt` (the outline, never voiced) then `script_ta.txt`, one section per line, each starting with an
+  emotion tag. About 800-1,000 English words; in Tamil about 10,000-13,000 characters (the voice runs about 36
+  characters a second, so 11,000 is about 5.5 minutes).
+- Section 1 is the hook: the most surprising moment of this part as a claim with a concrete detail, in "you" words,
+  then the question the part answers. Score it with `.claude/skills/yt-script/hookscore.py` (60 or more).
+- Then the films in release order, each as 2-4 sections: what happens, the turn, and the one thing from it that matters
+  later ("இது தான் Infinity War-க்கு முதல் படி"). Say which film and year at its start ("Iron Man, 2008").
+- The last section: one line on what comes next ("அடுத்த Part-ல: ...") and a comment question with a one-word answer.
+- Spoken Tamil the way Tamil Marvel fans talk: Marvel words stay English; numbers in words in the script, their digits
+  in `shots.json` `caption_replace.ta`; no "...". A theory is called a theory.
+
+## 4. Voice
+
+As in the Shorts skill step 5: `eleven.py ... --sections 1,...,N --stability 0.5 --similarity 0.9`, then Whisper
+(medium) on every section: Tamil at 0.8 or more, first and last words there. Long sections can be heard badly at the
+start by the full-file pass: listen again to the first 8 seconds with `language="ta"` before re-voicing.
+
+## 5. Pictures: 16:9, about one per 7 seconds (40-50)
+
+`$WORK/pics/images.json` like part 20's: `"aspect": "16:9"`, the style string ending "wide horizontal widescreen
+composition. No text, no letters, no logos, no symbols, no recognisable people, no superhero costumes, no armour.",
+`k_intro` and `k_outro` with the narrator in outfit 4 (long compilations: `kavi_4.jpg` plus `kavi_face.png`), and the
+story told with places, plain objects and dark silhouettes (a cave with sparks for Iron Man's escape, a cracked
+desert crater for a hammer, a frozen plane in ice). Characters are never drawn: no armour, shield, hammer, gauntlet,
+stones in a glove, or green cloak and mask. A villain is a shadow on a wall or a storm. Look at every picture on
+contact sheets; redo any with text, a copied design, wrong limbs or a face that looks like an actor.
+
+Draw: `python3 videos/doodle/imagegen.py $WORK/pics/images.json $WORK/pics --engine auto`.
+
+## 6. The video
+
+`$WORK/shots.json` with `"size": "landscape"` and `"music_style": "score"`, one section per script line (moods from
+`doodle/score.py` MOODS), a card when each film starts (its year, e.g. `"2008"`), name cards for the film
+(e.g. `IRON MAN · 2008` / Tamil `Iron Man · 2008`) and for each new hero. Then:
+
+```bash
+python3 videos/movies-explained/lore_video.py $WORK ta
+python3 videos/doodle/clarity.py $WORK/out/ta/video.mp4   # CLEAR, or nothing is uploaded
+```
+
+Check frames at every card and name card (Tamil joined, nothing cut at the edges) and the length (5-8 minutes).
+
+Thumbnail `$WORK/thumb.jpg`, 1280x720: the part's strongest picture, the narrator cut-out from `k_intro` on one side,
+and big text "PART N" plus 2-4 Tamil or English words (Mukta Malar ExtraBold from `videos/movies-explained/fonts`).
+
+## 7. Back up and upload
+
+Back up `$WORK` to the private dataset `Rggroups/manoj-explains-work` under `mcu-part-NN/` (refuse if not private).
+
+`$WORK/upload.json` as in the Shorts skill step 9, with:
+- `"title"`: `MCU முழு கதை Part N | <Tamil words> ` plus the English film names, under 100 characters (no `#shorts`).
+  It must contain "MCU" and "Part N": that is how `next_part.py` knows it is done.
+- `"publish_at"`: next_part.py's `publish_at`. `"thumbnail"`: `$WORK/thumb.jpg`.
+- `"playlists"`: `series.playlist_id` (`PLHBRptfmH7Kk`, "MCU முழு கதை தமிழில் | The Whole Marvel Story in Tamil"), and
+  for parts 18-20 also "Before Avengers: Doomsday" (`PLZRvSHPm-ZK4`).
+- Description: two lines on what this part covers; a line "Part N of 20: the whole MCU story before Avengers:
+  Doomsday."; the chapters (`0:00 ...`, one per film, from the section times in `out/ta/plan.json` or the voice
+  lengths); "Sources:" with the Wikipedia pages; the AI and fan-channel lines; 3 hashtags.
+- The English and the other `localize_to` titles and descriptions as in the Shorts skill ("The Whole MCU Story, Part N:
+  ...").
+
+`python3 videos/doodle/upload.py $WORK/upload.json`. A thumbnail refused with 403 (the channel is not phone-verified)
+does not stop the run: say so in the report.
+
+## 8. Report
+
+Send one message with send_message to session_01CysHuPAVRvMwaMX52ZGwXv (if that fails, put it in the run's final
+message): the part, its link and when it goes public (India time), its length, the hook score, the clarity numbers,
+anything redone and why, anything that failed.
