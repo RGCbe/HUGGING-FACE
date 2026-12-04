@@ -44,7 +44,7 @@ MUSIC_UNDER_VOICE_DB = 9  # the bed 9 dB under the voice's average: about 20 dB 
 W, H, FPS = 1080, 1920, 30  # set to 1920x1080 in main() for a landscape video
 # where the captions, cards and name cards sit, as parts of the frame height: vertical (the Shorts safe band) and landscape
 LAYOUT = {"vertical": {"cap": 1390 / 1920, "card": 820 / 1920, "name": 240 / 1920, "scale": 1.0},
-          "landscape": {"cap": 960 / 1080, "card": 470 / 1080, "name": 60 / 1080, "scale": 0.72}}
+          "landscape": {"cap": 960 / 1080, "card": 470 / 1080, "name": 60 / 1080, "scale": 0.72, "card_scale": 1.6}}
 L = LAYOUT["vertical"]
 SR = 44100
 GAP = 0.18  # silence between sections
@@ -175,7 +175,7 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},{round(CAP_SIZE[lang] * L["scale"])},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,{sp},0,1,9,4,5,60,60,0,1
-Style: Card,{FONT['en'] if lang == 'en' else font},{round((210 if lang == 'en' else 170) * L['scale'])},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,{sp * 2},0,1,12,6,5,40,40,0,1
+Style: Card,{FONT['en'] if lang == 'en' else font},{round((210 if lang == 'en' else 170) * L.get('card_scale', L['scale']))},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,{sp * 2},0,1,12,6,5,40,40,0,1
 Style: Name,{font},{88 if lang == 'en' else 72},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,{sp * 2},0,1,0,0,7,0,0,0,1
 
 [Events]
