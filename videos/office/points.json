@@ -1,6 +1,6 @@
 {
  "note": "Points that the top Tamil office / IT videos make, in OUR words (never theirs), each with the videos it came from. A run picks an unused point of a hot theme and invents a story that carries it. Refreshed weekly in the owner's main session, where the video-transcript tool works (scheduled runs cannot attach it). Never taken: anyone's personal story, sensitive gossip, sponsor or course pitches, unsourced numbers.",
- "updated": "2026-11-22",
+ "updated": "2026-12-06",
  "points": [
   {
    "id": "p001",
@@ -187,6 +187,62 @@
    "point": "When a manager piles on new urgent work and changes old requests, ask in writing which comes first and what can wait, so you aren't blamed for all of it at once.",
    "from": [
     "933m-LSM4kg"
+   ]
+  },
+  {
+   "id": "p024",
+   "theme": "layoff / job loss",
+   "point": "In a big layoff there is no announcement for everyone: only the people let go get a mail and a short meeting invite; the rest hear it from colleagues or the news. Pay usually doesn't stop that day: severance is often some months' pay by experience. Read your company's severance rules now, not on that day.",
+   "from": [
+    "EdYPeFTgUN4"
+   ]
+  },
+  {
+   "id": "p025",
+   "theme": "layoff / job loss",
+   "point": "Someone who was already interview-ready when the layoff mail came turns the severance months into a bridge to the next job, not a waiting room. Keep your resume and one or two interviews warm even when things are fine.",
+   "from": [
+    "EdYPeFTgUN4"
+   ]
+  },
+  {
+   "id": "p026",
+   "theme": "layoff / job loss",
+   "point": "'Silent firing': no hike, no promotion, the work of people who left piled on the ones who stay, until someone resigns on their own. Don't resign in anger: write down the extra work you are carrying, and line up the next step before you leave.",
+   "from": [
+    "yq5T2ZCQSPE"
+   ]
+  },
+  {
+   "id": "p027",
+   "theme": "salary / money",
+   "point": "When jobs feel uncertain, don't sign up for a new car or a big EMI on the strength of this month's salary. Spend the bonus on a cushion first (fixed deposit, a fund), so a lost job doesn't also mean a missed EMI.",
+   "from": [
+    "yq5T2ZCQSPE"
+   ]
+  },
+  {
+   "id": "p028",
+   "theme": "first job / fresher",
+   "point": "Companies cut costs with AI mostly by not hiring for empty seats, not by firing: when three people can do five people's work, the two openings simply never appear. That is why entry-level jobs feel scarce. Freshers who can check, test and question what AI produces are the ones still hired.",
+   "from": [
+    "VUbQwWl8HWE"
+   ]
+  },
+  {
+   "id": "p029",
+   "theme": "first job / fresher",
+   "point": "For a fresher, a couple of practice problems every day (data structures in one language) beats a long course done once. The ones who use AI tools to finish real tickets, not just write prompts, grow fastest after joining.",
+   "from": [
+    "8Xkx7lcInuQ"
+   ]
+  },
+  {
+   "id": "p030",
+   "theme": "first job / fresher",
+   "point": "Don't leave a core engineering field (mechanical, electrical, civil) for IT only because IT looks like an easier lifestyle; move only if you truly like the work and will keep learning on your own.",
+   "from": [
+    "8Xkx7lcInuQ"
    ]
   }
  ]
