@@ -1,0 +1,26 @@
+[
+ {
+  "prompt": "2girls, a smiling woman about 40 years old with black hair in a bun and a few grey strands, in a white cotton sari, holding a steel tea kettle, standing next to a little girl about 8 years old with long black hair and a red ribbon holding a small steel cup, full body, in front of a small roadside tea stall, daytime, family photo pose, looking at viewer",
+  "negative": "frame, photo frame, border, hands holding photo, red nails, extra people, night",
+  "w": 1024,
+  "h": 1024,
+  "name": "photo_s11",
+  "seed": 11
+ },
+ {
+  "prompt": "2girls, a smiling woman about 40 years old with black hair in a bun and a few grey strands, in a white cotton sari, holding a steel tea kettle, standing next to a little girl about 8 years old with long black hair and a red ribbon holding a small steel cup, full body, in front of a small roadside tea stall, daytime, family photo pose, looking at viewer",
+  "negative": "frame, photo frame, border, hands holding photo, red nails, extra people, night",
+  "w": 1024,
+  "h": 1024,
+  "name": "photo_s23",
+  "seed": 23
+ },
+ {
+  "prompt": "2girls, a smiling woman about 40 years old with black hair in a bun and a few grey strands, in a white cotton sari, holding a steel tea kettle, standing next to a little girl about 8 years old with long black hair and a red ribbon holding a small steel cup, full body, in front of a small roadside tea stall, daytime, family photo pose, looking at viewer",
+  "negative": "frame, photo frame, border, hands holding photo, red nails, extra people, night",
+  "w": 1024,
+  "h": 1024,
+  "name": "photo_s41",
+  "seed": 41
+ }
+]
