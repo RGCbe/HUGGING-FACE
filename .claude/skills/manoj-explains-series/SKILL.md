@@ -20,6 +20,17 @@ series clip-free ("own pictures now").
 
 **Do not commit or push. Never print a key.** Work in `$WORK=$HOME/manoj-explains/mcu-part-NN/` (NN = 01-20).
 
+## 0. First: can pictures be made, and is there saved work? (the owner, 8 Dec 2026: save usage)
+
+Before reading sources, writing or voicing anything:
+
+1. Install nothing yet, and run `python3 videos/doodle/pictures_ready.py --need 45`. If it says NOT READY, make
+   nothing: report its one line (and when Cloudflare resets, 00:00 UTC) and stop. A run that writes a script and
+   voice and then cannot draw wastes the owner's Claude usage and voice credits.
+2. Look in this recipe's private dataset for a folder of the same topic or part left by an earlier run that did not
+   upload (a `STATUS.md`, `STATUS.txt` or `NEXT_RUN*.md`, a script, a `voice_*` folder). If there is one, download it
+   and carry on from the first step it did not finish. Never write or voice again what is already there and checked.
+
 ## 1. Which part
 
 ```bash
