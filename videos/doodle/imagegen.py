@@ -19,7 +19,8 @@ Engines:
               unused; the first picture wakes it (a few minutes).
   auto        own, and Cloudflare for the rest if the own Space's GPU time is used up (or it is down).
   cloudflare  FLUX.2 [klein] 4B (Apache-2.0) on Cloudflare Workers AI: 1664x928, about 60 pictures a
-              day on the free plan (10,000 neurons, reset at 00:00 UTC). Needs CF_ACCOUNT_ID and
+              day per account on the free plan (10,000 neurons, reset at 00:00 UTC); when one account is used up
+              it moves to CF_ACCOUNT_ID_2/CF_API_TOKEN_2, then _3 and so on. Needs CF_ACCOUNT_ID and
               CF_API_TOKEN (a "Workers AI" API token). If "style_ref" names a picture that already
               exists in OUT_DIR, a small copy of it is sent as a reference, so new pictures copy its style.
   qwen        Qwen-Image (Apache-2.0) on a Hugging Face ZeroGPU Space, 1664x928. Needs HF_TOKEN; the
@@ -103,28 +104,56 @@ def multipart(fields, filename=None):
     return body + f"--{boundary}--\r\n".encode(), f"multipart/form-data; boundary={boundary}"
 
 
+def cf_accounts():
+    # the owner's Cloudflare accounts, each with its own free daily allowance (8 Dec 2026: a second account added):
+    # CF_ACCOUNT_ID/CF_API_TOKEN, then CF_ACCOUNT_ID_2/CF_API_TOKEN_2, _3, ... Keys go only to api.cloudflare.com.
+    out, n = [], 1
+    while True:
+        sfx = "" if n == 1 else f"_{n}"
+        acc, tok = os.environ.get("CF_ACCOUNT_ID" + sfx, "").strip(), os.environ.get("CF_API_TOKEN" + sfx, "").strip()
+        if not (acc and tok):
+            if n > 1:
+                return out
+        else:
+            out.append((acc, tok))
+        n += 1
+        if n > 9:
+            return out
+
+
+CF_ACCOUNTS, cf_at = cf_accounts(), 0
+
+
 def cloudflare(prompt, seed, refs):
+    global cf_at
     w, h = SIZES[aspect]
     fields = {"prompt": prompt, "width": w, "height": h, "seed": seed}
     for i, ref in enumerate(r for r in refs if r):  # image 0, image 1, ... in the order given
         fields[f"input_image_{i}"] = ref
-    url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/{CF_MODEL}"
-    for _ in range(2):
-        body, ctype = multipart(fields)
-        req = urllib.request.Request(url, data=body, method="POST",
-                                     headers={"Authorization": "Bearer " + os.environ["CF_API_TOKEN"], "Content-Type": ctype})
-        try:
-            with urllib.request.urlopen(req, timeout=300) as r:
-                return base64.b64decode(json.load(r)["result"]["image"])
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")
-            if "seed" in detail and "seed" in fields:  # this model version may not take a seed
-                del fields["seed"]
-                continue
-            if e.code == 429 or "neurons" in detail.lower():
-                raise QuotaUsedUp(detail)
-            raise RuntimeError(f"Workers AI answered {e.code}: {detail[:300]}")
-    raise RuntimeError("Workers AI refused the request")
+    while cf_at < len(CF_ACCOUNTS):
+        acc, tok = CF_ACCOUNTS[cf_at]
+        url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}"
+        for _ in range(2):
+            body, ctype = multipart(fields)
+            req = urllib.request.Request(url, data=body, method="POST",
+                                         headers={"Authorization": "Bearer " + tok, "Content-Type": ctype})
+            try:
+                with urllib.request.urlopen(req, timeout=300) as r:
+                    return base64.b64decode(json.load(r)["result"]["image"])
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode(errors="replace")
+                if "seed" in detail and "seed" in fields:  # this model version may not take a seed
+                    del fields["seed"]
+                    continue
+                if e.code == 429 or "neurons" in detail.lower():
+                    print(f"Cloudflare account {cf_at + 1} of {len(CF_ACCOUNTS)}: today's allowance is used up",
+                          file=sys.stderr)
+                    break
+                raise RuntimeError(f"Workers AI answered {e.code}: {detail[:300]}")
+        else:
+            raise RuntimeError("Workers AI refused the request")
+        cf_at += 1
+    raise QuotaUsedUp("every Cloudflare account's daily allowance is used up (resets 00:00 UTC)")
 
 
 def hf_headers(extra=None):

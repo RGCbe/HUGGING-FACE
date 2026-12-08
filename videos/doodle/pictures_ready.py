@@ -6,7 +6,8 @@ stops in a minute instead of after its script and voice are made (the owner's ch
 Checks, in order:
 1. The owner's own private Space Rggroups/pictures (HF_TOKEN, sent only to huggingface.co): RUNNING or SLEEPING
    counts as ready. PAUSED does not: a paused Space needs the owner (and ZeroGPU needs his PRO plan).
-2. Cloudflare Workers AI (CF_ACCOUNT_ID, CF_API_TOKEN, sent only to api.cloudflare.com): one small test picture.
+2. Cloudflare Workers AI, every account set (CF_ACCOUNT_ID/CF_API_TOKEN, then _2, _3 ...; sent only to
+   api.cloudflare.com): one small test picture on the first account that still has allowance.
    The free plan gives about 60 pictures a day (reset 00:00 UTC), so with only Cloudflare a run that needs more
    than 40 pictures (--need) is told it may run out.
 
@@ -44,8 +45,15 @@ if tok:
 else:
     why.append("HF_TOKEN is not set")
 
-acc, cft = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_API_TOKEN", "").strip()
-if acc and cft:
+accounts = []
+for n in range(1, 10):
+    sfx = "" if n == 1 else f"_{n}"
+    acc, cft = os.environ.get("CF_ACCOUNT_ID" + sfx, "").strip(), os.environ.get("CF_API_TOKEN" + sfx, "").strip()
+    if acc and cft:
+        accounts.append((n, acc, cft))
+if not accounts:
+    why.append("no Cloudflare account (CF_ACCOUNT_ID and CF_API_TOKEN) is set")
+for n, acc, cft in accounts:
     url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}"
     b = "pr" + "eadycheck"
     body = (f"--{b}\r\nContent-Disposition: form-data; name=\"prompt\"\r\n\r\na plain white cup on a table\r\n"
@@ -56,21 +64,20 @@ if acc and cft:
     try:
         r = json.load(urllib.request.urlopen(req, timeout=120))
         if r.get("result", {}).get("image"):
-            if a.need > 40:
-                print(f"ready: cloudflare (warning: this run needs {a.need} pictures and the free plan gives about "
-                      "60 a day, shared by every run)")
-            else:
-                print("ready: cloudflare")
+            left = len(accounts) - n + 1
+            msg = f"ready: cloudflare (account {n}; {left} of {len(accounts)} accounts left today)"
+            if a.need > 40 * left:
+                msg += (f" warning: this run needs {a.need} pictures and each free account gives about 60 a day, "
+                        "shared by every run")
+            print(msg)
             sys.exit(0)
-        why.append("Cloudflare answered without a picture")
+        why.append(f"Cloudflare account {n} answered without a picture")
     except urllib.error.HTTPError as e:
         d = e.read().decode(errors="replace")
-        why.append("Cloudflare daily picture allowance is used up (resets 00:00 UTC)"
-                   if e.code == 429 or "neurons" in d.lower() else f"Cloudflare answered {e.code}")
+        why.append(f"Cloudflare account {n}: daily allowance used up (resets 00:00 UTC)"
+                   if e.code == 429 or "neurons" in d.lower() else f"Cloudflare account {n} answered {e.code}")
     except (urllib.error.URLError, OSError, ValueError) as e:
-        why.append(f"Cloudflare not reachable: {e}")
-else:
-    why.append("CF_ACCOUNT_ID or CF_API_TOKEN is not set")
+        why.append(f"Cloudflare account {n} not reachable: {e}")
 
 print("NOT READY: " + "; ".join(why))
 sys.exit(1)
