@@ -33,3 +33,17 @@ Patterns work like the Python `allow_patterns`: `*` also matches `/`. Examples u
 vid work push --repo Rggroups/manoj-explains-work --dir "$WORK" --prefix "$SLUG"
 vid work pull --repo Rggroups/frank-ep01-work --dir ep01 --include 'out/clips/*' --include 'voice/*'
 ```
+
+## How scheduled runs get the program
+
+GitHub Actions (`.github/workflows/rust.yml`) checks every change to `rust/` (fmt, clippy, tests, `cargo audit`,
+OSV scanner) and publishes a static Linux binary to the rolling release `vid-<branch>` (slashes become dashes), with
+its `.sha256`. A run gets it with:
+
+```bash
+VID=$(rust/scripts/get-vid.sh | tail -1)
+"$VID" version
+```
+
+The script checks the SHA-256 and that the binary was built from this checkout's `rust/` tree; otherwise it builds
+from source with `cargo build --release --locked`.
