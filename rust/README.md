@@ -3,7 +3,7 @@
 Every project in this repository moves from Python to Rust (owner's decision, 8 Dec 2026; design in
 `docs/superpowers/specs/2026-12-08-rust-migration-design.md`). This workspace holds:
 
-- `vidcore`: the shared library (keys, web requests, ffmpeg, Hugging Face datasets, text shaping).
+- `vidcore`: the shared library (keys, web requests, ffmpeg, Hugging Face datasets, text shaping with harfrust).
 - `vid`: one program with a subcommand per job.
 - `testserver`: a small HTTP server used only by tests.
 

@@ -12,6 +12,7 @@ serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 base64.workspace = true
+harfrust.workspace = true
 
 [dev-dependencies]
 testserver = { path = "../testserver" }
