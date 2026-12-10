@@ -71,6 +71,20 @@ enum Cmd {
         #[arg(long, default_value_t = 1)]
         seed: u64,
     },
+    /// Music that follows the story's moods, plus a stings track (<OUT>_stings.wav) for punchlines
+    Score {
+        /// WAV file to write
+        out: PathBuf,
+        seconds: f64,
+        /// render.mjs --events output (mood cues and stings)
+        #[arg(long)]
+        events: Option<PathBuf>,
+        #[arg(long, default_value_t = 1)]
+        seed: u64,
+        /// General MIDI sound font
+        #[arg(long, default_value = vid::score::DEFAULT_SF2)]
+        sf2: PathBuf,
+    },
     /// Keep a work folder in the owner's private Hugging Face dataset
     Work {
         #[command(subcommand)]
@@ -185,6 +199,40 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
             vidcore::wav::write_wav_i16(&out, vid::music::SR, 2, &m)?;
             let secs = m.len() as f64 / 2.0 / vid::music::SR as f64;
             println!("wrote {}: {secs:.1}s at {bpm:.0} bpm", out.display());
+        }
+        Cmd::Score {
+            out,
+            seconds,
+            events,
+            seed,
+            sf2,
+        } => {
+            let events = match events {
+                Some(p) => vidcore::events::read_events(&p)?,
+                None => Vec::new(),
+            };
+            let o = vid::score::ScoreOptions { seed, sf2 };
+            let s = vid::score::render_score(seconds, &events, &o)?;
+            for line in &s.log {
+                println!("{line}");
+            }
+            vidcore::wav::write_wav_i16(&out, vid::score::SR, 2, &s.music)?;
+            if let Some(stings) = &s.stings {
+                let mut path = out.with_extension("").into_os_string();
+                path.push("_stings.wav");
+                vidcore::wav::write_wav_i16(
+                    std::path::Path::new(&path),
+                    vid::score::SR,
+                    2,
+                    stings,
+                )?;
+            }
+            let extra = if s.stings.is_some() {
+                " and its stings"
+            } else {
+                ""
+            };
+            println!("wrote {}{extra}", out.display());
         }
         Cmd::Work { cmd } => run_work(cmd)?,
     }
