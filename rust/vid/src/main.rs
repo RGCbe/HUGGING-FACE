@@ -28,6 +28,15 @@ enum Cmd {
         #[arg(required = true)]
         files: Vec<PathBuf>,
     },
+    /// Sound effects (pop, stamp, whoosh, ding) on one mono track, from render events
+    Sfx {
+        /// render.mjs --events output
+        events: PathBuf,
+        /// Length of the track
+        seconds: f64,
+        /// WAV file to write
+        out: PathBuf,
+    },
     /// Keep a work folder in the owner's private Hugging Face dataset
     Work {
         #[command(subcommand)]
@@ -95,6 +104,16 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
         }
         Cmd::Version { tree: true } => println!("{TREE}"),
         Cmd::Version { tree: false } => println!("vid {} (tree {TREE})", env!("CARGO_PKG_VERSION")),
+        Cmd::Sfx {
+            events,
+            seconds,
+            out,
+        } => {
+            let events = vidcore::events::read_events(&events)?;
+            let track = vid::sfx::track(&events, seconds);
+            vidcore::wav::write_wav_i16(&out, vid::sfx::SR, 1, &track)?;
+            println!("wrote {}", out.display());
+        }
         Cmd::Work { cmd } => run_work(cmd)?,
     }
     Ok(ExitCode::SUCCESS)
