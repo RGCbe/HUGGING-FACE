@@ -35,3 +35,14 @@ How each column is checked:
 ## Not checked
 
 - Transitive crates without a build script were not read line by line; they are covered only by `cargo audit` and OSV.
+- NVD was searched for the direct dependencies and the crate families named in the table, not for every one of the
+  207 crates in `Cargo.lock`.
+- `unsafe` code (in harfrust, aws-lc-rs, tokio and others) was not reviewed.
+- Security policies were looked up only for the direct dependencies.
+- The `cargo-audit` and `osv-scanner` that CI builds in each run were not themselves checked beyond pinning their
+  versions (`--locked` for cargo-audit; Go module checksums for osv-scanner).
+
+## Last full check
+
+10 Dec 2026, end of phase 0: `cargo audit` found 0 vulnerabilities in 207 crates; `osv-scanner scan source -L
+Cargo.lock` found no issues. The same two checks run in CI on every change to `rust/`.

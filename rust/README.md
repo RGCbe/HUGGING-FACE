@@ -47,3 +47,12 @@ VID=$(rust/scripts/get-vid.sh | tail -1)
 
 The script checks the SHA-256 and that the binary was built from this checkout's `rust/` tree; otherwise it builds
 from source with `cargo build --release --locked`.
+
+## Checked live (10 Dec 2026, end of phase 0)
+
+- Round trip on the scratch private dataset `Rggroups/rust-work-test`: `env.sh` was skipped, `a.txt` and a 12 MB
+  random file (LFS) went up, came back byte for byte, and a second pull kept the LFS file (`up to date 1`). The
+  dataset stayed private.
+- Read only on real data: `vid work ls` listed 4002 files in `Rggroups/manoj-explains-work`, and pulling the JSON
+  files of `mcu-char-06` gave the same sizes as the listing. Nothing was written to the real datasets.
+- Nothing comes back to the channels in phase 0: all scheduled jobs stay paused.
