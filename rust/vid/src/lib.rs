@@ -2,5 +2,6 @@
 pub mod clarity;
 pub mod mix;
 pub mod music;
+pub mod score;
 pub mod sfx;
 pub mod work;
