@@ -1,4 +1,11 @@
-use clap::{Parser, Subcommand};
+use clap::{Args, Parser, Subcommand};
+use reqwest::Url;
+use std::path::PathBuf;
+use std::process::ExitCode;
+use vid::work::{self, Selection};
+use vidcore::http::Http;
+use vidcore::hub::{HF_ENDPOINT, Hub};
+use vidcore::secrets::KeyRules;
 
 #[derive(Parser)]
 #[command(name = "vid", about = "Video tools for the owner's channels")]
@@ -15,13 +22,147 @@ enum Cmd {
         #[arg(long)]
         tree: bool,
     },
+    /// Keep a work folder in the owner's private Hugging Face dataset
+    Work {
+        #[command(subcommand)]
+        cmd: WorkCmd,
+    },
+}
+
+#[derive(Args)]
+struct Target {
+    /// Dataset, for example Rggroups/manoj-explains-work
+    #[arg(long)]
+    repo: String,
+    /// Folder inside the dataset, for example the video's SLUG
+    #[arg(long, default_value = "")]
+    prefix: String,
+}
+
+#[derive(Subcommand)]
+enum WorkCmd {
+    /// List the files in the dataset (size and path)
+    Ls {
+        #[command(flatten)]
+        target: Target,
+    },
+    /// Download files from the dataset into a folder
+    Pull {
+        #[command(flatten)]
+        target: Target,
+        #[arg(long)]
+        dir: PathBuf,
+        /// Only paths matching this pattern (`*` also matches `/`); may be repeated
+        #[arg(long)]
+        include: Vec<String>,
+    },
+    /// Upload a folder to the dataset (private only)
+    Push {
+        #[command(flatten)]
+        target: Target,
+        #[arg(long)]
+        dir: PathBuf,
+        #[arg(long)]
+        include: Vec<String>,
+        #[arg(long)]
+        exclude: Vec<String>,
+        #[arg(long)]
+        message: Option<String>,
+    },
 }
 
 const TREE: &str = env!("VID_SOURCE_TREE");
 
-fn main() {
-    match Cli::parse().cmd {
+fn hub() -> Result<Hub, Box<dyn std::error::Error>> {
+    let http = Http::new(KeyRules::from_env())?;
+    Ok(Hub::new(http, Url::parse(HF_ENDPOINT)?))
+}
+
+fn run(cmd: Cmd) -> Result<(), Box<dyn std::error::Error>> {
+    match cmd {
         Cmd::Version { tree: true } => println!("{TREE}"),
         Cmd::Version { tree: false } => println!("vid {} (tree {TREE})", env!("CARGO_PKG_VERSION")),
+        Cmd::Work { cmd } => run_work(cmd)?,
+    }
+    Ok(())
+}
+
+fn run_work(cmd: WorkCmd) -> Result<(), Box<dyn std::error::Error>> {
+    let repo = match &cmd {
+        WorkCmd::Ls { target } | WorkCmd::Pull { target, .. } | WorkCmd::Push { target, .. } => {
+            &target.repo
+        }
+    };
+    // Refuse other owners before any key is loaded or any request is made.
+    work::check_owner(repo)?;
+    match cmd {
+        WorkCmd::Ls { target } => {
+            for f in work::ls(&hub()?, &target.repo, &target.prefix)? {
+                println!("{}\t{}", f.size, f.path);
+            }
+        }
+        WorkCmd::Pull {
+            target,
+            dir,
+            include,
+        } => {
+            let sel = Selection {
+                include,
+                exclude: vec![],
+            };
+            let r = work::pull(&hub()?, &target.repo, &dir, &target.prefix, &sel)?;
+            if r.listed == 0 {
+                println!(
+                    "nothing under {} in {}",
+                    work::normalize_prefix(&target.prefix)?,
+                    target.repo
+                );
+            } else {
+                println!("downloaded {}, up to date {}", r.downloaded, r.up_to_date);
+            }
+        }
+        WorkCmd::Push {
+            target,
+            dir,
+            include,
+            exclude,
+            message,
+        } => {
+            let prefix = work::normalize_prefix(&target.prefix)?;
+            let message = message.unwrap_or_else(|| format!("vid work push {prefix}"));
+            let sel = Selection { include, exclude };
+            let r = work::push(
+                &hub()?,
+                &KeyRules::from_env(),
+                &target.repo,
+                &dir,
+                &prefix,
+                &sel,
+                &message,
+            )?;
+            for s in &r.skipped {
+                println!("skipped: {s}");
+            }
+            let u = r.uploaded;
+            if u.files == 0 {
+                println!("nothing to upload");
+            } else {
+                println!(
+                    "uploaded {} files ({} in LFS, {} already stored) to {}/{prefix}",
+                    u.files, u.lfs, u.lfs_skipped, target.repo
+                );
+            }
+        }
+    }
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    match run(Cli::parse().cmd) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("error: {}", KeyRules::from_env().redact(&e.to_string()));
+            ExitCode::from(1)
+        }
     }
 }

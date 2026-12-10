@@ -23,3 +23,13 @@ Before every push, run `rust/scripts/keyscan.sh`; it must print `keyscan: clean`
 | Command | What it does |
 |---|---|
 | `vid version` | prints the version and the git tree of `rust/` it was built from (`--tree` prints only the tree) |
+| `vid work ls --repo R [--prefix P]` | lists the files of the owner's dataset R under P (`SIZE<tab>PATH`) |
+| `vid work pull --repo R --dir D [--prefix P] [--include G]...` | downloads R/P into D; LFS files with the same sha256 are skipped; refuses paths that leave D |
+| `vid work push --repo R --dir D [--prefix P] [--include G]... [--exclude G]... [--message M]` | uploads D to R/P; private datasets only (creates one private if missing); never uploads symlinks, `env.sh`, `.env`, `*.pem`, `*.key`, token or credential files; stops if any file holds a key value |
+
+Patterns work like the Python `allow_patterns`: `*` also matches `/`. Examples used by the skills:
+
+```bash
+vid work push --repo Rggroups/manoj-explains-work --dir "$WORK" --prefix "$SLUG"
+vid work pull --repo Rggroups/frank-ep01-work --dir ep01 --include 'out/clips/*' --include 'voice/*'
+```

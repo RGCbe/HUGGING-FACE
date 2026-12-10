@@ -6,3 +6,12 @@ publish.workspace = true
 
 [dependencies]
 clap.workspace = true
+vidcore = { path = "../vidcore" }
+reqwest.workspace = true
+globset.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+testserver = { path = "../testserver" }
+tempfile.workspace = true
+serde_json.workspace = true

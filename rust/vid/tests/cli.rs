@@ -26,3 +26,18 @@ fn version_tree_is_40_hex_or_unknown() {
         "{t}"
     );
 }
+
+#[test]
+fn work_push_refuses_other_owner_without_network() {
+    let out = vid()
+        .args(["work", "push", "--repo", "someone/x", "--dir", "."])
+        .env("HTTPS_PROXY", "http://127.0.0.1:9") // any network attempt would fail differently
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(1));
+    let err = String::from_utf8(out.stderr).unwrap();
+    assert_eq!(
+        err.trim(),
+        "error: only the owner's datasets (Rggroups/...) are allowed"
+    );
+}
