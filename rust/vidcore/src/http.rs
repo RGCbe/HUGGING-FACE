@@ -347,8 +347,8 @@ impl Resp {
             .map(str::to_string)
     }
 
-    /// Turns a non-2xx status into [`HttpError::Status`], with the URL's query removed and the first 300 bytes of the
-    /// body, redacted.
+    /// Turns a non-2xx status into [`HttpError::Status`], with the URL's query removed and the body redacted, then cut
+    /// to its first 300 bytes. Redacting first means a key that crosses byte 300 cannot leave its start behind.
     pub fn ok(self) -> Result<Resp, HttpError> {
         if (200..300).contains(&self.status) {
             return Ok(self);
@@ -358,12 +358,21 @@ impl Resp {
         url.set_fragment(None);
         let keys = self.keys.clone();
         let status = self.status;
-        let mut bytes = self.inner.bytes().map(|b| b.to_vec()).unwrap_or_default();
-        bytes.truncate(300);
+        let mut bytes = Vec::new();
+        // An error page is small; 64 KiB is far more than the 300 bytes kept, so every key that reaches them is whole.
+        let _ = self.inner.take(64 * 1024).read_to_end(&mut bytes);
+        let mut body = keys.redact(&String::from_utf8_lossy(&bytes));
+        if body.len() > 300 {
+            let mut cut = 300;
+            while !body.is_char_boundary(cut) {
+                cut -= 1;
+            }
+            body.truncate(cut);
+        }
         Err(HttpError::Status {
             status,
             url: keys.redact(url.as_str()),
-            body: keys.redact(&String::from_utf8_lossy(&bytes)),
+            body,
         })
     }
 

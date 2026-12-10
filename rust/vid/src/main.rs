@@ -163,6 +163,17 @@ fn hub() -> Result<Hub, Box<dyn std::error::Error>> {
     Ok(Hub::new(http, Url::parse(HF_ENDPOINT)?))
 }
 
+/// SECONDS for sfx, music and score: NaN would make an empty file and inf would panic.
+fn length(seconds: f64) -> Result<f64, String> {
+    if seconds.is_finite() && seconds >= 0.0 {
+        Ok(seconds)
+    } else {
+        Err(format!(
+            "SECONDS must be a length of 0 seconds or more, not {seconds}"
+        ))
+    }
+}
+
 fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
     match cmd {
         Cmd::Clarity { files } => {
@@ -179,6 +190,7 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
             seconds,
             out,
         } => {
+            let seconds = length(seconds)?;
             let events = vidcore::events::read_events(&events)?;
             let track = vid::sfx::track(&events, seconds);
             vidcore::wav::write_wav_i16(&out, vid::sfx::SR, 1, &track)?;
@@ -214,6 +226,7 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
             bpm,
             seed,
         } => {
+            let seconds = length(seconds)?;
             if !(bpm > 0.0 && bpm.is_finite()) {
                 return Err(format!("--bpm must be above 0, not {bpm}").into());
             }
@@ -229,6 +242,7 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
             seed,
             sf2,
         } => {
+            let seconds = length(seconds)?;
             let events = match events {
                 Some(p) => vidcore::events::read_events(&p)?,
                 None => Vec::new(),
@@ -239,15 +253,20 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
                 println!("{line}");
             }
             vidcore::wav::write_wav_i16(&out, vid::score::SR, 2, &s.music)?;
-            if let Some(stings) = &s.stings {
-                let mut path = out.with_extension("").into_os_string();
-                path.push("_stings.wav");
-                vidcore::wav::write_wav_i16(
-                    std::path::Path::new(&path),
-                    vid::score::SR,
-                    2,
-                    stings,
-                )?;
+            let mut stings_path = out.with_extension("").into_os_string();
+            stings_path.push("_stings.wav");
+            let stings_path = PathBuf::from(stings_path);
+            match &s.stings {
+                Some(stings) => {
+                    vidcore::wav::write_wav_i16(&stings_path, vid::score::SR, 2, stings)?
+                }
+                // an old stings file from an earlier run would be mixed in at the old times
+                None => match std::fs::remove_file(&stings_path) {
+                    Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+                        return Err(format!("{}: {e}", stings_path.display()).into());
+                    }
+                    _ => {}
+                },
             }
             let extra = if s.stings.is_some() {
                 " and its stings"

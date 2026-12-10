@@ -256,3 +256,28 @@ fn live_hf_whoami() {
     println!("name: {}", v["name"]);
     assert_eq!(v["name"], "Rggroups");
 }
+
+#[test]
+fn status_error_redacts_a_key_across_the_300_byte_cut() {
+    // The key starts at byte 290, so cutting the body before redacting would leave its first 10 bytes.
+    let body = format!("{}{VALUE} and more", "x".repeat(290));
+    let s = TestServer::start(
+        "127.0.0.1",
+        vec![Canned::new("GET", "/ok/cut", 401).body(body)],
+    );
+    let r = http_for(&s)
+        .send(Req::get(&format!("{}/ok/cut", s.base())).unwrap().key("T"))
+        .unwrap();
+    match r.ok() {
+        Err(HttpError::Status { status, body, .. }) => {
+            assert_eq!(status, 401);
+            assert!(!body.contains(&VALUE[..6]), "{body}");
+            assert!(body.len() <= 300, "{}", body.len());
+            assert!(body.starts_with("xxxxxxxxxx"), "{body}");
+        }
+        other => panic!(
+            "expected a status error, got {:?}",
+            other.map(|r| r.status())
+        ),
+    }
+}

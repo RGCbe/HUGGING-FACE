@@ -157,3 +157,83 @@ fn cli_accepts_negative_lufs() {
     );
     assert!(out.exists());
 }
+
+#[test]
+fn punch_in_the_first_second_silences_the_music_from_the_start() {
+    // A punchline at 0.3 s: the pause would start before 0 (t--0.600), so the music is silent from the start
+    // and back by 0.3 + PUNCH_AFTER (0.5) s.
+    let d = tempfile::tempdir().unwrap();
+    let tone: Vec<f32> = (0..88_200)
+        .map(|i| 0.5 * (TAU * 440.0 * i as f32 / 44_100.0).sin())
+        .collect();
+    let m = d.path().join("tone.wav");
+    encode_audio_f32(&tone, 44_100, 1, &m, &["-c:a", "pcm_f32le"]).unwrap();
+    let out = d.path().join("ducked.wav");
+    let filter = music_filter(1.0, &[0.3]);
+    vidcore::ffmpeg::run(&[
+        "-i".as_ref(),
+        m.as_os_str(),
+        "-af".as_ref(),
+        filter.as_ref(),
+        "-c:a".as_ref(),
+        "pcm_f32le".as_ref(),
+        out.as_os_str(),
+    ])
+    .unwrap();
+    let a = vidcore::ffmpeg::decode_audio_f32(&out, 44_100, 1).unwrap();
+    let rms = |x: &[f32]| (x.iter().map(|v| v * v).sum::<f32>() / x.len() as f32).sqrt();
+    let at = |s: f64| (s * 44_100.0) as usize;
+    assert!(rms(&a[..at(0.6)]) < 1e-3, "{}", rms(&a[..at(0.6)]));
+    assert!(
+        rms(&a[at(1.0)..at(1.9)]) > 0.3,
+        "{}",
+        rms(&a[at(1.0)..at(1.9)])
+    );
+
+    // and a whole mix with that punchline works
+    let (v, mu) = fixtures(d.path());
+    let ev = d.path().join("ev.json");
+    std::fs::write(&ev, r#"[{"t":0.3,"kind":"punch"}]"#).unwrap();
+    let out = d.path().join("out.m4a");
+    let o = MixOptions {
+        events: Some(ev),
+        ..MixOptions::default()
+    };
+    mix(&v, &mu, &out, &o).unwrap();
+    let len = probe_duration(&out).unwrap();
+    assert!((len - 4.0).abs() <= 0.1, "{len}");
+}
+
+#[test]
+fn mix_takes_a_stereo_48k_voice() {
+    let d = tempfile::tempdir().unwrap();
+    let (v, m) = fixtures(d.path());
+    let mono = vidcore::ffmpeg::decode_audio_f32(&v, 48_000, 1).unwrap();
+    let stereo: Vec<f32> = mono.iter().flat_map(|&x| [x, x]).collect();
+    let v48 = d.path().join("voice48.wav");
+    encode_audio_f32(&stereo, 48_000, 2, &v48, &["-c:a", "pcm_s16le"]).unwrap();
+    let out = d.path().join("out.m4a");
+    mix(&v48, &m, &out, &MixOptions::default()).unwrap();
+    let len = probe_duration(&out).unwrap();
+    assert!((len - 4.0).abs() <= 0.1, "{len}");
+}
+
+#[test]
+fn mix_reports_an_input_without_audio() {
+    let d = tempfile::tempdir().unwrap();
+    let (v, m) = fixtures(d.path());
+    let video = d.path().join("noaudio.mkv");
+    vidcore::ffmpeg::run(&[
+        "-f".as_ref(),
+        "lavfi".as_ref(),
+        "-i".as_ref(),
+        "color=c=black:s=64x64:d=1".as_ref(),
+        "-c:v".as_ref(),
+        "ffv1".as_ref(),
+        video.as_os_str(),
+    ])
+    .unwrap();
+    let out = d.path().join("out.m4a");
+    assert!(mix(&video, &m, &out, &MixOptions::default()).is_err());
+    assert!(mix(&v, &video, &out, &MixOptions::default()).is_err());
+}

@@ -205,3 +205,21 @@ fn cli_reports_each_file_and_fails_if_any_fails() {
         String::from_utf8_lossy(&ok.stdout)
     );
 }
+
+#[test]
+fn non_finite_samples_are_unclear_not_a_pass() {
+    // 5 s of a clear 1 kHz tone with 10 ms of infinite samples: the shares become NaN, which must fail.
+    let d = tempfile::tempdir().unwrap();
+    let mut s: Vec<f32> = (0..80_000)
+        .map(|i| 0.25 * (TAU * 1000.0 * i as f32 / 16_000.0).sin())
+        .collect();
+    for x in &mut s[16_000..16_160] {
+        *x = f32::INFINITY;
+    }
+    let p = d.path().join("inf.wav");
+    encode_audio_f32(&s, 16_000, 1, &p, &["-c:a", "pcm_f32le"]).unwrap();
+    let c = measure(&p).unwrap();
+    let found = problems(&c);
+    assert!(!found.is_empty(), "{c:?} passed");
+    assert!(found[0].contains("not numbers"), "{found:?}");
+}

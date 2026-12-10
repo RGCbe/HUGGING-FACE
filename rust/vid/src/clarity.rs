@@ -88,14 +88,20 @@ fn band(power: &[f64], lo: f64, hi: f64) -> f64 {
 /// What fails, in `clarity.py`'s order (speech, bass, loudness); empty when the file is clear.
 pub fn problems(c: &Clarity) -> Vec<String> {
     let mut out = Vec::new();
+    // NaN (from infinite samples) would pass both comparisons below, so it is caught first.
+    let broken = c.speech.is_some_and(f64::is_nan) || c.bass.is_some_and(f64::is_nan);
     match c.speech {
         None => out.push("no loud part to measure (silent?)".to_string()),
+        Some(_) if broken => out.push(
+            "speech and bass unknown: the audio holds samples that are not numbers (inf or NaN)"
+                .to_string(),
+        ),
         Some(s) if s < MIN_SPEECH => out.push(format!(
             "speech range {s:.1}% < {MIN_SPEECH:.1}% (muddy: VOICE_CLEAR missing?)"
         )),
         Some(_) => {}
     }
-    if let Some(b) = c.bass.filter(|&b| b > MAX_BASS) {
+    if let Some(b) = c.bass.filter(|&b| !broken && b > MAX_BASS) {
         out.push(format!("bass {b:.1}% > {MAX_BASS:.1}% (boomy)"));
     }
     let (lo, hi) = LUFS_RANGE;

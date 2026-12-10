@@ -179,3 +179,47 @@ fn cli_writes_music_and_stings() {
     assert!(out.exists());
     assert!(d.path().join("out_stings.wav").exists());
 }
+
+#[test]
+fn stings_at_the_edges_stay_inside() {
+    // The track is 7 s (6 s + 1 s to ring out): -1 s and 7 s are skipped, 5.9 s is cut at the end.
+    let ev = [
+        sting_at(-1.0, "rimshot"),
+        sting_at(5.9, "rimshot"),
+        sting_at(7.0, "rimshot"),
+    ];
+    let s = render_score(6.0, &ev, &opts(1)).unwrap();
+    let st = s.stings.expect("stings track");
+    assert_eq!(st.len(), 7 * SR * 2);
+    let before = &st[..(5.8 * SR as f64) as usize * 2];
+    assert!(peak(before) < 1e-4, "{}", peak(before));
+    let p = peak(&st);
+    assert!(p > 0.1 && p <= 0.95, "{p}");
+}
+
+#[test]
+fn cli_removes_old_stings_when_there_are_none() {
+    // An old <OUT>_stings.wav would otherwise be mixed into the new video at the old times.
+    let d = tempfile::tempdir().unwrap();
+    let ev = d.path().join("ev.json");
+    std::fs::write(&ev, r#"[{"t":1.0,"kind":"sting","name":"tada"}]"#).unwrap();
+    let out = d.path().join("out.wav");
+    let run = |events: Option<&std::path::Path>| {
+        let mut c = Command::new(env!("CARGO_BIN_EXE_vid"));
+        c.arg("score").arg(&out).arg("3");
+        if let Some(e) = events {
+            c.arg("--events").arg(e);
+        }
+        let o = c.output().unwrap();
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        String::from_utf8(o.stdout).unwrap()
+    };
+    run(Some(&ev));
+    assert!(d.path().join("out_stings.wav").exists());
+    let text = run(None);
+    assert!(
+        text.ends_with(&format!("wrote {}\n", out.display())),
+        "{text}"
+    );
+    assert!(!d.path().join("out_stings.wav").exists());
+}
