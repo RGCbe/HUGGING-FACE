@@ -56,22 +56,26 @@ fn tamil_and_english_shape_like_harfbuzz() {
             let mut pen = 0.0f32;
             for (i, (g, w)) in got.iter().zip(want).enumerate() {
                 let (wg, wcl) = (w["g"].as_u64().unwrap(), w["cl"].as_u64().unwrap());
-                let (ax, dx) = (
+                let (ax, dx, dy) = (
                     w["ax"].as_f64().unwrap() as f32,
                     w["dx"].as_f64().unwrap() as f32,
+                    w["dy"].as_f64().unwrap() as f32,
                 );
                 let want_x = (pen + dx) * scale;
+                let want_y = dy * scale;
                 if g.glyph_id as u64 != wg
                     || g.cluster as u64 != wcl
                     || (g.x - want_x).abs() > TOLERANCE_PX
+                    || (g.y - want_y).abs() > TOLERANCE_PX
                     || (g.advance - ax * scale).abs() > TOLERANCE_PX
                 {
                     problems.push(format!(
-                        "{font_path}: {text:?} glyph {i}: got id {} cluster {} x {:.2} advance {:.2}; \
-                         HarfBuzz id {wg} cluster {wcl} x {want_x:.2} advance {:.2}",
+                        "{font_path}: {text:?} glyph {i}: got id {} cluster {} x {:.2} y {:.2} advance {:.2}; \
+                         HarfBuzz id {wg} cluster {wcl} x {want_x:.2} y {want_y:.2} advance {:.2}",
                         g.glyph_id,
                         g.cluster,
                         g.x,
+                        g.y,
                         g.advance,
                         ax * scale
                     ));

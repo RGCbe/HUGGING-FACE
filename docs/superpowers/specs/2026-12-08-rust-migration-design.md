@@ -133,7 +133,7 @@ change only their command lines.
 | Speech-to-text (listening check, timings) | faster-whisper | `whisper-rs` (whisper.cpp) with the same Whisper size, model pinned by SHA-256 | thresholds re-checked on saved voices (risk 9) |
 | Depth for 3D moves | onnxruntime | `ort` with the same Depth Anything V2 Small ONNX file and SHA-256 | |
 | Drawing, pictures | PIL, Chromium + rough.js | `tiny-skia`, `image`, `roughr` (Rust port of rough.js) | |
-| Tamil and English text | Chromium / PIL with Kavivanar, Patrick Hand | `cosmic-text` (HarfBuzz-style shaping) with the same font files | Tamil shaping tested first (risk 9) |
+| Tamil and English text | Chromium / PIL with Kavivanar, Patrick Hand | `harfrust` (the HarfBuzz port) shaping whole lines, with the same font files. Changed from `cosmic-text` on 10 Dec 2026, waiting for the owner's OK: the phase 0 test found cosmic-text shapes word by word and moved 15 glyphs before spaces by up to 0.77 px, while harfrust matched HarfBuzz 8.3.0 exactly on all 814 glyphs (ids, clusters, x, y, advances). harfrust only shapes: line wrapping and drawing glyphs are chosen in the phase that draws text | Tamil shaping tested first (risk 9) |
 | Video encode | ffmpeg | ffmpeg child process | unchanged |
 | Captions | ASS + ffmpeg libass | ASS writer in Rust + ffmpeg | unchanged look |
 | Dataset backup | huggingface_hub | Hub HTTP API (download, commit with LFS upload) | only to the owner's private datasets |
@@ -158,7 +158,7 @@ engine cannot run a program written during the run without compiling it, so:
 ### 6.5 Money Shorts
 
 `money/build.py` draws flat vector scenes with PIL. It becomes `vid money build` drawing the same scene kinds with
-`tiny-skia` and `cosmic-text`, reading the same `spec.json`, keeping the Shorts safe-band check.
+`tiny-skia` and `harfrust` (see 6.3), reading the same `spec.json`, keeping the Shorts safe-band check.
 
 ### 6.6 Lore, Office and MCU videos
 

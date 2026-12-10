@@ -178,6 +178,21 @@ impl Http {
         &self.keys
     }
 
+    /// Sends `make()` and saves a 2xx body to `dest` (see [`Resp::save_to`]). A body that is cut off is fetched again
+    /// from the start, up to `retries` more times with the same backoff as [`Http::send`].
+    pub fn download_to(&self, make: impl Fn() -> Req, dest: &Path) -> Result<u64, HttpError> {
+        let mut attempt = 0;
+        loop {
+            match self.send(make())?.ok()?.save_to(dest) {
+                Err(HttpError::Network(_)) if attempt < self.opts.retries => {
+                    std::thread::sleep(self.opts.backoff * 2u32.pow(attempt));
+                    attempt += 1;
+                }
+                result => return result,
+            }
+        }
+    }
+
     /// Sends the request, following redirects. Any status is returned; use [`Resp::ok`] to turn non-2xx into an error.
     pub fn send(&self, req: Req) -> Result<Resp, HttpError> {
         if let Some(e) = req.error {

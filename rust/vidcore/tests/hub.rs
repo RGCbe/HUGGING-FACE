@@ -188,6 +188,31 @@ fn download_checks_size() {
     assert!(!dest.exists());
 }
 
+#[test]
+fn download_retries_when_body_is_cut_off() {
+    let full: Vec<u8> = (0..100u8).collect();
+    let s = TestServer::start(
+        "127.0.0.1",
+        vec![
+            Canned::new("GET", "/datasets/Rggroups/x/resolve/main/f.bin", 200)
+                .header("Content-Length", "100")
+                .body(full[..10].to_vec()),
+            Canned::new("GET", "/datasets/Rggroups/x/resolve/main/f.bin", 200).body(full.clone()),
+        ],
+    );
+    let d = tempfile::tempdir().unwrap();
+    let f = RemoteFile {
+        path: "f.bin".into(),
+        size: 100,
+        sha256: None,
+    };
+    let dest = d.path().join("f.bin");
+    assert_eq!(hub_for(&s).download("Rggroups/x", &f, &dest).unwrap(), 100);
+    assert_eq!(std::fs::read(&dest).unwrap(), full);
+    assert!(!d.path().join("f.bin.part").exists());
+    assert_eq!(s.requests().len(), 2);
+}
+
 /// Two files: a.txt (regular) and big.bin (LFS), both under s/.
 fn two_files(d: &std::path::Path) -> (Vec<UploadItem>, Vec<u8>) {
     std::fs::write(d.join("a.txt"), "hello").unwrap();

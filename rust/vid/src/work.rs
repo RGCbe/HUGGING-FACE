@@ -11,21 +11,38 @@ use std::path::{Component, Path, PathBuf};
 use vidcore::hub::{Hub, HubError, RemoteFile, UploadItem, UploadReport, sha256_file};
 use vidcore::secrets::KeyRules;
 
-/// Never uploaded, whatever `--include` says. Mirrors the key rules of the repository's `.gitignore`.
+/// File names never uploaded, whatever `--include` says, matched against the file's own name at any depth (as
+/// `.gitignore` matches a pattern without `/`). Covers the key rules of the repository's `.gitignore` and common
+/// key and login files.
 pub const ALWAYS_EXCLUDE: &[&str] = &[
-    ".git/*",
-    ".cache/*",
     "*env.sh",
     ".env",
-    "*/.env",
     ".env.*",
-    "*/.env.*",
+    "*.env",
+    ".envrc",
+    ".netrc",
+    ".git-credentials",
     "*.pem",
     "*.key",
+    "*.p12",
+    "*.pfx",
+    "id_rsa*",
+    "id_ecdsa*",
+    "id_ed25519*",
     "*token*.json",
     "*credentials*.json",
     "client_secret*.json",
 ];
+
+/// Folders never uploaded, at any depth (git data and tool caches, which can hold logins).
+pub const ALWAYS_EXCLUDE_DIRS: &[&str] = &[".git", ".cache"];
+
+/// Whether `rel` (a `/`-separated path) is inside an [`ALWAYS_EXCLUDE_DIRS`] folder or has a file name in `names`.
+fn secret_like(rel: &str, names: &GlobSet) -> bool {
+    let mut parts = rel.split('/');
+    let name = parts.next_back().unwrap_or(rel);
+    parts.any(|p| ALWAYS_EXCLUDE_DIRS.contains(&p)) || names.is_match(name)
+}
 
 const OWNER: &str = "Rggroups";
 const BLOCK: usize = 1 << 20;
@@ -208,7 +225,7 @@ pub fn push(
     walk(dir, dir, &mut found, &mut skipped)?;
     let mut items = Vec::new();
     for (rel, local) in found {
-        if always.is_match(&rel) {
+        if secret_like(&rel, &always) {
             skipped.push(format!("{rel} (secret-like name)"));
         } else if exclude.is_match(&rel) || include.as_ref().is_some_and(|g| !g.is_match(&rel)) {
             continue;

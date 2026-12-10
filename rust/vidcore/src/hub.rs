@@ -248,9 +248,7 @@ impl Hub {
         let url = self.url(&["datasets", repo, "resolve", "main", &file.path], None);
         let n = self
             .http
-            .send(Req::new(Method::GET, url).key(KEY))?
-            .ok()?
-            .save_to(dest)?;
+            .download_to(|| Req::new(Method::GET, url.clone()).key(KEY), dest)?;
         let problem = if n != file.size {
             Some(format!(
                 "{}: got {n} bytes, expected {}",

@@ -146,3 +146,51 @@ fn errors_never_contain_value() {
     assert!(matches!(e, KeyError::NotAllowed { .. }));
     assert!(!e.to_string().contains("hf_test_value"), "{e}");
 }
+
+#[test]
+fn scan_vars_cover_unruled_keys_but_are_never_sent() {
+    let k = KeyRules::from_pairs(vec![]).with_scan_vars(vec![
+        (
+            "CF_2_Secret_Access_Key".to_string(),
+            "r2-secret-value-0123456789".to_string(),
+        ),
+        (
+            "GROQ_API_KEY".to_string(),
+            " gsk_test_value_0123456789\n".to_string(),
+        ),
+    ]);
+    assert_eq!(
+        k.found_in(b"export X=r2-secret-value-0123456789;"),
+        Some("CF_2_Secret_Access_Key".to_string())
+    );
+    assert_eq!(
+        k.found_in(b"gsk_test_value_0123456789"),
+        Some("GROQ_API_KEY".to_string())
+    );
+    assert_eq!(
+        k.redact("a gsk_test_value_0123456789 b"),
+        "a [redacted:GROQ_API_KEY] b"
+    );
+    assert!(
+        k.secret_for("GROQ_API_KEY", &u("https://api.groq.com/v1/x"))
+            .is_err()
+    );
+}
+
+#[test]
+fn scan_vars_skip_paths_short_values_and_plain_names() {
+    let vars = [
+        ("HOME", "/root/some/long/home/path"),
+        ("SSL_CERT_FILE", "ca-bundle-file-name.crt"),
+        ("SESSION_TOKEN_FILE", "token-file-name-0123"),
+        ("SSH_KEY", "~/.ssh/id_ed25519_long"),
+        ("MAX_TOKENS", "32000"),
+        ("GIT_CONFIG_KEY_0", "http.proxy.extra.setting"),
+        ("GREETING", "hello-world-long-value"),
+    ];
+    let k = KeyRules::from_pairs(vec![])
+        .with_scan_vars(vars.iter().map(|(n, v)| (n.to_string(), v.to_string())));
+    for (_, v) in vars {
+        assert_eq!(k.found_in(v.as_bytes()), None, "{v}");
+    }
+}

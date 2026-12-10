@@ -149,14 +149,35 @@ fn default_port(scheme: &str) -> Option<u16> {
     }
 }
 
-/// The loaded keys, each with its rule.
+/// The loaded keys, each with its rule, plus scan-only values (see [`KeyRules::with_scan_vars`]).
 pub struct KeyRules {
     known: Vec<String>,
     pairs: Vec<(KeyRule, Secret)>,
+    scan: Vec<(String, Secret)>,
+}
+
+/// Words that mark an environment variable as holding a secret, whatever its service.
+const SECRET_WORDS: &[&str] = &["KEY", "TOKEN", "SECRET", "PASSWORD", "PASSWD", "CREDENTIAL"];
+
+/// Whether `name=value` looks like a secret worth scanning for: the name holds one of [`SECRET_WORDS`] (and does not
+/// name a file, a path, a folder or a git setting), and the value is at least 12 characters, has no white space and
+/// is not a path. `rust/scripts/keyscan.sh` uses the same rule.
+pub fn looks_secret(name: &str, value: &str) -> bool {
+    let upper = name.to_ascii_uppercase();
+    let v = value.trim();
+    SECRET_WORDS.iter().any(|w| upper.contains(w))
+        && !["_FILE", "_PATH", "_DIR"]
+            .iter()
+            .any(|s| upper.ends_with(s))
+        && !upper.starts_with("GIT_CONFIG_KEY_")
+        && v.len() >= 12
+        && !v.starts_with(['/', '~', '.'])
+        && !v.contains(char::is_whitespace)
 }
 
 impl KeyRules {
-    /// Loads every rule of [`default_rules`] whose environment variable is set and not empty.
+    /// Loads every rule of [`default_rules`] whose environment variable is set and not empty, and every other
+    /// variable that [`looks_secret`] as a scan-only value.
     pub fn from_env() -> KeyRules {
         let rules = default_rules();
         let known = rules.iter().map(|r| r.env.clone()).collect();
@@ -167,14 +188,46 @@ impl KeyRules {
                 Some((r, Secret::new(v)))
             })
             .collect();
-        KeyRules { known, pairs }
+        KeyRules {
+            known,
+            pairs,
+            scan: Vec::new(),
+        }
+        .with_scan_vars(
+            std::env::vars_os()
+                .filter_map(|(n, v)| Some((n.into_string().ok()?, v.into_string().ok()?))),
+        )
     }
 
     /// Builds rules from explicit pairs (tests, and rules added at run time).
     pub fn from_pairs(pairs: Vec<(KeyRule, Secret)>) -> KeyRules {
         let mut known: Vec<String> = default_rules().into_iter().map(|r| r.env).collect();
         known.extend(pairs.iter().map(|(r, _)| r.env.clone()));
-        KeyRules { known, pairs }
+        KeyRules {
+            known,
+            pairs,
+            scan: Vec::new(),
+        }
+    }
+
+    /// Adds every variable that [`looks_secret`] (and has no rule loaded) as a scan-only value: [`KeyRules::found_in`]
+    /// finds it and [`KeyRules::redact`] hides it, but it is never sent anywhere.
+    pub fn with_scan_vars(mut self, vars: impl IntoIterator<Item = (String, String)>) -> KeyRules {
+        for (name, value) in vars {
+            if looks_secret(&name, &value) && !self.pairs.iter().any(|(r, _)| r.env == name) {
+                self.scan
+                    .push((name, Secret::new(value.trim().to_string())));
+            }
+        }
+        self
+    }
+
+    /// Every loaded value with its env name: rule keys first, then scan-only values.
+    fn values(&self) -> impl Iterator<Item = (&str, &Secret)> {
+        self.pairs
+            .iter()
+            .map(|(r, s)| (r.env.as_str(), s))
+            .chain(self.scan.iter().map(|(n, s)| (n.as_str(), s)))
     }
 
     pub fn allowed(&self, env: &str, url: &Url) -> bool {
@@ -204,26 +257,25 @@ impl KeyRules {
         Ok((name, value))
     }
 
-    /// Replaces every loaded key value in `text` with `[redacted:ENV]`.
+    /// Replaces every loaded value (rule keys and scan-only values) in `text` with `[redacted:ENV]`.
     pub fn redact(&self, text: &str) -> String {
         let mut out = text.to_string();
-        for (rule, secret) in &self.pairs {
+        for (env, secret) in self.values() {
             if !secret.expose().is_empty() {
-                out = out.replace(secret.expose(), &format!("[redacted:{}]", rule.env));
+                out = out.replace(secret.expose(), &format!("[redacted:{env}]"));
             }
         }
         out
     }
 
-    /// The env name of the first loaded key whose value appears in `bytes`.
+    /// The env name of the first loaded value (rule keys, then scan-only values) that appears in `bytes`.
     pub fn found_in(&self, bytes: &[u8]) -> Option<String> {
-        self.pairs
-            .iter()
+        self.values()
             .find(|(_, s)| {
                 !s.expose().is_empty()
                     && memchr::memmem::find(bytes, s.expose().as_bytes()).is_some()
             })
-            .map(|(r, _)| r.env.clone())
+            .map(|(env, _)| env.to_string())
     }
 
     fn rule_for(&self, env: &str, url: &Url) -> Result<&(KeyRule, Secret), KeyError> {

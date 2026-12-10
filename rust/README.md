@@ -25,7 +25,7 @@ Before every push, run `rust/scripts/keyscan.sh`; it must print `keyscan: clean`
 | `vid version` | prints the version and the git tree of `rust/` it was built from (`--tree` prints only the tree) |
 | `vid work ls --repo R [--prefix P]` | lists the files of the owner's dataset R under P (`SIZE<tab>PATH`) |
 | `vid work pull --repo R --dir D [--prefix P] [--include G]...` | downloads R/P into D; LFS files with the same sha256 are skipped; refuses paths that leave D |
-| `vid work push --repo R --dir D [--prefix P] [--include G]... [--exclude G]... [--message M]` | uploads D to R/P; private datasets only (creates one private if missing); never uploads symlinks, `env.sh`, `.env`, `*.pem`, `*.key`, token or credential files; stops if any file holds a key value |
+| `vid work push --repo R --dir D [--prefix P] [--include G]... [--exclude G]... [--message M]` | uploads D to R/P; private datasets only (creates one private if missing); never uploads symlinks, `.git` or `.cache` folders, or key-like file names at any depth (`env.sh`, `.env`, `*.env`, `.netrc`, `*.pem`, `*.key`, `*.p12`, `id_rsa*`, token, credential and client-secret files; full list in `vid/src/work.rs`); stops before any request if a file holds the value of a key in the environment (the rule keys, and every variable whose name holds KEY, TOKEN, SECRET, PASSWORD or CREDENTIAL) |
 
 Patterns work like the Python `allow_patterns`: `*` also matches `/`. Examples used by the skills:
 
@@ -45,8 +45,9 @@ VID=$(rust/scripts/get-vid.sh | tail -1)
 "$VID" version
 ```
 
-The script checks the SHA-256 and that the binary was built from this checkout's `rust/` tree; otherwise it builds
-from source with `cargo build --release --locked`.
+The script checks that the download matches the `.sha256` published next to it (this catches a broken download,
+not a swapped release, since both files come from the same release) and that the binary reports this checkout's
+`rust/` tree id (`vid version --tree`); otherwise it builds from source with `cargo build --release --locked`.
 
 ## Checked live (10 Dec 2026, end of phase 0)
 

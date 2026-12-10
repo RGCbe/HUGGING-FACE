@@ -171,6 +171,58 @@ fn push_skips_symlink_and_secret_names() {
 }
 
 #[test]
+fn push_skips_secret_names_at_any_depth() {
+    let d = tempfile::tempdir().unwrap();
+    let files = [
+        "ok.txt",
+        "prod.env",
+        "sub/yt.env",
+        "sub/client_secret_1.json",
+        "sub/.envrc",
+        "sub/.netrc",
+        "keys/id_ed25519",
+        "keys/cert.p12",
+        "sub/.git/config",
+        "sub/.cache/huggingface/token",
+        "sub/ok2.txt",
+    ];
+    for f in files {
+        let p = d.path().join(f);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(&p, "x").unwrap();
+    }
+    let s = TestServer::start(
+        "127.0.0.1",
+        vec![
+            private_ok(),
+            preupload_regular(&["SLUG/ok.txt", "SLUG/sub/ok2.txt"]),
+            Canned::new("POST", "/api/datasets/Rggroups/x/commit/main", 200),
+        ],
+    );
+    let report = push(
+        &hub_for(&s),
+        &keys_for(&s),
+        "Rggroups/x",
+        d.path(),
+        "SLUG",
+        &sel(&[], &[]),
+        "m",
+    )
+    .unwrap();
+    for f in &files[1..10] {
+        let want = format!("{f} (secret-like name)");
+        assert!(
+            report.skipped.contains(&want),
+            "{want} not in {:?}",
+            report.skipped
+        );
+    }
+    let mut paths = commit_paths(&s.requests());
+    paths.sort();
+    assert_eq!(paths, vec!["SLUG/ok.txt", "SLUG/sub/ok2.txt"]);
+}
+
+#[test]
 fn push_refuses_file_with_key_value_before_any_request() {
     let d = tempfile::tempdir().unwrap();
     std::fs::write(d.path().join("a.txt"), "fine").unwrap();
@@ -190,6 +242,40 @@ fn push_refuses_file_with_key_value_before_any_request() {
         WorkError::SecretInFile { file, env } => {
             assert_eq!((file.as_str(), env.as_str()), ("notes.txt", "HF_TOKEN"))
         }
+        other => panic!("{other}"),
+    }
+    assert!(s.requests().is_empty());
+}
+
+#[test]
+fn push_refuses_file_with_unruled_key_value_before_any_request() {
+    let d = tempfile::tempdir().unwrap();
+    std::fs::write(d.path().join("a.txt"), "fine").unwrap();
+    std::fs::write(
+        d.path().join("r2.sh"),
+        "export CF_2_Secret_Access_Key=r2-secret-value-0123456789\n",
+    )
+    .unwrap();
+    let s = TestServer::start("127.0.0.1", vec![private_ok()]);
+    let keys = keys_for(&s).with_scan_vars(vec![(
+        "CF_2_Secret_Access_Key".to_string(),
+        "r2-secret-value-0123456789".to_string(),
+    )]);
+    let e = push(
+        &hub_for(&s),
+        &keys,
+        "Rggroups/x",
+        d.path(),
+        "SLUG",
+        &sel(&[], &[]),
+        "m",
+    )
+    .unwrap_err();
+    match e {
+        WorkError::SecretInFile { file, env } => assert_eq!(
+            (file.as_str(), env.as_str()),
+            ("r2.sh", "CF_2_Secret_Access_Key")
+        ),
         other => panic!("{other}"),
     }
     assert!(s.requests().is_empty());
