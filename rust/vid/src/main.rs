@@ -85,6 +85,28 @@ enum Cmd {
         #[arg(long, default_value = vid::score::DEFAULT_SF2)]
         sf2: PathBuf,
     },
+    /// Read pieces in the owner's ElevenLabs voice, acted from their emotion tags (OUT_DIR/sec_NN.wav)
+    Voice {
+        /// One piece per line
+        pieces: PathBuf,
+        out_dir: PathBuf,
+        /// Section numbers, such as 1,3
+        #[arg(long)]
+        sections: String,
+        /// Another seed gives another take of the same words
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value = "Manoj kumar T")]
+        voice: String,
+        #[arg(long, default_value = "eleven_v4")]
+        model: String,
+        /// Lower lets the voice move more with the emotion
+        #[arg(long, default_value_t = 0.3)]
+        stability: f64,
+        /// How closely it keeps to the owner's clone
+        #[arg(long, default_value_t = 0.9)]
+        similarity: f64,
+    },
     /// Keep a work folder in the owner's private Hugging Face dataset
     Work {
         #[command(subcommand)]
@@ -233,6 +255,37 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
                 ""
             };
             println!("wrote {}{extra}", out.display());
+        }
+        Cmd::Voice {
+            pieces,
+            out_dir,
+            sections,
+            seed,
+            voice,
+            model,
+            stability,
+            similarity,
+        } => {
+            use vid::voice::{ELEVEN_API, Eleven, KEY_ENV, VoiceError, VoiceOptions};
+            let sections = vid::voice::parse_sections(&sections)?;
+            if std::env::var(KEY_ENV).map_or(true, |v| v.trim().is_empty()) {
+                return Err(VoiceError::NoKey.into());
+            }
+            let o = VoiceOptions {
+                seed,
+                voice,
+                model,
+                stability,
+                similarity,
+                ..VoiceOptions::default()
+            };
+            let opts = vidcore::http::HttpOptions {
+                retries: 0, // Eleven retries both of its requests itself
+                ..Default::default()
+            };
+            let http = Http::with_options(KeyRules::from_env(), opts)?;
+            let e = Eleven::new(http, Url::parse(ELEVEN_API)?).retry(o.tries, o.backoff);
+            vid::voice::run_voice(&e, &pieces, &out_dir, &sections, &o, &mut std::io::stdout())?;
         }
         Cmd::Work { cmd } => run_work(cmd)?,
     }

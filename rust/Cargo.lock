@@ -1685,6 +1685,7 @@ dependencies = [
  "reqwest",
  "rustfft",
  "rustysynth",
+ "serde",
  "serde_json",
  "tempfile",
  "testserver",
