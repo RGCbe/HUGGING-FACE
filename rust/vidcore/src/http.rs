@@ -282,7 +282,8 @@ impl Http {
                     attempt += 1;
                 }
                 _ => {
-                    return result.map_err(|e| HttpError::Network(self.keys.redact(&e.to_string())));
+                    return result
+                        .map_err(|e| HttpError::Network(self.keys.redact(&e.to_string())));
                 }
             }
         }
