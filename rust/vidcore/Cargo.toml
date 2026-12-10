@@ -8,3 +8,9 @@ publish.workspace = true
 reqwest.workspace = true
 thiserror.workspace = true
 memchr.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+testserver = { path = "../testserver" }
+tempfile.workspace = true

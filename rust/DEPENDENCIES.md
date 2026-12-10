@@ -17,6 +17,10 @@ How each column is checked:
 | aws-lc-rs / aws-lc-sys (crypto under rustls) | 1.19.0 / 0.47.0 (AWS-LC 5.12.0) | TLS crypto | aws-lc-sys `builder/` compiles bundled C with cc/cmake, runs rustc and the compiler; no downloads (checked for download/curl/http code) | none | none | 10 Dec 2026: no findings (OSV: none for aws-lc-sys 0.47.0) | 10 Dec 2026: 5 AWS-LC CVEs; CRL bug fixed in 1.71.0, CBC/ECB padding bug fixed in 5.7.0; PKCS7 and AES-CCM ones are in APIs rustls does not use; bundled version 5.12.0 is newer | not found at the repo root paths tried |
 | thiserror | 2.0.21 | error types | build.rs probes rustc only | none | none | 10 Dec 2026: no findings | 10 Dec 2026: "rust thiserror" 0 | none found |
 | memchr | 2.8.4 | finding key values in files (`memmem`) | none | none | none | 10 Dec 2026: no findings | 10 Dec 2026: "rust memchr" 0 | none found |
+| serde (+ serde_core, serde_derive) | 1.0.230 | reading and writing JSON shapes | build.rs probes rustc only | none | none | 10 Dec 2026: no findings | 10 Dec 2026: "rust serde" 2 results, both other crates (serde_cbor, serde-json-wasm) | none found |
+| serde_json (+ zmij) | 1.0.157 | JSON | serde_json build.rs sets cfgs only; zmij probes rustc | none | none | 10 Dec 2026: no findings | 10 Dec 2026: covered by "rust serde" (no serde_json CVE) | none found |
+| tempfile (dev only; + getrandom, rustix) | 3.27.0 | temporary folders in tests | getrandom build.rs sets cfgs; rustix probes rustc | none | none | 10 Dec 2026: no findings | 10 Dec 2026: "rust tempfile" 0 | none found |
+| testserver (ours, dev only) | path | canned HTTP replies in tests | none | listens on 127.0.0.1/localhost random port during tests only | none | n/a | n/a | n/a |
 
 ## Tools used for the check
 
