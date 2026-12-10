@@ -2,7 +2,8 @@
 //!
 //! Each route answers once, in order: a request is served by the first unused route whose method is equal and whose
 //! `path` is a prefix of the request path (query included). Unmatched requests get 404. Every reply closes the
-//! connection. Every request is recorded, header names lowercased.
+//! connection. Every request is recorded, header names lowercased. The text `{base}` in a reply's header values and
+//! body is replaced by the server's own base URL (for Link headers and upload URLs that point back at it).
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -75,10 +76,11 @@ impl TestServer {
         let requests: Arc<Mutex<Vec<Recorded>>> = Arc::default();
         let routes: Routes = Arc::new(Mutex::new(routes.into_iter().map(|r| (r, false)).collect()));
         let recs = requests.clone();
+        let base = format!("http://{host}:{port}");
         thread::spawn(move || {
             for stream in listener.incoming().flatten() {
-                let (routes, recs) = (routes.clone(), recs.clone());
-                thread::spawn(move || serve(stream, &routes, &recs));
+                let (routes, recs, base) = (routes.clone(), recs.clone(), base.clone());
+                thread::spawn(move || serve(stream, &routes, &recs, &base));
             }
         });
         TestServer {
@@ -102,7 +104,7 @@ impl TestServer {
     }
 }
 
-fn serve(stream: TcpStream, routes: &Routes, recs: &Mutex<Vec<Recorded>>) {
+fn serve(stream: TcpStream, routes: &Routes, recs: &Mutex<Vec<Recorded>>, base: &str) {
     let mut reader = BufReader::new(stream.try_clone().unwrap());
     let mut line = String::new();
     if reader.read_line(&mut line).unwrap_or(0) == 0 {
@@ -152,6 +154,17 @@ fn serve(stream: TcpStream, routes: &Routes, recs: &Mutex<Vec<Recorded>>) {
             }
             None => Canned::new("", "", 404).body(format!("no route for {method} {path}")),
         }
+    };
+    let reply = Canned {
+        headers: reply
+            .headers
+            .iter()
+            .map(|(k, v)| (k.clone(), v.replace("{base}", base)))
+            .collect(),
+        body: String::from_utf8(reply.body.clone())
+            .map(|b| b.replace("{base}", base).into_bytes())
+            .unwrap_or(reply.body.clone()),
+        ..reply
     };
     let mut out = format!("HTTP/1.1 {} X\r\nConnection: close\r\n", reply.status);
     if !reply

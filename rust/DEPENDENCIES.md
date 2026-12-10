@@ -20,6 +20,8 @@ How each column is checked:
 | serde (+ serde_core, serde_derive) | 1.0.230 | reading and writing JSON shapes | build.rs probes rustc only | none | none | 10 Dec 2026: no findings | 10 Dec 2026: "rust serde" 2 results, both other crates (serde_cbor, serde-json-wasm) | none found |
 | serde_json (+ zmij) | 1.0.157 | JSON | serde_json build.rs sets cfgs only; zmij probes rustc | none | none | 10 Dec 2026: no findings | 10 Dec 2026: covered by "rust serde" (no serde_json CVE) | none found |
 | tempfile (dev only; + getrandom, rustix) | 3.27.0 | temporary folders in tests | getrandom build.rs sets cfgs; rustix probes rustc | none | none | 10 Dec 2026: no findings | 10 Dec 2026: "rust tempfile" 0 | none found |
+| sha2 (+ digest, block-buffer, crypto-common, hybrid-array, typenum, cpufeatures) | 0.11.3 | sha256 of upload and download files | cpufeatures build.rs probes rustc only | none | none | 10 Dec 2026: no findings | 10 Dec 2026: "rust sha2" 2 results; sha2 bug only in 0.9.7, the other is RustDesk | none found |
+| base64 | 0.23.1 | file content in Hub commits and preupload samples | none | none | none | 10 Dec 2026: no findings | 10 Dec 2026: "rust base64" 4 results; base64 bug only <= 0.5.1, others are other projects | none found |
 | testserver (ours, dev only) | path | canned HTTP replies in tests | none | listens on 127.0.0.1/localhost random port during tests only | none | n/a | n/a | n/a |
 
 ## Tools used for the check
