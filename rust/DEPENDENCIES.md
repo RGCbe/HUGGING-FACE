@@ -47,5 +47,8 @@ How each column is checked:
 
 ## Last full check
 
-10 Dec 2026, end of phase 0: `cargo audit` found 0 vulnerabilities in 207 crates; `osv-scanner scan source -L
-Cargo.lock` found no issues. The same two checks run in CI on every change to `rust/`.
+10 Dec 2026, end of phase 1a: `cargo audit` (advisory database fetched that day) found 0 vulnerabilities in 216
+crates; `osv-scanner scan source -L Cargo.lock` found no issues; the NVD lists no CVE for rustfft, rustysynth or
+num-complex. The same two checks run in CI on every change to `rust/`.
+
+(End of phase 0, same day: 0 vulnerabilities in 207 crates, no OSV issues.)
