@@ -1,4 +1,5 @@
 //! Shared library for the `vid` video tools.
+pub mod audio;
 pub mod events;
 pub mod ffmpeg;
 pub mod http;

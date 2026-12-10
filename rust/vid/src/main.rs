@@ -37,6 +37,30 @@ enum Cmd {
         /// WAV file to write
         out: PathBuf,
     },
+    /// Music under a voiceover: voice polish, ducking, punchline pauses, effects and stings
+    Mix {
+        voice: PathBuf,
+        music: PathBuf,
+        out: PathBuf,
+        #[arg(long, default_value_t = 0.30, allow_negative_numbers = true)]
+        music_gain: f64,
+        /// Loudness of the result (LUFS)
+        #[arg(long, default_value_t = -14.0, allow_negative_numbers = true)]
+        lufs: f64,
+        /// render.mjs --events output (sound effects and punchlines)
+        #[arg(long)]
+        events: Option<PathBuf>,
+        #[arg(long, default_value_t = 0.5, allow_negative_numbers = true)]
+        sfx_gain: f64,
+        /// `vid score`'s stings track
+        #[arg(long)]
+        stings: Option<PathBuf>,
+        #[arg(long, default_value_t = 0.35, allow_negative_numbers = true)]
+        sting_gain: f64,
+        /// Skip the voice polish
+        #[arg(long)]
+        plain_voice: bool,
+    },
     /// Keep a work folder in the owner's private Hugging Face dataset
     Work {
         #[command(subcommand)]
@@ -112,6 +136,30 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
             let events = vidcore::events::read_events(&events)?;
             let track = vid::sfx::track(&events, seconds);
             vidcore::wav::write_wav_i16(&out, vid::sfx::SR, 1, &track)?;
+            println!("wrote {}", out.display());
+        }
+        Cmd::Mix {
+            voice,
+            music,
+            out,
+            music_gain,
+            lufs,
+            events,
+            sfx_gain,
+            stings,
+            sting_gain,
+            plain_voice,
+        } => {
+            let o = vid::mix::MixOptions {
+                music_gain,
+                lufs,
+                events,
+                sfx_gain,
+                stings,
+                sting_gain,
+                plain_voice,
+            };
+            vid::mix::mix(&voice, &music, &out, &o)?;
             println!("wrote {}", out.display());
         }
         Cmd::Work { cmd } => run_work(cmd)?,
