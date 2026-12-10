@@ -1,5 +1,5 @@
 use std::path::{Path, PathBuf};
-use vidcore::ffmpeg::{decode_audio_f32, encode_audio_f32, probe_duration, run};
+use vidcore::ffmpeg::{decode_audio_f32, encode_audio_f32, integrated_lufs, probe_duration, run};
 
 /// A one-second 440 Hz sine at 48 kHz, made with ffmpeg's lavfi source (amplitude 1/8).
 fn sine(dir: &Path) -> PathBuf {
@@ -57,4 +57,36 @@ fn encode_then_decode_round_trip() {
 fn missing_input_names_the_file() {
     let e = decode_audio_f32(Path::new("/nope/x.wav"), 48_000, 1).unwrap_err();
     assert!(e.to_string().contains("/nope/x.wav"), "{e}");
+}
+
+/// A 1 kHz sine of amplitude `amp`, mono, written as 16-bit WAV.
+fn tone(dir: &Path, name: &str, amp: f32, rate: u32, seconds: f32) -> PathBuf {
+    let n = (rate as f32 * seconds) as usize;
+    let s: Vec<f32> = (0..n)
+        .map(|i| amp * (2.0 * std::f32::consts::PI * 1000.0 * i as f32 / rate as f32).sin())
+        .collect();
+    let p = dir.join(name);
+    encode_audio_f32(&s, rate, 1, &p, &["-c:a", "pcm_s16le"]).unwrap();
+    p
+}
+
+#[test]
+fn integrated_lufs_of_known_tones() {
+    // Hand-worked: a sine's loudness is -3.01 + 20·log10(amp) LUFS (K-weighting is ~0 dB at 1 kHz).
+    // Checked with ffmpeg 6.1.1 on 10 Dec 2026: -9.0 and -15.0.
+    let d = tempfile::tempdir().unwrap();
+    let loud = integrated_lufs(&tone(d.path(), "a.wav", 0.5, 48_000, 5.0))
+        .unwrap()
+        .unwrap();
+    assert!((loud + 9.0).abs() <= 0.2, "{loud}");
+    let soft = integrated_lufs(&tone(d.path(), "b.wav", 0.25, 48_000, 5.0))
+        .unwrap()
+        .unwrap();
+    assert!((soft + 15.0).abs() <= 0.2, "{soft}");
+}
+
+#[test]
+fn integrated_lufs_errors_on_missing_file() {
+    let d = tempfile::tempdir().unwrap();
+    assert!(integrated_lufs(&d.path().join("missing.wav")).is_err());
 }

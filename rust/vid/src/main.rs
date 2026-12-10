@@ -22,6 +22,12 @@ enum Cmd {
         #[arg(long)]
         tree: bool,
     },
+    /// Is the voice clear on a phone speaker? One line per file; exit 1 if any is unclear
+    Clarity {
+        /// Videos or audio files
+        #[arg(required = true)]
+        files: Vec<PathBuf>,
+    },
     /// Keep a work folder in the owner's private Hugging Face dataset
     Work {
         #[command(subcommand)]
@@ -78,13 +84,20 @@ fn hub() -> Result<Hub, Box<dyn std::error::Error>> {
     Ok(Hub::new(http, Url::parse(HF_ENDPOINT)?))
 }
 
-fn run(cmd: Cmd) -> Result<(), Box<dyn std::error::Error>> {
+fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
     match cmd {
+        Cmd::Clarity { files } => {
+            return Ok(if vid::clarity::run(&files) {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(1)
+            });
+        }
         Cmd::Version { tree: true } => println!("{TREE}"),
         Cmd::Version { tree: false } => println!("vid {} (tree {TREE})", env!("CARGO_PKG_VERSION")),
         Cmd::Work { cmd } => run_work(cmd)?,
     }
-    Ok(())
+    Ok(ExitCode::SUCCESS)
 }
 
 fn run_work(cmd: WorkCmd) -> Result<(), Box<dyn std::error::Error>> {
@@ -159,7 +172,7 @@ fn run_work(cmd: WorkCmd) -> Result<(), Box<dyn std::error::Error>> {
 
 fn main() -> ExitCode {
     match run(Cli::parse().cmd) {
-        Ok(()) => ExitCode::SUCCESS,
+        Ok(code) => code,
         Err(e) => {
             eprintln!("error: {}", KeyRules::from_env().redact(&e.to_string()));
             ExitCode::from(1)

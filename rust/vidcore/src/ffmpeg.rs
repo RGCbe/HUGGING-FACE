@@ -62,6 +62,51 @@ pub fn probe_duration(path: &Path) -> Result<f64, FfmpegError> {
         .map_err(|_| FfmpegError::Parse(format!("{}: {:?}", path.display(), text.trim())))
 }
 
+/// Integrated loudness (LUFS) from ffmpeg's `ebur128` filter, read the way `clarity.py` read it: the last
+/// `I: <number> LUFS` in the log. `None` if ffmpeg printed none. Runs at the default log level, which the
+/// summary needs (`run`'s `-loglevel error` hides it).
+pub fn integrated_lufs(path: &Path) -> Result<Option<f64>, FfmpegError> {
+    let mut cmd = Command::new(ffmpeg_bin());
+    cmd.args(["-nostdin", "-hide_banner", "-nostats", "-i"])
+        .arg(path)
+        .args(["-vn", "-af", "ebur128", "-f", "null", "-"]);
+    let child = spawn(&mut cmd, Stdio::null(), Stdio::null())?;
+    let out = child
+        .wait_with_output()
+        .map_err(|e| FfmpegError::Io(e.to_string()))?;
+    let log = String::from_utf8_lossy(&out.stderr);
+    if !out.status.success() {
+        let lines: Vec<&str> = log.lines().collect();
+        return Err(FfmpegError::Failed {
+            cmd: describe(&cmd),
+            stderr_tail: lines[lines.len().saturating_sub(20)..].join("\n"),
+        });
+    }
+    Ok(last_integrated(&log))
+}
+
+/// The last match of `I:\s+(-?[\d.]+) LUFS`.
+fn last_integrated(log: &str) -> Option<f64> {
+    let mut found = None;
+    for (at, _) in log.match_indices("I:") {
+        let rest = &log[at + 2..];
+        let number = rest.trim_start();
+        if number.len() == rest.len() {
+            continue; // `\s+` needs at least one space
+        }
+        let digits = number
+            .char_indices()
+            .find(|&(i, c)| !(c.is_ascii_digit() || c == '.' || (i == 0 && c == '-')))
+            .map_or(number.len(), |(i, _)| i);
+        if number[digits..].starts_with(" LUFS")
+            && let Ok(v) = number[..digits].parse()
+        {
+            found = Some(v);
+        }
+    }
+    found
+}
+
 /// Decodes any audio ffmpeg reads to interleaved f32 samples at `sample_rate` with `channels` channels.
 pub fn decode_audio_f32(
     path: &Path,

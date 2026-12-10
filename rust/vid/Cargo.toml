@@ -10,6 +10,7 @@ vidcore = { path = "../vidcore" }
 reqwest.workspace = true
 globset.workspace = true
 thiserror.workspace = true
+rustfft.workspace = true
 
 [dev-dependencies]
 testserver = { path = "../testserver" }
