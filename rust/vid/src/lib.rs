@@ -1,0 +1,1 @@
+//! The `vid` program as a library, so tests can call it directly.
