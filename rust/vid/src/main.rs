@@ -61,6 +61,16 @@ enum Cmd {
         #[arg(long)]
         plain_voice: bool,
     },
+    /// The explainer background loop (plucked bass, marimba, whistle, ticks)
+    Music {
+        /// WAV file to write
+        out: PathBuf,
+        seconds: f64,
+        #[arg(long, default_value_t = 104.0, allow_negative_numbers = true)]
+        bpm: f64,
+        #[arg(long, default_value_t = 1)]
+        seed: u64,
+    },
     /// Keep a work folder in the owner's private Hugging Face dataset
     Work {
         #[command(subcommand)]
@@ -161,6 +171,20 @@ fn run(cmd: Cmd) -> Result<ExitCode, Box<dyn std::error::Error>> {
             };
             vid::mix::mix(&voice, &music, &out, &o)?;
             println!("wrote {}", out.display());
+        }
+        Cmd::Music {
+            out,
+            seconds,
+            bpm,
+            seed,
+        } => {
+            if !(bpm > 0.0 && bpm.is_finite()) {
+                return Err(format!("--bpm must be above 0, not {bpm}").into());
+            }
+            let m = vid::music::render_music(seconds, &vid::music::MusicOptions { bpm, seed });
+            vidcore::wav::write_wav_i16(&out, vid::music::SR, 2, &m)?;
+            let secs = m.len() as f64 / 2.0 / vid::music::SR as f64;
+            println!("wrote {}: {secs:.1}s at {bpm:.0} bpm", out.display());
         }
         Cmd::Work { cmd } => run_work(cmd)?,
     }
