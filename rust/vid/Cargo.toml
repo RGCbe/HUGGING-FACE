@@ -1,0 +1,20 @@
+[package]
+name = "vid"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true
+vidcore = { path = "../vidcore" }
+reqwest.workspace = true
+globset.workspace = true
+thiserror.workspace = true
+rustfft.workspace = true
+rustysynth.workspace = true
+tempfile.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+testserver = { path = "../testserver" }

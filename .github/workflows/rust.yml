@@ -1,0 +1,84 @@
+# Checks every change to rust/ and publishes a static `vid` binary for the scheduled runs.
+# Security (CLAUDE.md): read-only token by default, the only action is actions/checkout pinned by commit,
+# tools are installed from pinned versions with checksum verification (cargo --locked, Go sumdb).
+name: rust
+
+on:
+  push:
+    branches: [claude/rust-migration, claude/youtube-agent-skill-48ifal]
+    paths: ["rust/**", ".github/workflows/rust.yml"]
+  pull_request:
+    paths: ["rust/**", ".github/workflows/rust.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: rust
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Toolchain from rust-toolchain.toml
+        run: |
+          rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" \
+            --profile minimal --component rustfmt,clippy
+      - name: ffmpeg for the tests
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fluid-soundfont-gm
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - name: cargo audit
+        run: |
+          cargo install cargo-audit --locked --version 0.23.0
+          cargo audit
+      - name: OSV scanner
+        run: |
+          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+          "$(go env GOPATH)/bin/osv-scanner" scan source -L Cargo.lock
+
+  release:
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Toolchain and musl target
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q musl-tools
+          rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" \
+            --profile minimal --target x86_64-unknown-linux-musl
+      - name: Build the static binary
+        run: |
+          cargo build --release --locked --target x86_64-unknown-linux-musl -p vid
+          cp target/x86_64-unknown-linux-musl/release/vid vid-x86_64-linux-musl
+          sha256sum vid-x86_64-linux-musl > vid-x86_64-linux-musl.sha256
+          ./vid-x86_64-linux-musl version
+      - name: Publish to the rolling release for this branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          TAG="vid-${BRANCH//\//-}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true
+          else
+            gh release create "$TAG" --title "$TAG" --prerelease --target "$GITHUB_SHA" \
+              --notes "Rolling build of rust/ for $BRANCH. Check the .sha256 file; rust/scripts/get-vid.sh does."
+          fi
+          gh release upload "$TAG" vid-x86_64-linux-musl vid-x86_64-linux-musl.sha256 --clobber

@@ -1,0 +1,19 @@
+[package]
+name = "vidcore"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+reqwest.workspace = true
+thiserror.workspace = true
+memchr.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+base64.workspace = true
+harfrust.workspace = true
+
+[dev-dependencies]
+testserver = { path = "../testserver" }
+tempfile.workspace = true

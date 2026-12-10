@@ -16,3 +16,6 @@ client_secret*.json
 **/face_crop.*
 **/manoj/real*
 .venv/
+
+# Rust build output
+rust/target/
