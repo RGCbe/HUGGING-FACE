@@ -36,3 +36,14 @@ Then ffmpeg puts the frames, the Tamil captions (MuktaMalar ExtraBold, inside th
 - Jolteon, BoneDry and Hullyeah: no network code, no telemetry; MCP over stdio only. Built from source; never with the `curl | sh` installers.
 - BlendRelay is not used: it starts Claude Code with `--dangerously-skip-permissions` by default.
 - Videos and frames are never committed: they live outside the repository.
+
+## Motion layer and sound (17 Dec 2026)
+
+- `FX_LAYER=1` when exporting (`cooker.py`): the solid flame cones, steam cones and pressure arrows are left out.
+- `vfx.py FRAMES_DIR OUT_DIR`: draws moving flames (flicker, glow, hidden behind the pot), steam (leak, whistle jets,
+  steam gathering under the lid as the pressure, rushing to the vent when the weight lifts) and bubbles over Jolteon's
+  frames. Our own numpy/OpenCV code, about 0.35 s a frame. It is the look test; once the owner approves the look it
+  is to be rewritten in Rust.
+- `sfx.py OUT.wav --music beat.wav`: stereo sound to the Sound Director's spotting sheet (17 cues timed to the frame:
+  room tone, gas burner, rattle, cut-open slide, boil with rising bubbles, pressure rumble and hiss, whistle that rises,
+  flutters and dives, landing at frame 208, flash boil). Final mix about -14 LUFS, peak under -1.5 dBFS.

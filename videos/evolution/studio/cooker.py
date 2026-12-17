@@ -8,6 +8,7 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 OUT, MODE = argv[0], (argv[1] if len(argv) > 1 else "frame")
 SAMPLES = int(argv[2]) if len(argv) > 2 else 32
 FPS, SECS = 24, 10
+FX_LAYER = bool(__import__("os").environ.get("FX_LAYER"))  # 1: flames and steam come from vfx.py, not solid cones
 N = FPS * SECS
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -106,7 +107,8 @@ cyl(0.13, 0.03, (0, 0, 0.015), BLACK)
 for i in range(16):
     a = i / 16 * 2 * math.pi
     bpy.ops.mesh.primitive_cone_add(radius1=0.006, depth=0.02, location=(0.07 * math.cos(a), 0.07 * math.sin(a), 0.045))
-    obj(bpy.context.object, FLAME)
+    fl = obj(bpy.context.object, FLAME)
+    fl.hide_render = FX_LAYER  # vfx.py draws moving flames instead
 
 # --- cooker body: hollow pot with thick wall, then lid, gasket, vent pipe, weight, safety valve ---
 BASE_Z = 0.065
@@ -160,8 +162,10 @@ arrows = []
 for i, (x, y) in enumerate([(-0.05, 0.03), (0.0, 0.05), (0.05, 0.02), (-0.02, 0.07), (0.03, 0.06)]):
     bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.012, depth=0.025, location=(x, y, 0.12))
     a = obj(bpy.context.object, ARROW)
+    a.hide_render = FX_LAYER  # with the effects layer, steam itself shows the pressure (owner, 17 Dec 2026)
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.004, depth=0.03, location=(x, y, 0.095))
     s = obj(bpy.context.object, ARROW)
+    s.hide_render = FX_LAYER
     s.parent = a
     s.location = (0, 0, -0.027)
     arrows.append((a, i))
@@ -200,6 +204,7 @@ for side in (-1, 1):
     j.data.transform(Matrix.Translation((0, 0, 0.03)))  # narrow end at the origin
     j.location = (side * 0.016, 0, VENT_Z + 0.022)       # right under the weight's rim
     j.rotation_euler = (0, side * math.radians(70), 0)
+    j.hide_render = FX_LAYER  # vfx.py draws moving steam instead
     jets.append(j)
 for jet in jets:
     jet.scale = (0, 0, 0)
