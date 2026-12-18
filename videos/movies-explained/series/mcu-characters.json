@@ -1,0 +1,213 @@
+{
+ "note": "One long Tamil video per MCU character (the owner, 4 Dec 2026: \"post long video about each character in mcu\"), 16:9, 5-8 minutes, own pictures only. Doomsday's heroes first. One a day at 13:00 India time from 4 Dec; each upload's title has 'MCU Characters #N'.",
+ "match": "MCU Characters",
+ "number_re": "#(\\d+)",
+ "playlist_id": "PLTAQipftAD1I",
+ "schedule": {
+  "start": "2026-12-04",
+  "time_utc": "07:30",
+  "per_day": 1
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title_en": "Doctor Doom",
+   "name_ta": "டாக்டர் டூம்"
+  },
+  {
+   "part": 2,
+   "title_en": "Reed Richards / Mister Fantastic",
+   "name_ta": "ரீட் ரிச்சர்ட்ஸ்"
+  },
+  {
+   "part": 3,
+   "title_en": "Thor",
+   "name_ta": "தோர்"
+  },
+  {
+   "part": 4,
+   "title_en": "Loki",
+   "name_ta": "லோகி"
+  },
+  {
+   "part": 5,
+   "title_en": "Sam Wilson / Captain America",
+   "name_ta": "சாம் வில்சன்"
+  },
+  {
+   "part": 6,
+   "title_en": "Steve Rogers",
+   "name_ta": "ஸ்டீவ் ரோஜர்ஸ்"
+  },
+  {
+   "part": 7,
+   "title_en": "Yelena Belova",
+   "name_ta": "யெலேனா"
+  },
+  {
+   "part": 8,
+   "title_en": "Bucky Barnes",
+   "name_ta": "பக்கி பார்ன்ஸ்"
+  },
+  {
+   "part": 9,
+   "title_en": "Shuri / Black Panther",
+   "name_ta": "ஷூரி"
+  },
+  {
+   "part": 10,
+   "title_en": "Scott Lang / Ant-Man",
+   "name_ta": "ஸ்காட் லாங்"
+  },
+  {
+   "part": 11,
+   "title_en": "Sue Storm / Invisible Woman",
+   "name_ta": "ஸூ ஸ்டார்ம்"
+  },
+  {
+   "part": 12,
+   "title_en": "Bob Reynolds / Sentry",
+   "name_ta": "Sentry"
+  },
+  {
+   "part": 13,
+   "title_en": "Johnny Storm and Ben Grimm",
+   "name_ta": "ஜானி & பென்"
+  },
+  {
+   "part": 14,
+   "title_en": "Shang-Chi",
+   "name_ta": "ஷாங்-சி"
+  },
+  {
+   "part": 15,
+   "title_en": "John Walker / U.S. Agent",
+   "name_ta": "ஜான் வாக்கர்"
+  },
+  {
+   "part": 16,
+   "title_en": "Red Guardian",
+   "name_ta": "Red Guardian"
+  },
+  {
+   "part": 17,
+   "title_en": "Ghost",
+   "name_ta": "Ghost"
+  },
+  {
+   "part": 18,
+   "title_en": "Namor",
+   "name_ta": "நமோர்"
+  },
+  {
+   "part": 19,
+   "title_en": "Wolverine",
+   "name_ta": "Wolverine"
+  },
+  {
+   "part": 20,
+   "title_en": "Deadpool",
+   "name_ta": "Deadpool"
+  },
+  {
+   "part": 21,
+   "title_en": "Tony Stark / Iron Man",
+   "name_ta": "டோனி ஸ்டார்க்"
+  },
+  {
+   "part": 22,
+   "title_en": "Bruce Banner / Hulk",
+   "name_ta": "ப்ரூஸ் பேனர்"
+  },
+  {
+   "part": 23,
+   "title_en": "Natasha Romanoff / Black Widow",
+   "name_ta": "நடாஷா"
+  },
+  {
+   "part": 24,
+   "title_en": "Clint Barton / Hawkeye",
+   "name_ta": "க்ளின்ட் பார்டன்"
+  },
+  {
+   "part": 25,
+   "title_en": "Peter Parker / Spider-Man",
+   "name_ta": "பீட்டர் பார்க்கர்"
+  },
+  {
+   "part": 26,
+   "title_en": "Doctor Strange",
+   "name_ta": "டாக்டர் ஸ்ட்ரேஞ்ச்"
+  },
+  {
+   "part": 27,
+   "title_en": "Wanda Maximoff / Scarlet Witch",
+   "name_ta": "வாண்டா"
+  },
+  {
+   "part": 28,
+   "title_en": "Vision",
+   "name_ta": "விஷன்"
+  },
+  {
+   "part": 29,
+   "title_en": "Carol Danvers / Captain Marvel",
+   "name_ta": "கேரல் டான்வர்ஸ்"
+  },
+  {
+   "part": 30,
+   "title_en": "Thanos",
+   "name_ta": "தானோஸ்"
+  },
+  {
+   "part": 31,
+   "title_en": "Kang the Conqueror",
+   "name_ta": "காங்"
+  },
+  {
+   "part": 32,
+   "title_en": "Peter Quill / Star-Lord",
+   "name_ta": "Star-Lord"
+  },
+  {
+   "part": 33,
+   "title_en": "Gamora and Nebula",
+   "name_ta": "கமோரா & நெபுலா"
+  },
+  {
+   "part": 34,
+   "title_en": "Rocket and Groot",
+   "name_ta": "Rocket & Groot"
+  },
+  {
+   "part": 35,
+   "title_en": "Nick Fury",
+   "name_ta": "நிக் ஃப்யூரி"
+  },
+  {
+   "part": 36,
+   "title_en": "T'Challa / Black Panther",
+   "name_ta": "டி'சல்லா"
+  },
+  {
+   "part": 37,
+   "title_en": "Ultron",
+   "name_ta": "அல்ட்ரான்"
+  },
+  {
+   "part": 38,
+   "title_en": "Galactus and the Silver Surfer",
+   "name_ta": "Galactus"
+  },
+  {
+   "part": 39,
+   "title_en": "Kamala Khan / Ms. Marvel",
+   "name_ta": "கமலா கான்"
+  },
+  {
+   "part": 40,
+   "title_en": "Moon Knight",
+   "name_ta": "Moon Knight"
+  }
+ ]
+}
