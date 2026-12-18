@@ -47,3 +47,21 @@ Then ffmpeg puts the frames, the Tamil captions (MuktaMalar ExtraBold, inside th
 - `sfx.py OUT.wav --music beat.wav`: stereo sound to the Sound Director's spotting sheet (17 cues timed to the frame:
   room tone, gas burner, rattle, cut-open slide, boil with rising bubbles, pressure rumble and hiss, whistle that rises,
   flutters and dives, landing at frame 208, flash boil). Final mix about -14 LUFS, peak under -1.5 dBFS.
+
+### Realistic sound (18 Dec 2026)
+
+`sfx_real.py CUES_DIR OUT.wav --music beat.wav` replaces the synthesised effects with ElevenLabs sound generation
+(`videos/manga/sfx_gen.py`'s `generate()`, key only to api.elevenlabs.io, files never committed). Prompts used:
+
+| Cue | Seconds | Prompt |
+|---|---|---|
+| burner | 10 | close-up steady soft hiss and gentle roar of a blue LPG gas stove burner flame in a quiet kitchen, no music |
+| rattle | 2.5 | close-up Indian pressure cooker weight rattling and jiggling on the steel lid, fast metallic chattering with little steam puffs |
+| slide | 1 | a smooth steel plate sliding open with a soft airy whoosh, clean, short |
+| boil | 8 | close-up water boiling hard inside a steel pot, rolling bubbles, gurgling and popping, no music |
+| build | 4 | steam pressure building inside a closed pressure cooker, low rumble and a rising hiss getting stronger |
+| whistle | 3 | loud Indian pressure cooker whistle: a burst of steam hiss rising into a high shrill whistling scream, held for two seconds, then it stops suddenly |
+| clank | 0.8 | a small heavy steel weight dropping onto a steel lid, one metallic clank with a tiny rattle settle |
+
+About 36 seconds of sound for one clip. Each cue is levelled by measuring it; the whistle runs exactly from the lift
+(frame 156) to the landing (frame 208).
