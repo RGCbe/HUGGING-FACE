@@ -149,105 +149,6 @@
    "look": "a packed cinema, storm over a city, many silhouettes facing one masked figure"
   },
   {
-   "slug": "why-doom-mask",
-   "question": "Why does Doctor Doom wear a mask? Every version of the story",
-   "match": "Wear a Mask",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a plain iron mask in a forge, a mountain monastery, a cracked mirror"
-  },
-  {
-   "slug": "pixar-a113-eggs",
-   "question": "3 Easter eggs Pixar hides in almost every film",
-   "match": "Pixar Easter Eggs",
-   "playlists": [
-    "hollywood"
-   ],
-   "look": "an old art-school classroom door, a small toy-sized delivery truck parked on a toy street, a plain bouncing ball in a desk-lamp light",
-   "kind": "easter-eggs"
-  },
-  {
-   "slug": "battleworld",
-   "question": "Why does Doom build Battleworld?",
-   "match": "Battleworld",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a patchwork planet of stitched worlds, walls of light between kingdoms, a throne above clouds"
-  },
-  {
-   "slug": "inception-top",
-   "question": "Is Cobb still dreaming at the end of Inception?",
-   "match": "End of Inception",
-   "playlists": [
-    "hollywood"
-   ],
-   "look": "a small metal spinning top on a wooden table, a city folding up into the sky, a sunny garden with two children seen from behind"
-  },
-  {
-   "slug": "thor-stormbreaker",
-   "question": "How did Thor get his new axe, Stormbreaker?",
-   "match": "Stormbreaker",
-   "playlists": [],
-   "look": "a dead star forge in deep space, a dwarf giant's silhouette at a cooling forge, molten metal pouring, a small tree sapling growing a handle"
-  },
-  {
-   "slug": "jurassic-trex-still",
-   "question": "Why couldn't the T. rex see Alan Grant when he stood still?",
-   "match": "Stood Still",
-   "playlists": [
-    "hollywood"
-   ],
-   "look": "a jeep in the rain at night, a giant reptile eye in the dark, a broken electric fence"
-  },
-  {
-   "slug": "loki-god-of-stories",
-   "question": "Why did Loki become the God of Stories?",
-   "match": "God of Stories",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a lone throne at the end of time, branches of green light, a man holding glowing threads"
-  },
-  {
-   "slug": "thunderbolts-eggs",
-   "kind": "easter-eggs",
-   "question": "3 Easter eggs you missed in Thunderbolts*",
-   "match": "Thunderbolts Easter",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a tall tower at night with its old sign taken down, black shadows burned on a city wall, an empty office at the top"
-  },
-  {
-   "slug": "dark-knight-scars",
-   "question": "Why does the Joker tell a different story about his scars every time?",
-   "match": "Joker Scars",
-   "playlists": [
-    "hollywood"
-   ],
-   "look": "a playing card on wet asphalt, a dark city skyline in rain, a cracked mirror in a dim room"
-  },
-  {
-   "slug": "galactus-eats-planets",
-   "question": "Why does Galactus eat planets?",
-   "match": "Galactus",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a planet-sized silhouette in space, a planet glowing as it is drained, a silver light streaking ahead"
-  },
-  {
-   "slug": "avatar-blue",
-   "question": "Why are the Na'vi in Avatar blue?",
-   "match": "Na'vi Blue",
-   "playlists": [
-    "hollywood"
-   ],
-   "look": "a glowing blue jungle at night, floating mountains with waterfalls, glowing seeds drifting in the air"
-  },
-  {
    "slug": "steve-shield-sam",
    "question": "Why did Steve give his shield to Sam?",
    "match": "Shield to Sam",
@@ -255,38 +156,18 @@
    "look": "an old man on a bench by a lake (seen from behind), a round object wrapped in cloth (no star), a younger man's silhouette with metal wings"
   },
   {
-   "slug": "oppenheimer-no-cgi",
-   "question": "How did Oppenheimer show the bomb without computer graphics?",
-   "match": "Without CGI",
-   "playlists": [
-    "hollywood"
-   ],
-   "look": "a desert test tower at dawn, a giant fireball made of light and dust, a man's silhouette in a hat watching"
-  },
-  {
-   "slug": "tva-arrest-loki",
-   "question": "Why did the TVA arrest Loki?",
-   "match": "TVA",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "an endless retro office, clocks on every wall, a man in a prison-style suit in a beige room, glowing timeline branches"
-  },
-  {
-   "slug": "sentry-dangerous",
-   "question": "Why is the Sentry Marvel's most dangerous hero?",
-   "match": "Sentry",
-   "playlists": [
-    "doomsday"
-   ],
-   "look": "a golden light in the sky, a dark shadow behind it, an empty city street, a hospital room window"
-  },
-  {
    "slug": "vision-mind-stone",
    "question": "Why did Vision have a stone in his head?",
    "match": "Mind Stone",
    "playlists": [],
    "look": "a lab with a glowing cradle, a yellow light in the dark, a synthetic figure's silhouette waking (no costume)"
+  },
+  {
+   "slug": "quantum-time-travel",
+   "question": "How did the Quantum Realm make time travel possible?",
+   "match": "Quantum Realm",
+   "playlists": [],
+   "look": "a glowing microscopic world, swirling colours, a van's open back doors at night, a tiny figure falling into light"
   },
   {
    "slug": "wanda-scarlet-witch",
@@ -298,20 +179,65 @@
    "look": "red mist swirling, a mountain fortress with ancient carvings, a woman's silhouette in a crown of red light (no costume)"
   },
   {
-   "slug": "why-earth-616",
-   "question": "Why is the main Marvel universe called Earth-616?",
-   "match": "Earth-616",
+   "slug": "thor-stormbreaker",
+   "question": "How did Thor get his new axe, Stormbreaker?",
+   "match": "Stormbreaker",
+   "playlists": [],
+   "look": "a dead star forge in deep space, a dwarf giant's silhouette at a cooling forge, molten metal pouring, a small tree sapling growing a handle"
+  },
+  {
+   "slug": "loki-god-of-stories",
+   "question": "Why did Loki become the God of Stories?",
+   "match": "God of Stories",
    "playlists": [
     "doomsday"
    ],
-   "look": "a wall of glowing numbered planets, a 1980s comic writer's desk with blank pages, a library of worlds"
+   "look": "a lone throne at the end of time, branches of green light, a man holding glowing threads"
   },
   {
-   "slug": "quantum-time-travel",
-   "question": "How did the Quantum Realm make time travel possible?",
-   "match": "Quantum Realm",
-   "playlists": [],
-   "look": "a glowing microscopic world, swirling colours, a van's open back doors at night, a tiny figure falling into light"
+   "slug": "why-doom-mask",
+   "question": "Why does Doctor Doom wear a mask? Every version of the story",
+   "match": "Wear a Mask",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a plain iron mask in a forge, a mountain monastery, a cracked mirror"
+  },
+  {
+   "slug": "tva-arrest-loki",
+   "question": "Why did the TVA arrest Loki?",
+   "match": "TVA",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "an endless retro office, clocks on every wall, a man in a prison-style suit in a beige room, glowing timeline branches"
+  },
+  {
+   "slug": "galactus-eats-planets",
+   "question": "Why does Galactus eat planets?",
+   "match": "Galactus",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a planet-sized silhouette in space, a planet glowing as it is drained, a silver light streaking ahead"
+  },
+  {
+   "slug": "battleworld",
+   "question": "Why does Doom build Battleworld?",
+   "match": "Battleworld",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a patchwork planet of stitched worlds, walls of light between kingdoms, a throne above clouds"
+  },
+  {
+   "slug": "sentry-dangerous",
+   "question": "Why is the Sentry Marvel's most dangerous hero?",
+   "match": "Sentry",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a golden light in the sky, a dark shadow behind it, an empty city street, a hospital room window"
   },
   {
    "slug": "bucky-now",
@@ -332,6 +258,15 @@
    "look": "a snowy training facility, a red-lit corridor, a city rooftop at night, a vest hanging on a hook"
   },
   {
+   "slug": "why-earth-616",
+   "question": "Why is the main Marvel universe called Earth-616?",
+   "match": "Earth-616",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a wall of glowing numbered planets, a 1980s comic writer's desk with blank pages, a library of worlds"
+  },
+  {
    "slug": "incursions",
    "question": "Why do two Earths crash into each other in the multiverse?",
    "match": "Incursion",
@@ -339,6 +274,71 @@
     "doomsday"
    ],
    "look": "two Earths touching in the sky, a cracked sky, falling light"
+  },
+  {
+   "slug": "thunderbolts-eggs",
+   "kind": "easter-eggs",
+   "question": "3 Easter eggs you missed in Thunderbolts*",
+   "match": "Thunderbolts Easter",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a tall tower at night with its old sign taken down, black shadows burned on a city wall, an empty office at the top"
+  },
+  {
+   "slug": "inception-top",
+   "question": "Is Cobb still dreaming at the end of Inception?",
+   "match": "End of Inception",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a small metal spinning top on a wooden table, a city folding up into the sky, a sunny garden with two children seen from behind"
+  },
+  {
+   "slug": "jurassic-trex-still",
+   "question": "Why couldn't the T. rex see Alan Grant when he stood still?",
+   "match": "Stood Still",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a jeep in the rain at night, a giant reptile eye in the dark, a broken electric fence"
+  },
+  {
+   "slug": "dark-knight-scars",
+   "question": "Why does the Joker tell a different story about his scars every time?",
+   "match": "Joker Scars",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a playing card on wet asphalt, a dark city skyline in rain, a cracked mirror in a dim room"
+  },
+  {
+   "slug": "avatar-blue",
+   "question": "Why are the Na'vi in Avatar blue?",
+   "match": "Na'vi Blue",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a glowing blue jungle at night, floating mountains with waterfalls, glowing seeds drifting in the air"
+  },
+  {
+   "slug": "oppenheimer-no-cgi",
+   "question": "How did Oppenheimer show the bomb without computer graphics?",
+   "match": "Without CGI",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "a desert test tower at dawn, a giant fireball made of light and dust, a man's silhouette in a hat watching"
+  },
+  {
+   "slug": "pixar-a113-eggs",
+   "question": "3 Easter eggs Pixar hides in almost every film",
+   "match": "Pixar Easter Eggs",
+   "playlists": [
+    "hollywood"
+   ],
+   "look": "an old art-school classroom door, a small toy-sized delivery truck parked on a toy street, a plain bouncing ball in a desk-lamp light",
+   "kind": "easter-eggs"
   },
   {
    "slug": "brand-new-day",
