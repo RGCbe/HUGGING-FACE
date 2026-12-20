@@ -1,6 +1,6 @@
 ---
 name: office-tea-talks
-description: Make and schedule the next Office Tea Talks Short on the Tea Break channel - a 40-60 second, slightly funny office / IT life lesson in Tamil (one Short a day; English viewers get YouTube's automatic English dub and an English title), told as our own story with invented characters, in the owner's AI voice, our own doodles, captions and beat, built from what the top Tamil work videos are talking about (their points, never their words), checked for a clear voice, uploaded private and scheduled. Use for "run Office Tea Talks", "make today's office short", or when a scheduled task asks for an Office Tea Talks run.
+description: Make and schedule the next Office Tea Talks Short on the Tea Break channel - a 20-35 second, comedy-first office / IT life story in Tamil (one Short a day; English viewers get YouTube's automatic English dub and an English title), told as our own story with invented characters, in the owner's AI voice, our own doodles, captions and beat, built from what the top Tamil work videos are talking about (their points, never their words), checked for a clear voice, uploaded private and scheduled. Use for "run Office Tea Talks", "make today's office short", or when a scheduled task asks for an Office Tea Talks run.
 ---
 
 # Office Tea Talks: one run
@@ -77,7 +77,14 @@ https://api.elevenlabs.io/v1/user/subscription): under 3,000 characters left, st
 
 ## 4. Script: `$WORK/script_ta.txt`
 
-5 to 7 lines, 80 to 120 words, spoken Tamil the way Chennai office people talk; office words stay English (mail,
+**Comedy first, 20 to 35 seconds (competitor study, 20 Dec 2026, the owner's "ok, start").** The Tamil office
+Shorts that travel are short skits, not stories with a moral: Edho Dubbingu (482,000 subscribers) has a median of
+1.37 million views at a median 19 seconds, with one refrain that escalates to an absurd twist; Comedy Bench Tamil gets
+a median 356,000 with 5-second jokes. Our 55-60 second stories with a lesson line got 750-1,100 views. So the point
+from the bank is now the joke's target and lives in the twist; the spoken lesson line is gone (the lesson stays in the
+description's "பாடம்:" line).
+
+3 to 5 lines, 45 to 75 words, spoken Tamil the way Chennai office people talk; office words stay English (mail,
 manager, appraisal, layoff, skill, meeting). Every line starts with an emotion tag (`[serious]`, `[sad]`, `[warm]`,
 `[curious]`, `[funny]`, `[excited]`, `[shocked]`). The shape (videos/SCRIPT_STYLE.md, "Shorts that travel"):
 
@@ -86,12 +93,12 @@ manager, appraisal, layoff, skill, meeting). Every line starts with an emotion t
    Example: "காலை ஆறு மணிக்கு ஒரு மெயில்: இன்று முதல் உங்கள் access நிறுத்தப்படுகிறது. ஏழு வருஷ வேலை, ஒரே மெயில்ல
    போச்சு. ஆனா கார்த்திக் பயப்படல. ஏன்?" Don't warm up first ("காலை ஆறு மணி. கார்த்திக் போனைப் பார்க்கிறான்." held the shock
    back to second five, and scored WEAK).
-2-4. What happened, in short sentences, built on one running joke (below). The answer to line 1's question comes as
-   the turn ("ஏன்னா, …").
-5. The lesson as one short line someone could quote, in two halves, not a lecture. The example: "வேலை கம்பெனியோடது.
-   ஆனா ஸ்கில்லும், சேமிப்பும், உங்களோடது." Don't open it with "பாடம் இதுதான்".
-6. A question about the viewer's own office, with a one-word reply to type. The example: "…சொல்லியிருந்தா, கமெண்ட்ல
-   ஃபேமிலின்னு ஒரு வார்த்தை போடுங்க." Or let viewers sort themselves into one of three kinds.
+2-3. The refrain: one office phrase said again and again, each time about something more absurd (three steps, the
+   last one ridiculous). Edho Dubbingu's pattern: the same line after every confession, each confession wilder.
+4. The twist that answers line 1, as the punchline. If the point needs words, fold half a line of it into the twist
+   ("ஏன்னா, அவன் ஸ்கில்லு மட்டும் கம்பெனியோடது இல்ல."), never a separate moral, never "பாடம் இதுதான்".
+5. (optional, under 3 seconds) The comments question with a one-word reply: "உங்க ஆபீஸ்லயும் இப்படியா? 'ஃபேமிலி'ன்னு
+   போடுங்க." 
 
 **Check the hook before voicing.** Write line 1 in plain English and score it:
 `python3 -I .claude/skills/yt-script/hookscore.py --hook "..."`. It must be 60 or more. The scorer reads English only,
@@ -113,7 +120,7 @@ humour that lands"):**
 - **Picture jokes.** Each funny line gets a picture that shows the joke. In the example, Karthik swipes his office ID at
   his own front door and it glows red.
 - **What not to laugh at.** Laugh at office absurdities. Never laugh at someone's pain, a real person or a real company.
-  The lesson line stays sincere.
+  The twist can be kind and still be a joke.
 - **Tags.** Tag the funny lines `[funny]`.
 
 Numbers as Tamil words in the script, their digits in `shots.json` `caption_replace.ta`. No "..." (the voice stops).
@@ -136,7 +143,7 @@ If a check fails, reword or use `--seed 8`, and voice that section again.
 ## 6. Pictures: `$WORK/pics/images.json`
 
 `videos/doodle/imagegen.py $WORK/pics/images.json $WORK/pics --engine auto` (own Space first). 9:16, "style" =
-config.json "style", "style_ref": "p01", 8 to 11 pictures (one per 4-5 seconds). The main character is described the
+config.json "style", "style_ref": "p01", 5 to 7 pictures (one per 3-5 seconds). The main character is described the
 same way in every prompt (the example: "Karthik, a 30-year-old South Indian man with short black hair, a neat
 moustache, a light blue formal shirt and a blank ID card on a lanyard"); invent a new one for each story (vary age,
 gender, job). Look at every picture (a contact sheet, opened with Read); redo any with text, a logo, extra limbs, a
@@ -147,7 +154,7 @@ use them as in the example's `shots.json`:
 
 - **First shot:** always the story's most shocking picture (the example opens on the locked laptop), never the host. A
   hello wave in the first second reads as a greeting, and viewers swipe.
-- **`host_think`:** on line 1's question, weight about 0.7.
+- **`host_think`:** on line 1's question, weight about 0.5 (the video is short now).
 - **`host_laugh`:** right after the funniest line.
 - **`host_comment`:** the last line, the comments question.
 
@@ -163,7 +170,7 @@ python3 videos/movies-explained/lore_video.py $WORK ta
 python3 videos/doodle/clarity.py $WORK/out/ta/video.mp4   # CLEAR, or nothing is uploaded
 ```
 
-Check frames (Tamil letters joined, captions readable) and the length (35-60 seconds).
+Check frames (Tamil letters joined, captions readable) and the length (20-35 seconds; over 40, cut words and voice again).
 
 ## 8. Keep the work files
 

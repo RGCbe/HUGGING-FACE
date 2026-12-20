@@ -6,7 +6,7 @@ description: Make and schedule the next Manoj Explains videos - Marvel and other
 # Manoj Explains: one run
 
 Each run makes the next `topics_per_run` questions (`videos/movies-explained/config.json`: 1, one a day, Manoj's choice) from
-`videos/movies-explained/topics.json`. Every question becomes ONE Tamil video, a 30-60 second Short, 1080x1920, uploaded
+`videos/movies-explained/topics.json`. Every question becomes ONE Tamil video, a 40-55 second Short, 1080x1920, uploaded
 private and scheduled at 8 pm India time (next_topic.py's `ta_at`) on the channel Manoj Explains (@manoj-d-explains).
 **Tamil only** (the owner, 27 Nov 2026: "Both channel stop English"): no English video is voiced, made or uploaded;
 the Tamil upload carries an English title and description plus the other `localize_to` languages, and YouTube's
@@ -76,8 +76,16 @@ Wikipedia's API may refuse direct requests from this machine). Write every fact 
 
 - **The format (the owner's choice, 21 Nov 2026, after studying the Tamil Marvel Shorts channels Tharamana Talks,
   583,000 subscribers, and Comic Kathai, 83,500, whose Shorts get about 200,000 views each at 30 to 60 seconds):**
-  ONE sharp Why/How question about something viewers remember, answered in 30 to 50 seconds. Not a lore lecture.
+  ONE sharp Why/How question about something viewers remember, answered in 40 to 55 seconds. Not a lore lecture.
   Read "Shorts that travel" in `videos/SCRIPT_STYLE.md` first.
+- **What the winning Tamil channels do (competitor study, 20 Dec 2026, the owner's "ok, start"):** Incursion Saga
+  (27,600 subscribers, median about 96,000 views a Short; "Why Was Doctor Doom Crying After Killing Thor in Avengers
+  Doomsday 😱" 3.46 million at 44 s), PeekDVerse (81,700; 2.46 million at 57 s) and The Simple Explainer (2,000
+  subscribers, 1.87 million) all (1) ride the film everyone is watching THIS week with "why did X happen?" questions,
+  (2) open on the claim and a contradiction in the first second ("…ஆனா கேள்வி என்ன? எப்படி…?", "நீங்க நிறைய பேர் இந்த
+  டீடைல நோட் பண்ணிருக்கவே மாட்டீங்க"), never on a greeting or the host, and (3) put an emoji hook in the title (😱🔥).
+  Our Shorts that opened on the host picture got 0-1,400 views. So: the first shot is the claim's picture, never
+  `k_intro` (step 6), and a released film's "why" questions jump the queue once its plot is on Wikipedia.
 - Plan the lines in English first in `script_en.txt` (never voiced now: it is the outline the Tamil script follows and
   the source of the English title and description): 4 to 6 lines, 80 to 120 words in all, each line starting with an emotion tag (`[curious]`,
   `[mysterious]`, `[excited]`, `[serious]`, `[shocked]`, `[sad]`, `[warm]`). Line 1: the question turned into a
@@ -121,7 +129,7 @@ film, an older show). Everything in the rules above still holds, and so do steps
   then one line per egg (what you see, then what it points back to; the best egg last); the last line asks which one they
   spotted, with a one-word reply ("Which did you catch? Type 1, 2 or 3."). Hook score 60 or more as usual.
 - **Pictures:** about 3 per egg, from the topic's `look`; the narrator in outfit 2 (with the robot sidekick, which
-  "spots" things) for `k_intro` and `k_outro`.
+  "spots" things) for `k_intro` and `k_outro` (the first shot is still the best egg's picture, not `k_intro`).
 - **Title:** "3 Easter eggs" plus the film, containing the topic's `match` words, e.g. Tamil "Doomsday Trailer Easter
   Eggs 🥚 நீங்க கவனிச்சீங்களா? #shorts"; English "3 Doomsday Trailer Easter Eggs You Missed #shorts".
   Description line 1 names the 3 eggs in a few words; tags add "<film> easter eggs" and "easter eggs tamil".
@@ -134,15 +142,17 @@ python3 -I videos/kural/eleven.py $WORK/script_ta.txt $WORK/voice_ta --sections 
 
 Check with faster-whisper ("small", CPU, int8): every section must be heard as Tamil (probability 0.8 or more), with
 its first and last words there; otherwise reword or `--seed 8` and voice that section again. The video should come out
-30 to 60 seconds.
+40 to 55 seconds.
 
 ## 6. Pictures
 
 `$WORK/pics/images.json` for `videos/doodle/imagegen.py --engine auto` (9:16), one picture per 3-4 seconds
 (about 9-12), style string exactly as in `$WORK`'s Doctor Doom example: "3D anime style, like a high-end 3D anime
 series or anime game cinematic: cel-shaded 3D render, ... No text, no letters, no logos, no symbols, no recognisable
-people, no superhero costumes, no armour." Use the topic's `look` ideas. Manoj's anime self opens and closes every
-video: `k_intro` and `k_outro` made with `"edit": "videos/movies-explained/narrator/kavi_1.jpg"` and
+people, no superhero costumes, no armour." Use the topic's `look` ideas. Manoj's anime self no longer opens the video
+(20 Dec 2026: viewers swipe away from a host picture in the first second): the first item of section 1 is the
+picture of line 1's claim. He appears as `k_intro` in the middle of line 1 or 2 (weight about 0.8, never first) and
+as `k_outro` on the last line, made with `"edit": "videos/movies-explained/narrator/kavi_1.jpg"` and
 `"also": ["videos/movies-explained/narrator/kavi_face.png"]` (outfit 1 for questions, 2 for theories, 3 for news and
 timelines, 4 for cosmic lore; see `narrator/README.md`).
 
@@ -191,7 +201,8 @@ Upload `$WORK` (pictures, voices, shots.json, scripts, out/*/video.mp4) to the P
 
 - Titles: the question, under 60 characters, checked with `.claude/skills/yt-package/title.py`; must contain the
   topic's `match` words (that is how the next run knows it is done); end with `#shorts`. Tamil title: Tamil question
-  plus the English `match` words.
+  plus the English `match` words and one emoji hook (😱, 🔥 or 🤯), e.g. "Thor Hesitated ஏன்? Doomsday (spoilers) 😱
+  #shorts". A spoiler topic keeps "(spoilers)" in both titles.
 - Description: two lines on what the video answers; "Sources:" and the sources; "Pictures, music and voice made with
   AI tools. Fan channel: not made by, linked to or endorsed by Marvel, Disney or any studio." (for another film, name its studio instead
   of Marvel, Disney: e.g. "Warner Bros., Legendary or any studio"); 3 hashtags.

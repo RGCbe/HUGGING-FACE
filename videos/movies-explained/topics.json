@@ -1,5 +1,5 @@
 {
- "note": "Each topic is ONE sharp Why/How question about something viewers remember, answered in a 30-50 second Short (the owner's choice, 21 Nov 2026, after studying Tamil Marvel Shorts channels: Tharamana Talks, Comic Kathai). 'match' must appear in the video's title (that is how next_topic.py knows a topic is done). A question marked (spoilers) waits until its plot is on Wikipedia. Pictures: only the 'look' ideas, never a character, costume, mask, shield or weapon design. Topics with \"kind\": \"easter-eggs\" (the owner, 3 Dec 2026: \"show the Easter eggs also\") are 3 hidden details in one film or trailer: see the skill's Easter-egg section. Not only Marvel (the owner, 3 Dec 2026: \"not just focus on marvel other movies also\"): any well-known film; those topics have the playlist \"hollywood\". The same picture rules hold for every film.",
+ "note": "Each topic is ONE sharp Why/How question about something viewers remember, answered in a 40-55 second Short (the owner's choice, 21 Nov 2026, after studying Tamil Marvel Shorts channels: Tharamana Talks, Comic Kathai; length and order updated 20 Dec 2026 after the competitor study). In a big film's release week, its post-release 'why' questions go first, once the plot is on Wikipedia. 'match' must appear in the video's title (that is how next_topic.py knows a topic is done). A question marked (spoilers) waits until its plot is on Wikipedia. Pictures: only the 'look' ideas, never a character, costume, mask, shield or weapon design. Topics with \"kind\": \"easter-eggs\" (the owner, 3 Dec 2026: \"show the Easter eggs also\") are 3 hidden details in one film or trailer: see the skill's Easter-egg section. Not only Marvel (the owner, 3 Dec 2026: \"not just focus on marvel other movies also\"): any well-known film; those topics have the playlist \"hollywood\". The same picture rules hold for every film.",
  "topics": [
   {
    "slug": "doctor-doom",
@@ -140,13 +140,54 @@
    "look": "a wooden door panel floating on a dark icy sea at night, stars above, a ship's lights far away"
   },
   {
-   "slug": "doomsday-biggest",
-   "question": "Why is Avengers: Doomsday the biggest Avengers film since Endgame?",
-   "match": "Biggest Avengers",
+   "slug": "doomsday-thor-hesitated",
+   "question": "Why did Thor stop just before Doom killed him in Avengers: Doomsday? (spoilers)",
+   "match": "Thor Hesitated",
    "playlists": [
     "doomsday"
    ],
-   "look": "a packed cinema, storm over a city, many silhouettes facing one masked figure"
+   "spoilers": true,
+   "look": "lightning frozen over a dark stone throne hall, an empty throne, two shadows facing each other across the floor"
+  },
+  {
+   "slug": "doomsday-why-doom",
+   "question": "Why did Doctor Doom destroy the multiverse in Avengers: Doomsday? (spoilers)",
+   "match": "Doom's Revenge",
+   "playlists": [
+    "doomsday"
+   ],
+   "spoilers": true,
+   "look": "an empty family dining table at dusk with two untouched plates, a cold green glow over a castle city, two worlds colliding in the sky"
+  },
+  {
+   "slug": "doomsday-loki-heart",
+   "question": "Why did Doom take Loki's heart in Avengers: Doomsday? (spoilers)",
+   "match": "Loki's Heart",
+   "playlists": [
+    "doomsday"
+   ],
+   "spoilers": true,
+   "look": "a glowing green-gold orb floating in a dark void at the end of time, a broken giant clock, threads of light unravelling"
+  },
+  {
+   "slug": "doomsday-ending",
+   "question": "What happened at the end of Avengers: Doomsday? (spoilers)",
+   "match": "Doomsday Ending",
+   "playlists": [
+    "doomsday"
+   ],
+   "spoilers": true,
+   "look": "a strange new world stitched from two cities, a giant empty throne on a hill, a streak of fire crashing from the sky"
+  },
+  {
+   "slug": "doomsday-eggs",
+   "kind": "easter-eggs",
+   "question": "3 Easter eggs you missed in Avengers: Doomsday (spoilers)",
+   "match": "Doomsday Easter Eggs",
+   "playlists": [
+    "doomsday"
+   ],
+   "look": "a ruined city under two moons, a broken throne in an empty hall, a field of many flags"
   },
   {
    "slug": "steve-shield-sam",
@@ -356,14 +397,13 @@
    "look": "a city street at dawn, a small apartment with old photos on a wall, web-like light lines in the sky"
   },
   {
-   "slug": "doomsday-eggs",
-   "kind": "easter-eggs",
-   "question": "3 Easter eggs you missed in Avengers: Doomsday (spoilers)",
-   "match": "Doomsday Easter Eggs",
+   "slug": "doomsday-biggest",
+   "question": "Why is Avengers: Doomsday the biggest Avengers film since Endgame?",
+   "match": "Biggest Avengers",
    "playlists": [
     "doomsday"
    ],
-   "look": "a ruined city under two moons, a broken throne in an empty hall, a field of many flags"
+   "look": "a packed cinema, storm over a city, many silhouettes facing one masked figure"
   },
   {
    "slug": "dune-three-eggs",
