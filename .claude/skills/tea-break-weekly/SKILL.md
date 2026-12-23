@@ -1,6 +1,6 @@
 ---
 name: tea-break-weekly
-description: Make and schedule this week's Tea Break with Manoj videos - the next funny true history story from the topic list as a 2-5 minute illustrated doodle video in Tamil plus the whole story as 3 Tamil Shorts, in Manoj's AI voice checked word by word, with original music and sound effects, uploaded private and scheduled (Tamil only: the English version is made as the working master and never uploaded). Use for "make this week's Tea Break video", "run the weekly Tea Break", or when a scheduled task asks for the weekly Tea Break run.
+description: Make and schedule this week's Tea Break with Manoj videos - the next funny true history story from the topic list as a 2-5 minute illustrated doodle video in Tamil plus its 3 best moments as Tamil Shorts of 25-35 seconds, in Manoj's AI voice checked word by word, with original music and sound effects, uploaded private and scheduled (Tamil only: the English version is made as the working master and never uploaded). Use for "make this week's Tea Break video", "run the weekly Tea Break", or when a scheduled task asks for the weekly Tea Break run.
 ---
 
 # Tea Break with Manoj, weekly
@@ -274,7 +274,8 @@ VOICE_POLISH must be on) and never upload it.
 **Do not upload the English video** (Tamil only since 27 Nov 2026): skip `build.py upload` and `upload.py` for
 the English files. Write `meta.json` anyway (title, description and sources in English): its title and description
 become the English title and description of the Tamil long video (`meta_ta.json` "localizations", step 9b), and its
-sources and chapters are checked against the Tamil one.
+sources and chapters are checked against the Tamil one. In `meta_ta.json` the chapter names are in Tamil (the owner,
+23 Dec 2026: "language now fully to tamil" for his videos), with the same times.
 
 build.py, tamil.py and tamil_shorts.py write `"meta": "tea-break"` in the upload defaults, so every
 video uploaded is also queued for the Tea Break Facebook Page and Instagram (`videos/meta/README.md`) and a
@@ -317,8 +318,21 @@ python3 videos/teabreak/tamil_shorts.py parts "$KURAL_WORK/SLUG"
 python3 videos/teabreak/tamil_shorts.py parts_upload "$KURAL_WORK/SLUG"
 ```
 
-The parts (the owner's choice, 21 Nov 2026: "full story, 3 parts", tested first on one story) are the whole Tamil
-video in 3 Shorts of about a minute each, cut between sentences, each with "பகுதி K/3" under the title and Manoj's
+**Which sections each part plays** (the owner, 23 Dec 2026; this replaces "the whole story in 3 parts of about a
+minute", also where a scheduled task's prompt still says it). **25 to 35 seconds, and the action starts by second 5** (the owner, 23 Dec 2026, after the channel's own retention
+numbers: on our 14 most-viewed Tamil Shorts nearly everyone is there at second 5, about 58% at second 12 and 39% at
+second 30, and people watch 22-25 seconds however long the Short is).
+- Give every part `"sections": [n, ...]` in `shorts_ta.json`: the 2 or 3 voice sections of one strong moment (a setup and
+  its punchline), 25 to 35 seconds with the end line, in story order over the three parts. `parts` prints each length.
+  The full story is the long video, which every part links to.
+- **Never the greeting section** ("வணக்கம் நண்பர்களே, நான் மனோஜ்") in a Short: Great Stink part 1 first had it from
+  second 11 to 23, exactly where viewers leave.
+- A part's first section opens on the event itself, and something happens by second 5. Plan for this in the script:
+  the sections that will open parts start on the action, not on a date, a background or a person's title.
+- `"english"` must name a json file with the music settings (`music`, `music_gain`, `music_follows`, `stings`, `data`,
+  `background`, as build.py's step_shorts writes them), because no English Shorts are made any more.
+
+The parts are 3 Shorts cut between sentences, each with "பகுதி K/3" under the title and Manoj's
 voice at the end: "அடுத்த பகுதி சீக்கிரமே வருது, காத்திருங்க!" after parts 1 and 2 (the owner: "we need to tell
 at end like stay tune for next part"), a subscribe-and-comment line after part 3. They replace the two Tamil
 moment Shorts. Look at a frame of each part before uploading (title, "பகுதி K/3", Tamil letters joined, the end

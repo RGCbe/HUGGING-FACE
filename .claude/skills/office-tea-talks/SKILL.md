@@ -1,6 +1,6 @@
 ---
 name: office-tea-talks
-description: Make and schedule the next Office Tea Talks Short on the Tea Break channel - a 20-35 second, comedy-first office / IT life story in Tamil (one Short a day; English viewers get YouTube's automatic English dub and an English title), told as our own story with invented characters, in the owner's AI voice, our own doodles, captions and beat, built from what the top Tamil work videos are talking about (their points, never their words), checked for a clear voice, uploaded private and scheduled. Use for "run Office Tea Talks", "make today's office short", or when a scheduled task asks for an Office Tea Talks run.
+description: Make and schedule the next Office Tea Talks Short on the Tea Break channel - a 25-35 second, comedy-first office / IT life story in Tamil (one Short a day; English viewers get YouTube's automatic English dub and an English title), told as our own story with invented characters, in the owner's AI voice, our own doodles, captions and beat, built from what the top Tamil work videos are talking about (their points, never their words), checked for a clear voice, uploaded private and scheduled. Use for "run Office Tea Talks", "make today's office short", or when a scheduled task asks for an Office Tea Talks run.
 ---
 
 # Office Tea Talks: one run
@@ -77,14 +77,20 @@ https://api.elevenlabs.io/v1/user/subscription): under 3,000 characters left, st
 
 ## 4. Script: `$WORK/script_ta.txt`
 
-**Comedy first, 20 to 35 seconds (competitor study, 20 Dec 2026, the owner's "ok, start").** The Tamil office
+**Comedy first, 25 to 35 seconds (competitor study, 20 Dec 2026, the owner's "ok, start").** The Tamil office
 Shorts that travel are short skits, not stories with a moral: Edho Dubbingu (482,000 subscribers) has a median of
 1.37 million views at a median 19 seconds, with one refrain that escalates to an absurd twist; Comedy Bench Tamil gets
 a median 356,000 with 5-second jokes. Our 55-60 second stories with a lesson line got 750-1,100 views. So the point
 from the bank is now the joke's target and lives in the twist; the spoken lesson line is gone (the lesson stays in the
 description's "பாடம்:" line).
 
-3 to 5 lines, 45 to 75 words, spoken Tamil the way Chennai office people talk; office words stay English (mail,
+**25 to 35 seconds, and the action starts by second 5** (the owner, 23 Dec 2026, after the channel's own retention
+numbers: on our 14 most-viewed Tamil Shorts nearly everyone is there at second 5, about 58% at second 12 and 39% at
+second 30, and people watch 22-25 seconds however long the Short is). So: no
+greeting, line 1 is over by second 5, and the first refrain joke lands right after it, with no background or
+introductions in between.
+
+3 to 5 lines, 50 to 75 words, spoken Tamil the way Chennai office people talk; office words stay English (mail,
 manager, appraisal, layoff, skill, meeting). Every line starts with an emotion tag (`[serious]`, `[sad]`, `[warm]`,
 `[curious]`, `[funny]`, `[excited]`, `[shocked]`). The shape (videos/SCRIPT_STYLE.md, "Shorts that travel"):
 
@@ -170,7 +176,7 @@ python3 videos/movies-explained/lore_video.py $WORK ta
 python3 videos/doodle/clarity.py $WORK/out/ta/video.mp4   # CLEAR, or nothing is uploaded
 ```
 
-Check frames (Tamil letters joined, captions readable) and the length (20-35 seconds; over 40, cut words and voice again).
+Check frames (Tamil letters joined, captions readable) and the length (25-35 seconds; over 40, cut words and voice again).
 
 ## 8. Keep the work files
 

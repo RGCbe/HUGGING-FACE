@@ -21,6 +21,8 @@ WORK_DIR is the video's folder, after tamil.py's video step. tamil/shorts_ta.jso
 The whole story as Tamil Shorts in parts instead (the owner's choice, 21 Nov 2026: "full story, 3 parts", and
 "we need to tell at end like stay tune for next part"): shorts_ta.json then has
    "parts": [{"yt_title": "... | பகுதி 1/3 #shorts", "yt_text": "...", "publish_at": "..."}, ...]   (usually 3)
+each part with an optional "sections": [1, 3, 4] (the voice sections it plays; give it to every part or to none), so a
+part can leave out the greeting and run 25 to 35 seconds (the owner, 23 Dec 2026);
 and optionally "outro_next" / "outro_last" (the lines at the end of each part; defaults below).
   parts         voices the two end lines (checked as Tamil), splits the Tamil video's sections into len(parts)
                 stretches of about equal length (never a sentence cut), and makes each part with the title above
@@ -158,6 +160,20 @@ def split_parts(sections, n):
     return [sections[a:b] for a, b in zip(bounds, bounds[1:])]
 
 
+def part_groups(sections, parts):
+    """The sections each part plays: the ones its "sections" names, in that order, or an even split of the story."""
+    named = [p.get("sections") for p in parts]
+    if not any(named):
+        return split_parts(sections, len(parts))
+    if not all(named):
+        sys.exit('shorts_ta.json: give "sections" to every part, or to none')
+    by_n = {s["n"]: s for s in sections}
+    missing = sorted({n for ns in named for n in ns if n not in by_n})
+    if missing:
+        sys.exit(f"shorts_ta.json: no such sections: {missing}")
+    return [[by_n[n] for n in ns] for ns in named]
+
+
 def step_parts(d):
     slug = os.path.basename(os.path.normpath(d))
     t, conf, english = setup(d)
@@ -184,14 +200,14 @@ def step_parts(d):
     run(os.environ.get("WHISPER_PY", "python3"), "-c", CHECK, *[os.path.join(odir, f"trim_{k:02d}.wav") for k in (1, 2)])
 
     ta = json.load(open(os.path.join(t, "timing_ta.json"), encoding="utf-8"))["sections"]
-    groups = split_parts(ta, len(parts))
+    groups = part_groups(ta, parts)
     en = english[0]
     for k, (p, group) in enumerate(zip(parts, groups), 1):
         out = os.path.join(d, "out", f"{slug}_ta_part{k}.mp4")
         segs = [{"from": round(max(0.0, s["offset"] - 0.05), 2), "to": round(s["offset"] + s["duration"] + 0.25, 2)}
                 for s in group]
         length = sum(g["to"] - g["from"] for g in segs) + sections[0 if k < len(parts) else 1]["duration"] + 1.1
-        print(f"part {k}/{len(parts)}: sections {group[0]['n']}-{group[-1]['n']}, {length:.1f}s")
+        print(f"part {k}/{len(parts)}: sections {[s['n'] for s in group]}, {length:.1f}s")
         if length > MAX_PART:
             sys.exit(f"part {k} would be {length:.0f}s, over a Short's 3 minutes: use more parts")
         if os.path.exists(out):

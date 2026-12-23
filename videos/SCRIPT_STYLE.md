@@ -137,7 +137,9 @@ and its losers don't:
 | 5 Deadliest Astras | 11,190 | a countdown |
 | Jatayu vs Ravana / Ravana's Worst Mistake / The Bow No King Could Lift | 2,647 to 8,733 | a famous story retold |
 
-1. **Length: 100 to 185 words, 40 to 63 seconds.** Nothing longer.
+1. **Length: theirs run 100 to 185 words, 40 to 63 seconds. Ours: 25 to 35 seconds** (the owner, 23 Dec 2026), because
+   our own viewers watch 22-25 seconds of a Short whatever its length. Half of them leave between second 5 and 12, so the
+   action starts by second 5: no greeting, no second teaser, no background there. (Money Tea Talks keeps its own length.)
 2. **Line 1 is the whole promise, with a concrete detail:** a number, a place, a name, and something that goes
    against what people believe. "A 700-year-old temple in India can reveal the time of year using nothing but
    sunlight." "Even Krishna's own brother called it a foul." "The famous Lakshmana Rekha isn't actually in Valmiki's

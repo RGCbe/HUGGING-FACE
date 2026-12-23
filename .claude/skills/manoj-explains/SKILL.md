@@ -6,7 +6,7 @@ description: Make and schedule the next Manoj Explains videos - Marvel and other
 # Manoj Explains: one run
 
 Each run makes the next `topics_per_run` questions (`videos/movies-explained/config.json`: 1, one a day, Manoj's choice) from
-`videos/movies-explained/topics.json`. Every question becomes ONE Tamil video, a 40-55 second Short, 1080x1920, uploaded
+`videos/movies-explained/topics.json`. Every question becomes ONE Tamil video, a 25-35 second Short, 1080x1920, uploaded
 private and scheduled at 8 pm India time (next_topic.py's `ta_at`) on the channel Manoj Explains (@manoj-d-explains).
 **Tamil only** (the owner, 27 Nov 2026: "Both channel stop English"): no English video is voiced, made or uploaded;
 the Tamil upload carries an English title and description plus the other `localize_to` languages, and YouTube's
@@ -76,7 +76,7 @@ Wikipedia's API may refuse direct requests from this machine). Write every fact 
 
 - **The format (the owner's choice, 21 Nov 2026, after studying the Tamil Marvel Shorts channels Tharamana Talks,
   583,000 subscribers, and Comic Kathai, 83,500, whose Shorts get about 200,000 views each at 30 to 60 seconds):**
-  ONE sharp Why/How question about something viewers remember, answered in 40 to 55 seconds. Not a lore lecture.
+  ONE sharp Why/How question about something viewers remember, answered in 25 to 35 seconds. Not a lore lecture.
   Read "Shorts that travel" in `videos/SCRIPT_STYLE.md` first.
 - **What the winning Tamil channels do (competitor study, 20 Dec 2026, the owner's "ok, start"):** Incursion Saga
   (27,600 subscribers, median about 96,000 views a Short; "Why Was Doctor Doom Crying After Killing Thor in Avengers
@@ -86,8 +86,13 @@ Wikipedia's API may refuse direct requests from this machine). Write every fact 
   டீடைல நோட் பண்ணிருக்கவே மாட்டீங்க"), never on a greeting or the host, and (3) put an emoji hook in the title (😱🔥).
   Our Shorts that opened on the host picture got 0-1,400 views. So: the first shot is the claim's picture, never
   `k_intro` (step 6), and a released film's "why" questions jump the queue once its plot is on Wikipedia.
+- **25 to 35 seconds, and the action starts by second 5** (the owner, 23 Dec 2026, after the channel's own retention
+  numbers: on our 14 most-viewed Tamil Shorts nearly everyone is there at second 5, about 58% at second 12 and 39% at
+  second 30, and people watch 22-25 seconds however long the Short is). So: line 1 is over by second 5, and line 2 is
+  already the scene or the first piece of the answer. Between second 5 and 12 never a second teaser ("நம்பவே
+  மாட்டீங்க"), a repeat of line 1, background, a date or a list of names.
 - Plan the lines in English first in `script_en.txt` (never voiced now: it is the outline the Tamil script follows and
-  the source of the English title and description): 4 to 6 lines, 80 to 120 words in all, each line starting with an emotion tag (`[curious]`,
+  the source of the English title and description): 3 to 5 lines, 50 to 75 words in all, each line starting with an emotion tag (`[curious]`,
   `[mysterious]`, `[excited]`, `[serious]`, `[shocked]`, `[sad]`, `[warm]`). Line 1: the question turned into a
   claim with a concrete detail (a number, a name, a scene everyone remembers), so the first 3 seconds promise the
   answer. Then the answer in 2 or 3 short beats, each with a fact from `sources.md` (a theory is called a theory).
@@ -124,7 +129,7 @@ film, an older show). Everything in the rules above still holds, and so do steps
   source (Wikipedia for the comic issue and year).
 - **Spoilers:** a released film's eggs only once its plot is on Wikipedia, with "(spoilers)" in the title. Trailer eggs
   are from the trailers only, never from leaks.
-- **Script, 5 or 6 lines, 90 to 120 words:** line 1 opens on the most surprising egg as a claim with its detail and
+- **Script, 5 lines, 60 to 80 words (up to 40 seconds, because there are three eggs):** line 1 opens on the most surprising egg as a claim with its detail and
   asks the question ("In the Doomsday trailer, a ring of flowers floats on a lake. It is Tony's. Did you see the other 2?");
   then one line per egg (what you see, then what it points back to; the best egg last); the last line asks which one they
   spotted, with a one-word reply ("Which did you catch? Type 1, 2 or 3."). Hook score 60 or more as usual.
@@ -142,12 +147,12 @@ python3 -I videos/kural/eleven.py $WORK/script_ta.txt $WORK/voice_ta --sections 
 
 Check with faster-whisper ("small", CPU, int8): every section must be heard as Tamil (probability 0.8 or more), with
 its first and last words there; otherwise reword or `--seed 8` and voice that section again. The video should come out
-40 to 55 seconds.
+25 to 35 seconds (easter eggs up to 40); longer: cut words and voice again.
 
 ## 6. Pictures
 
 `$WORK/pics/images.json` for `videos/doodle/imagegen.py --engine auto` (9:16), one picture per 3-4 seconds
-(about 9-12), style string exactly as in `$WORK`'s Doctor Doom example: "3D anime style, like a high-end 3D anime
+(about 7-9), style string exactly as in `$WORK`'s Doctor Doom example: "3D anime style, like a high-end 3D anime
 series or anime game cinematic: cel-shaded 3D render, ... No text, no letters, no logos, no symbols, no recognisable
 people, no superhero costumes, no armour." Use the topic's `look` ideas. Manoj's anime self no longer opens the video
 (20 Dec 2026: viewers swipe away from a host picture in the first second): the first item of section 1 is the

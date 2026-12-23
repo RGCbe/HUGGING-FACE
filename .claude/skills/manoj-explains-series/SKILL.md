@@ -91,7 +91,8 @@ python3 videos/doodle/clarity.py $WORK/out/ta/video.mp4   # CLEAR, or nothing is
 Check frames at every card and name card (Tamil joined, nothing cut at the edges) and the length (5-8 minutes).
 
 Thumbnail `$WORK/thumb.jpg`, 1280x720: the part's strongest picture, the narrator cut-out from `k_intro` on one side,
-and big text "PART N" plus 2-4 Tamil or English words (Mukta Malar ExtraBold from `videos/movies-explained/fonts`).
+and big text in Tamil (the owner, 23 Dec 2026: "language now fully to tamil" for his videos): "பகுதி N" plus 2-4 Tamil
+words, with the film's name small in English because people know it that way (Mukta Malar ExtraBold from `videos/movies-explained/fonts`).
 
 ## 7. Back up and upload
 
@@ -104,7 +105,7 @@ Back up `$WORK` to the private dataset `Rggroups/manoj-explains-work` under `mcu
 - `"playlists"`: `series.playlist_id` (`PLHBRptfmH7Kk`, "MCU முழு கதை தமிழில் | The Whole Marvel Story in Tamil"), and
   for parts 18-20 also "Before Avengers: Doomsday" (`PLZRvSHPm-ZK4`).
 - Description: two lines on what this part covers; a line "Part N of 20: the whole MCU story before Avengers:
-  Doomsday."; the chapters (`0:00 ...`, one per film, from the section times in `out/ta/plan.json` or the voice
+  Doomsday."; the chapters with Tamil names (`0:00 ...`, one per film, the film's name kept in English, from the section times in `out/ta/plan.json` or the voice
   lengths); "Sources:" with the Wikipedia pages; the AI and fan-channel lines; 3 hashtags.
 - The English and the other `localize_to` titles and descriptions as in the Shorts skill ("The Whole MCU Story, Part N:
   ...").
@@ -133,7 +134,7 @@ India time from 4 Dec. Everything above holds, with these changes:
   ice, a lab at night), never the character's costume, armour, mask, shield, hammer or face. Narrator outfit 1
   (`kavi_1.jpg`) for `k_intro` and `k_outro`.
 - **Name cards:** the character's name (English and the plan's `name_ta`) at the start, and each film with its year.
-- **Thumbnail:** "#N" plus the character's name in big letters (2-3 words), the narrator on one side.
+- **Thumbnail:** "#N" plus the character's name big in Tamil (the plan's `name_ta`) and small in English, the narrator on one side.
 - **Upload:** title `MCU Characters #N | <name_ta> முழு கதை | <English name>` (under 100 characters; must contain
   "MCU Characters #N"); playlists: the plan's `playlist_id` (`PLTAQipftAD1I`, "MCU Characters தமிழில்"), plus "Before
   Avengers: Doomsday" (`PLZRvSHPm-ZK4`) for characters listed in Doomsday's cast. English title "MCU Characters #N:
