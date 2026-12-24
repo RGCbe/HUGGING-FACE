@@ -5,6 +5,10 @@ description: Make a Tamil song sung in the owner's own voice (he does not sing: 
 
 # Tamil song: one run
 
+**Changed by the owner, 24 Dec 2026: no songs in his voice** ("I do not want songs in my voice", in Tamil). Keep the AI
+singer, say in the description that it is one, and skip every re-voicing step below. Do not start a new song before
+reading the last rows of "The owner's standing wishes" in SONG_CRAFT.md.
+
 Read `videos/music/SONG_CRAFT.md` first: the parts of a Tamil song, the word craft, the beat, the owner's standing
 wishes, and what was measured on 25-26 Nov 2026. The worked example is the Vaibhav anthem,
 `videos/music/vaibhav/song.json` (v3 lyrics, score 100) and `vaibhav/sample_d.json` (the beat the owner picked).

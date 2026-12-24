@@ -12,7 +12,8 @@ with sources, laid out as a page: https://claude.ai/artifact/9kwFX6kp44Lcr3UoZNM
 | "words are crystal clear and understandable, not like the reading or AI script" | 25 Nov 2026 |
 | "We need 2 min songs" | 25 Nov 2026 |
 | Background music "unique one like a rapkuthu"; he picked sample D (rap-kuthu, 100 BPM) | 25-26 Nov 2026 |
-| "use my voice only" (lead, gang, every voice) | 26 Nov 2026 |
+| ~~"use my voice only"~~ replaced: "I do not want songs in my voice. I do not like it" (translated from Tamil) | 26 Nov, changed 24 Dec 2026 |
+| Six lyrics tried on 24 Dec; the words still lack the feel of a song, and he cannot say what is missing: study a song he loves before writing another | 24 Dec 2026 |
 | "I want like songs": sung with a melody, never spoken or read | 26 Nov 2026 |
 
 ## The parts, in order
