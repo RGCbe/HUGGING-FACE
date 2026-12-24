@@ -42,6 +42,8 @@ checks of CLAUDE.md for any new version).
   Section tags carry both names, e.g. `[Pallavi - Chorus, sung hook, gang answers]`,
   `[Charanam - Verse, Tamil rap, punchy flow]`, so ACE-Step and the checker both read them.
 - `python3 videos/music/lyrics_check.py SONG.json`: fix every finding until the score is 90 or more.
+- `python3 videos/music/metre.py SONG.json`: fix the beat of each part's line first (ta-na ta-na), then write words to it;
+  no line may be OFF, and lines sung to the same tune should share the same pattern (SONG_CRAFT.md, "Words to a beat").
 
 ## 3. The beat
 

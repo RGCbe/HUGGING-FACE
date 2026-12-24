@@ -126,3 +126,16 @@ The first take was the best of four; always hear them all.
 His voice: ElevenLabs' voice changer on the separated vocal kept 67% of the words but lost the tune (29% of the notes
 within a semitone, a rough measure). Putting the guide's pitch on that voice with WORLD (pyworld: his timbre, the
 song's notes) brought it to 78%. Whether it sounds like him, and like singing, is for the owner's ears.
+
+## Words to a beat (24 Dec 2026, the owner: "the idea is good, but the words did not come out right as a song")
+
+Tamil film lyricists mostly write to a finished tune, and the metre (sandham) comes first: Vivek says so of himself, and
+that about 7,960 of Vairamuthu's 8,000 songs were written that way (Silverscreen interview, 2016). Sandham verse counts a
+short syllable as 1 and a long or closed one as 2, a short one at the line's end as 2, and every foot in a line has the
+same count (Bharathidasan France's lessons). `metre.py` counts this.
+
+- "டீ டீ டீ" had lines from 6 to 20 beats, so the singer had to rush some and stretch others.
+- "டீ வந்தாச்சு" (`tea-tea-tea/song2.json`) keeps every line of a part within 2 beats: verse lines are all "- . - - / - -"
+  shapes of 13 or 14. The same maker, asked the same way, then sang every line so that the listening check heard it.
+- One story in the whole song, the same word position for the joke in every line ("... வந்தா ...", "... கேட்டா ..."), one
+  word with two meanings (கேட்டா: asked / heard), and a last chorus that turns the first one over.

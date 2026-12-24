@@ -1,0 +1,123 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "duration_ms": 4000,
+    "text": "[Intro]\n{drum fill, nadaswaram riff}",
+    "positive_styles": [
+     "Tamil folk kuthu dance song",
+     "128 BPM",
+     "simple catchy original melody",
+     "parai, thavil and urumi percussion",
+     "nadaswaram riff",
+     "punchy brass stabs",
+     "hand claps",
+     "funny, playful, celebratory",
+     "deep modern bass",
+     "solo male Tamil lead singer in a comfortable mid-low range, very clear crisp Tamil diction, dry vocal loud and in front",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "high-pitched screaming",
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "vocal harmonies",
+     "heavy reverb on vocals",
+     "spoken narration",
+     "mumbling"
+    ]
+   },
+   {
+    "duration_ms": 10000,
+    "text": "[Chorus]\nடீ வந்தாச்சு! டீ வந்தாச்சு!\nதூக்கம் எல்லாம் போயே போச்சு!\nடீ வந்தாச்சு! டீ வந்தாச்சு!\nபாஸே கூட சிரிச்சாச்சு!",
+    "positive_styles": [
+     "Tamil folk kuthu dance song",
+     "128 BPM",
+     "simple catchy original melody",
+     "parai, thavil and urumi percussion",
+     "nadaswaram riff",
+     "punchy brass stabs",
+     "hand claps",
+     "funny, playful, celebratory",
+     "deep modern bass",
+     "solo male Tamil lead singer in a comfortable mid-low range, very clear crisp Tamil diction, dry vocal loud and in front",
+     "great production quality",
+     "sung hook, the same melody on each repeat"
+    ],
+    "negative_styles": [
+     "high-pitched screaming",
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "vocal harmonies",
+     "heavy reverb on vocals",
+     "spoken narration",
+     "mumbling"
+    ]
+   },
+   {
+    "duration_ms": 9500,
+    "text": "[Verse 1]\nமெயிலு வந்தா கொட்டாவி!\nமீட்டிங் வந்தா தலைவலி!\nபாஸு வந்தா நடிப்பு தான்!\nடீக்கு வந்தா சிரிப்பு தான்!",
+    "positive_styles": [
+     "bouncy sung verse, every line has the same melody shape and rhythm",
+     "call-like short lines with a drum hit after each line",
+     "solo male Tamil lead singer in a comfortable mid-low range, very clear crisp Tamil diction, dry vocal loud and in front",
+     "kuthu groove continues"
+    ],
+    "negative_styles": [
+     "high-pitched screaming",
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "vocal harmonies",
+     "heavy reverb on vocals",
+     "spoken narration",
+     "mumbling"
+    ]
+   },
+   {
+    "duration_ms": 9500,
+    "text": "[Verse 2]\nலீவு கேட்டா இருமல் தான்!\nசம்பளம் கேட்டா மறதி தான்!\nவேலை கேட்டா தூக்கம் தான்!\nடீன்னு கேட்டா ஓட்டம் தான்!",
+    "positive_styles": [
+     "bouncy sung verse, every line has the same melody shape and rhythm",
+     "call-like short lines with a drum hit after each line",
+     "solo male Tamil lead singer in a comfortable mid-low range, very clear crisp Tamil diction, dry vocal loud and in front",
+     "kuthu groove continues",
+     "building up"
+    ],
+    "negative_styles": [
+     "high-pitched screaming",
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "vocal harmonies",
+     "heavy reverb on vocals",
+     "spoken narration",
+     "mumbling"
+    ]
+   },
+   {
+    "duration_ms": 11000,
+    "text": "[Final Chorus]\nடீ வந்தாச்சு! டீ வந்தாச்சு!\nதூக்கம் எல்லாம் போயே போச்சு!\nடீ தீர்ந்தாச்சு! டீ தீர்ந்தாச்சு!\nதூக்கம் மறுபடி வந்தாச்சு!",
+    "positive_styles": [
+     "biggest energy, full kuthu band",
+     "sung hook, same melody as the first chorus",
+     "solo male Tamil lead singer in a comfortable mid-low range, very clear crisp Tamil diction, dry vocal loud and in front",
+     "one big final hit ending"
+    ],
+    "negative_styles": [
+     "high-pitched screaming",
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "vocal harmonies",
+     "heavy reverb on vocals",
+     "spoken narration",
+     "mumbling"
+    ]
+   }
+  ]
+ }
+}
