@@ -150,3 +150,17 @@ same count (Bharathidasan France's lessons). `metre.py` counts this.
   watchman asking Santa for the OTP), and the song stops before anyone explains it.
 - `music_v2_5` sang both so that a second listener (ElevenLabs Scribe) wrote down nearly every line right. Words ending
   in a vowel followed by a vowel ("அப்பா ஆனேன்") melted together: avoid them.
+
+## His voice without the music Space (24 Dec 2026)
+
+Seed-VC, the Space's own `/voice` code, runs on this machine's CPU: 72 s of singing took 12.5 minutes at 12 steps, after
+3-4 minutes for the Mel-Band RoFormer separation. "எங்க வீட்டு சாண்டா", from an Eleven Music guide at 0 semitones:
+
+| | AI singer | In his voice |
+|---|---|---|
+| Lyric lines heard (Scribe, average) | 94% | 94% |
+| Notes kept, within a semitone | - | 98% |
+| Like his real speech (CAMPPlus cosine) | 0.19 | 0.75 |
+
+The best so far on all three. What was different: a slow song, a guide close to his own range (not an octave above),
+one singer with a sparse band, and a clean separation. `voice_cpu.py` holds the code and how to run it.
