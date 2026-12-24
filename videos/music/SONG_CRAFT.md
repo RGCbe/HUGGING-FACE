@@ -165,3 +165,14 @@ Seed-VC, the Space's own `/voice` code, runs on this machine's CPU: 72 s of sing
 
 The best so far on all three. What was different: a slow song, a guide close to his own range (not an octave above),
 one singer with a sparse band, and a clean separation. `voice_cpu.py` holds the code and how to run it.
+
+## "It sounds like an AI singing, not a real human" (the owner, 24 Dec 2026)
+
+- Our own request made it worse, we think: "each word pronounced slowly, fully and separately, consonants crisp" is how
+  a machine sings. Ask for a person: how old, how close to the microphone, breath, slides between notes, a little
+  behind the beat, vibrato only at the end of long notes.
+- Write lyrics the way they are spoken, not spelled: செவப்பு சட்ட இல்லயே, not சிவப்புச் சட்டை இல்லையே.
+- Six 33-second tests of the same lines (`music_v2_5` and `music_v2`): Tamil script 88-93% of the words heard, romanised
+  Tamil 81%, so keep Tamil script. Measured pitch drift, slides and breaths moved only a little with the wording of the
+  request (13 to 14-19 cents off the grid; his real speech 25), so the request alone may not be enough. His ear decides.
+- No independent test of Tamil singing across Suno, Eleven Music and Udio was found; seller pages only.
