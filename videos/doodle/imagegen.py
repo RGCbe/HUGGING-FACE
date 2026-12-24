@@ -19,7 +19,7 @@ Engines:
               unused; the first picture wakes it (a few minutes).
   auto        own, and Cloudflare for the rest if the own Space's GPU time is used up (or it is down).
   cloudflare  FLUX.2 [klein] 4B (Apache-2.0) on Cloudflare Workers AI: 1664x928, about 60 pictures a
-              day per account on the free plan (10,000 neurons, reset at 00:00 UTC); when one account is used up
+              day per account on the free plan (10,000 neurons over a rolling 24 hours); when one account is used up
               it moves to CF_ACCOUNT_ID_2/CF_API_TOKEN_2, then _3 and so on. Needs CF_ACCOUNT_ID and
               CF_API_TOKEN (a "Workers AI" API token). If "style_ref" names a picture that already
               exists in OUT_DIR, a small copy of it is sent as a reference, so new pictures copy its style.
@@ -153,7 +153,7 @@ def cloudflare(prompt, seed, refs):
         else:
             raise RuntimeError("Workers AI refused the request")
         cf_at += 1
-    raise QuotaUsedUp("every Cloudflare account's daily allowance is used up (resets 00:00 UTC)")
+    raise QuotaUsedUp("every Cloudflare account's daily allowance is used up (it comes back bit by bit, 24 hours after each picture)")
 
 
 def hf_headers(extra=None):

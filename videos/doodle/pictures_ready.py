@@ -8,7 +8,7 @@ Checks, in order:
    counts as ready. PAUSED does not: a paused Space needs the owner (and ZeroGPU needs his PRO plan).
 2. Cloudflare Workers AI, every account set (CF_ACCOUNT_ID/CF_API_TOKEN, then _2, _3 ...; sent only to
    api.cloudflare.com): one small test picture on the first account that still has allowance.
-   The free plan gives about 60 pictures a day (reset 00:00 UTC), so with only Cloudflare a run that needs more
+   The free plan gives about 60 pictures in any 24 hours, so with only Cloudflare a run that needs more
    than 40 pictures (--need) is told it may run out.
 
 Exit 0 and prints "ready: own" or "ready: cloudflare"; exit 1 and prints why when no engine can make pictures.
@@ -74,7 +74,7 @@ for n, acc, cft in accounts:
         why.append(f"Cloudflare account {n} answered without a picture")
     except urllib.error.HTTPError as e:
         d = e.read().decode(errors="replace")
-        why.append(f"Cloudflare account {n}: daily allowance used up (resets 00:00 UTC)"
+        why.append(f"Cloudflare account {n}: daily allowance used up (it comes back bit by bit, 24 hours after each picture: try again in 2-3 hours)"
                    if e.code == 429 or "neurons" in d.lower() else f"Cloudflare account {n} answered {e.code}")
     except (urllib.error.URLError, OSError, ValueError) as e:
         why.append(f"Cloudflare account {n} not reachable: {e}")
