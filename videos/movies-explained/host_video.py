@@ -3,9 +3,10 @@
     python3 videos/movies-explained/host_video.py WORK      # writes WORK/final.mp4 (about 45 s to run)
 
 WORK holds script_ta.txt (one line per section), voice_ta/sec_NN.wav, pics/NAME.png (16:9 pictures, and host poses on
-magenta; the poses are in the private dataset Rggroups/manoj-explains-work, intro-doom/pics/h_*.png) and spec.json:
+magenta or with a transparent background; the poses are in the private dataset Rggroups/manoj-explains-work, intro-doom/pics/h_*.png) and spec.json:
   sections: one per line: [[[start 0-1, picture, title], ...], [[start 0-1, pose], ...], "rimshot"/"wahwah"/null, mood]
-  colors: {title: outline colour BBGGRR}; join: caption words kept together; cy: {picture: crop height 0-1};
+  colors: {title: outline colour BBGGRR}; join: caption words kept together, or [spoken, shown]; cy: {picture: crop height 0-1};
+  host_h: the host's height in pixels (830);
   bg: [[B,G,R] centre, [B,G,R] edge]. Give every video its own colours, pictures and story: YouTube does not pay for
   videos that look made from one template (videos/MONETIZE.md).
 """
@@ -30,9 +31,10 @@ def pics():
             c=fit(n,BW,BH,SPEC.get('cy',{}).get(n,.4))
             out[n]=cv2.cvtColor(np.array(c),cv2.COLOR_RGB2BGR)
     return out
-def host(n,h=830):
-    im=cv2.imread(f'pics/{n}.png').astype(np.float32);b,g,r=cv2.split(im);m=np.minimum(r,b)-g
-    a=1-np.clip((m-18)/55,0,1);ex=np.clip(m,0,None);im=np.dstack([b-ex,g,r-ex])
+def host(n,h=SPEC.get('host_h',830)):
+    im=cv2.imread(f'pics/{n}.png',-1).astype(np.float32)
+    if im.shape[2]==4: a=im[...,3]/255;im=im[...,:3]*a[...,None]
+    else: b,g,r=cv2.split(im);m=np.minimum(r,b)-g;a=1-np.clip((m-18)/55,0,1);ex=np.clip(m,0,None);im=np.dstack([b-ex,g,r-ex])
     a=cv2.erode(a,np.ones((3,3)));n_,lab,st,_=cv2.connectedComponentsWithStats((a>.5).astype(np.uint8));k=1+np.argmax(st[1:,4]);keep=cv2.dilate((lab==k).astype(np.uint8),np.ones((5,5)));a=a*keep
     ys,xs=np.where(a>.4);cx=(xs.min()+xs.max())/2;y0,y1=ys.min(),ys.max();s=h/(y1-y0);C=np.float32([[s,0,450-cx*s],[0,s,h+40-y1*s]])
     return cv2.warpAffine(im,C,(900,h+50),flags=cv2.INTER_AREA),cv2.warpAffine(a.astype(np.float32),C,(900,h+50),flags=cv2.INTER_AREA)
@@ -72,7 +74,7 @@ def seg(a):
     wr.stdin.close();wr.wait()
 def captions(words,pc,total):
     lv.L=dict(lv.LAYOUT['vertical']);lv.subtitles('cap.ass','ta',[],[],[],total);L=[open('cap.ass',encoding='utf-8').read().rstrip('\n')];T=lv.ass_time
-    g=lv.chunks(lv.replace_phrases(words,[[x,x] for x in SPEC.get('join',[])]),'ta')
+    g=lv.chunks(lv.replace_phrases(words,[x if isinstance(x,list) else [x,x] for x in SPEC.get('join',[])]),'ta')
     for i,c in enumerate(g):
         nxt=g[i+1][0]['t0'] if i+1<len(g) else c[-1]['t1']+.3;end=nxt if nxt-c[-1]['t1']<.5 else c[-1]['t1']+.08
         for k,w in enumerate(c):

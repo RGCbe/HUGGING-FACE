@@ -38,3 +38,11 @@ About 1 viewer in 480 subscribes on Manoj Explains. At that rate 500 subscribers
 
 Working order from the owner (24 Dec 2026): "i just give u the idea you need to do other works yourself". The main
 session makes, checks and schedules these Shorts itself and reports afterwards.
+
+## Test: "நான் தான்..." on Tea Break (24 Dec 2026)
+
+The owner asked whether the Manoj Explains idea works on Tea Break. What we borrow is the telling (a character tells his
+own story, with jokes and changing faces), never the Marvel topics. First test: "நான் தான் புறா பைலட்" (LQRaOFyldCE,
+30 Dec 2026, 8 pm India time) against the ordinary Shorts of the same kind at the same hour: Great Stink parts 1-3
+(27-29 Dec) and Project Pigeon parts 1-3 (3-5 Jan). If it clearly wins, do it again with the next history story before
+changing the weekly run (that needs the owner's OK).
