@@ -1,0 +1,142 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "duration_ms": 4000,
+    "text": "[Intro]\n{short instrumental riff}",
+    "positive_styles": [
+     "Tamil film melody, emotional Christmas song about a father",
+     "slow 6/8 lilt, 76 BPM",
+     "solo male Tamil singer in a warm mid-low range, tender, close to tears, natural and human",
+     "acoustic guitar and soft piano",
+     "small bells, light and sparse",
+     "bansuri flute",
+     "warm strings that grow slowly",
+     "original memorable melody, long held notes at line ends",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   },
+   {
+    "duration_ms": 14000,
+    "text": "[Chorus]\nசிவப்புச் சட்டை இல்லையே\nவெள்ளைத் தாடியும் இல்லையே\nஎங்க வீட்டு சாண்டா நீ தான்\nஅப்பா எனக்குத் தெரியலையே",
+    "positive_styles": [
+     "Tamil film melody, emotional Christmas song about a father",
+     "slow 6/8 lilt, 76 BPM",
+     "solo male Tamil singer in a warm mid-low range, tender, close to tears, natural and human",
+     "acoustic guitar and soft piano",
+     "small bells, light and sparse",
+     "bansuri flute",
+     "warm strings that grow slowly",
+     "original memorable melody, long held notes at line ends",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front",
+     "gentle sung chorus"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   },
+   {
+    "duration_ms": 14000,
+    "text": "[Verse]\nதலையணைக்குக் கீழே பொம்மை\nதந்தது யாருன்னு கேட்டேனே\nசாண்டா தான்னு சொல்லிச் சிரிச்ச\nசட்டைக் கிழிசல் பாக்கலையே",
+    "positive_styles": [
+     "Tamil film melody, emotional Christmas song about a father",
+     "slow 6/8 lilt, 76 BPM",
+     "solo male Tamil singer in a warm mid-low range, tender, close to tears, natural and human",
+     "acoustic guitar and soft piano",
+     "small bells, light and sparse",
+     "bansuri flute",
+     "warm strings that grow slowly",
+     "original memorable melody, long held notes at line ends",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front",
+     "quieter storytelling verse, guitar only at first"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   },
+   {
+    "duration_ms": 14000,
+    "text": "[Verse]\nஇப்போ நானும் அப்பா ஆனேன்\nஎன் பிள்ளை தூங்கக் காத்திருந்தேன்\nபொம்மை வைக்கும் போது தானே\nஉன்னோட அன்பு புரிஞ்சதுப்பா",
+    "positive_styles": [
+     "Tamil film melody, emotional Christmas song about a father",
+     "slow 6/8 lilt, 76 BPM",
+     "solo male Tamil singer in a warm mid-low range, tender, close to tears, natural and human",
+     "acoustic guitar and soft piano",
+     "small bells, light and sparse",
+     "bansuri flute",
+     "warm strings that grow slowly",
+     "original memorable melody, long held notes at line ends",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front",
+     "same melody as the first verse, strings join, the feeling rises on the last line"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   },
+   {
+    "duration_ms": 16000,
+    "text": "[Chorus]\nசிவப்புச் சட்டை வேண்டாமே\nவெள்ளைத் தாடியும் வேண்டாமே\nஎங்க வீட்டு சாண்டா நீ தான்\nமெர்ரி கிறிஸ்மஸ் என் அப்பா",
+    "positive_styles": [
+     "Tamil film melody, emotional Christmas song about a father",
+     "slow 6/8 lilt, 76 BPM",
+     "solo male Tamil singer in a warm mid-low range, tender, close to tears, natural and human",
+     "acoustic guitar and soft piano",
+     "small bells, light and sparse",
+     "bansuri flute",
+     "warm strings that grow slowly",
+     "original memorable melody, long held notes at line ends",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front",
+     "same melody as the first chorus, full strings",
+     "last line slows down and ends softly on one held note"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   }
+  ]
+ }
+}

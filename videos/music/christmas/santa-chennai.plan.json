@@ -1,0 +1,142 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "duration_ms": 4000,
+    "text": "[Intro]\n{short instrumental riff}",
+    "positive_styles": [
+     "Tamil folk kuthu comedy Christmas song",
+     "120 BPM",
+     "solo male Tamil singer in a mid-low range, playing a tired funny Santa telling his own story, playful and full of character",
+     "parai, thavil and urumi percussion",
+     "sleigh bells on the beat",
+     "nadaswaram and brass riff",
+     "hand claps",
+     "original catchy melody",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   },
+   {
+    "duration_ms": 10500,
+    "text": "[Chorus]\nசாண்டா வந்தேன் சென்னைக்கு!\nசட்டை எல்லாம் வேர்த்திருச்சு!\nபனியில ஓடுற வண்டிக்கு\nபாலத்து மேல பஞ்சராச்சு!",
+    "positive_styles": [
+     "Tamil folk kuthu comedy Christmas song",
+     "120 BPM",
+     "solo male Tamil singer in a mid-low range, playing a tired funny Santa telling his own story, playful and full of character",
+     "parai, thavil and urumi percussion",
+     "sleigh bells on the beat",
+     "nadaswaram and brass riff",
+     "hand claps",
+     "original catchy melody",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front",
+     "sung catchy chorus"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   },
+   {
+    "duration_ms": 10500,
+    "text": "[Verse]\nமானு எல்லாம் மெட்ரோவுல\nமூட்டை மட்டும் ஆட்டோவுல!\nமீட்டர் போடச் சொன்னதுக்கு\nமேல அம்பது கேட்டாரு!",
+    "positive_styles": [
+     "Tamil folk kuthu comedy Christmas song",
+     "120 BPM",
+     "solo male Tamil singer in a mid-low range, playing a tired funny Santa telling his own story, playful and full of character",
+     "parai, thavil and urumi percussion",
+     "sleigh bells on the beat",
+     "nadaswaram and brass riff",
+     "hand claps",
+     "original catchy melody",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front",
+     "bouncy comic verse, lighter drums"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   },
+   {
+    "duration_ms": 10500,
+    "text": "[Verse]\nசிம்னி இல்லா வீட்டுக்குள்ள\nஜன்னல் வழியா பார்த்தேனே\nசாப்பிட்டியான்னு கேட்டாங்க\nசாண்டா நானே அழுதேனே!",
+    "positive_styles": [
+     "Tamil folk kuthu comedy Christmas song",
+     "120 BPM",
+     "solo male Tamil singer in a mid-low range, playing a tired funny Santa telling his own story, playful and full of character",
+     "parai, thavil and urumi percussion",
+     "sleigh bells on the beat",
+     "nadaswaram and brass riff",
+     "hand claps",
+     "original catchy melody",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front",
+     "same melody as the first verse but softer and warmer, drums drop out, flute, heartfelt"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   },
+   {
+    "duration_ms": 12500,
+    "text": "[Chorus]\nசாண்டா வந்தேன் சென்னைக்கு!\nசாப்பாடு போட்டு அனுப்புச்சு!\nகிப்ட்டு குடுக்க வந்தவனுக்கு\nகிப்ட்டு இங்க கிடைச்சாச்சு!",
+    "positive_styles": [
+     "Tamil folk kuthu comedy Christmas song",
+     "120 BPM",
+     "solo male Tamil singer in a mid-low range, playing a tired funny Santa telling his own story, playful and full of character",
+     "parai, thavil and urumi percussion",
+     "sleigh bells on the beat",
+     "nadaswaram and brass riff",
+     "hand claps",
+     "original catchy melody",
+     "very clear crisp Tamil diction, every word easy to follow, dry vocal loud and in front",
+     "drums come back, biggest and happiest, same melody as the first chorus",
+     "one final hit ending"
+    ],
+    "negative_styles": [
+     "falsetto",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent",
+     "spoken narration",
+     "robotic singing",
+     "advert jingle"
+    ]
+   }
+  ]
+ }
+}

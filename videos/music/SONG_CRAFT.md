@@ -139,3 +139,7 @@ same count (Bharathidasan France's lessons). `metre.py` counts this.
   shapes of 13 or 14. The same maker, asked the same way, then sang every line so that the listening check heard it.
 - One story in the whole song, the same word position for the joke in every line ("... வந்தா ...", "... கேட்டா ..."), one
   word with two meanings (கேட்டா: asked / heard), and a last chorus that turns the first one over.
+- Even beats are not enough: the owner rejected "டீ வந்தாச்சு" too ("you still don't know how to write a song"). Both tea
+  songs were lists of jokes. Before the first line, settle who is singing, to whom, and what they feel; then one story
+  that moves and turns (`christmas/`: a grown son who sees that his father was the Santa; a Santa who arrives in Chennai
+  to give and is given a meal), with things you can see (the tear in the shirt), and a last chorus that changes the first.
