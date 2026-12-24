@@ -1,0 +1,86 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "duration_ms": 4000,
+    "text": "[Intro]\n{whistle, drum fill, nadaswaram riff}",
+    "positive_styles": [
+     "Tamil folk kuthu dance song",
+     "132 BPM",
+     "parai, thavil and urumi percussion",
+     "nadaswaram riff",
+     "punchy brass stabs",
+     "hand claps and whistles",
+     "funny, playful, celebratory",
+     "solo male Tamil lead singer, very clear crisp Tamil diction, vocals loud and in front",
+     "original catchy melody",
+     "deep modern bass",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "spoken narration",
+     "mumbling",
+     "slow ballad",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 11000,
+    "text": "[Chorus]\nடீ டீ டீ! ஒரு டீ சொல்லு!\nடென்ஷன் எல்லாம் தள்ளி நில்லு!\nடீ டீ டீ! ஒரு டீ சொல்லு!\nமொத்த டீமும் கியூல நில்லு!",
+    "positive_styles": [
+     "Tamil folk kuthu dance song",
+     "132 BPM",
+     "parai, thavil and urumi percussion",
+     "nadaswaram riff",
+     "punchy brass stabs",
+     "hand claps and whistles",
+     "funny, playful, celebratory",
+     "solo male Tamil lead singer, very clear crisp Tamil diction, vocals loud and in front",
+     "original catchy melody",
+     "deep modern bass",
+     "great production quality",
+     "sung hook, crowd shouts hey after the last line"
+    ],
+    "negative_styles": [
+     "spoken narration",
+     "mumbling",
+     "slow ballad",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 14000,
+    "text": "[Verse]\nகாலையில மீட்டிங், மாலையில மீட்டிங்\nமீட்டிங் எதுக்கு? அடுத்த மீட்டிங்!\nமேனேஜர் கேட்டாரு, வேலை முடிஞ்சுதா?\nநான் கேட்டேன் சார், டீ வந்துச்சா?",
+    "positive_styles": [
+     "comic bouncy sung verse",
+     "lighter drums so every word is clear",
+     "solo male Tamil singer",
+     "kuthu groove continues"
+    ],
+    "negative_styles": [
+     "spoken narration",
+     "mumbling",
+     "slow ballad",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 12000,
+    "text": "[Final Chorus]\nடீ டீ டீ! ஒரு டீ சொல்லு!\nசம்பளம் லேட்டா? இன்னொரு டீ சொல்லு!\nடீ டீ டீ!\n{one big final hit}",
+    "positive_styles": [
+     "biggest energy",
+     "full kuthu band",
+     "sung hook",
+     "final hit ending"
+    ],
+    "negative_styles": [
+     "spoken narration",
+     "mumbling",
+     "slow ballad",
+     "English accent"
+    ]
+   }
+  ]
+ }
+}

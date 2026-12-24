@@ -116,3 +116,13 @@ their privacy terms with him first), or a singing model trained on 10-30 minutes
   it down (12 punch-ins: his vocal fell to 17%).
 - The AI singer is now the limit: re-singing adds a few points per line; a line it cannot pronounce (பந்து பறக்குது
   வானத்துல, 5-10%) is better rewritten in easier words than re-sung again.
+
+## Eleven Music, for when the music Space is paused (24 Dec 2026)
+
+`eleven_song.py` with `music_v2_5` made "டீ டீ டீ" (`tea-tea-tea/plan.json`, 41 s, about 600 credits a take, at most 2
+calls at once). Its AI singer was the clearest so far: nearly every line heard on the separated vocal (large-v3).
+The first take was the best of four; always hear them all.
+
+His voice: ElevenLabs' voice changer on the separated vocal kept 67% of the words but lost the tune (29% of the notes
+within a semitone, a rough measure). Putting the guide's pitch on that voice with WORLD (pyworld: his timbre, the
+song's notes) brought it to 78%. Whether it sounds like him, and like singing, is for the owner's ears.
