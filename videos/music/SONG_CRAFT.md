@@ -143,3 +143,10 @@ same count (Bharathidasan France's lessons). `metre.py` counts this.
   songs were lists of jokes. Before the first line, settle who is singing, to whom, and what they feel; then one story
   that moves and turns (`christmas/`: a grown son who sees that his father was the Santa; a Santa who arrives in Chennai
   to give and is given a meal), with things you can see (the tear in the shirt), and a last chorus that changes the first.
+- "A song must not sound like AI wrote it" (the owner, 24 Dec 2026). What gave it away in the first Christmas pair, and
+  was cut: lines that explain the feeling ("I understood your love"), a tidy moral at the end, a last chorus that mirrors
+  the first word for word. Instead: one small real thing carries the story (a Burma Bazaar price sticker left on
+  "Santa's" toy car; the grown son now peels one off and hears his father's cough), people talk as they talk (a
+  watchman asking Santa for the OTP), and the song stops before anyone explains it.
+- `music_v2_5` sang both so that a second listener (ElevenLabs Scribe) wrote down nearly every line right. Words ending
+  in a vowel followed by a vowel ("அப்பா ஆனேன்") melted together: avoid them.
