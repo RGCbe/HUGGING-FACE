@@ -1,0 +1,56 @@
+[
+ {
+  "name": "p01_s3",
+  "prompt": "no humans, scenery, close-up of a small roadside tea stall closed for the day, grey metal rolling shutter pulled all the way down, a big padlock on the shutter, small steel cups stacked upside down on a wooden counter, a cold clay stove, street, soft morning light",
+  "seed": 3,
+  "w": 1216,
+  "h": 832,
+  "negative": "people, 1boy, 1girl, crowd, portal, vortex, door in wall, sign, text, signboard, night, lantern",
+  "before": [
+   {
+    "text": "The next morning."
+   }
+  ],
+  "after": [
+   {
+    "text": "For the first time, the tea stall did not open."
+   }
+  ]
+ },
+ {
+  "name": "p01_s13",
+  "prompt": "no humans, scenery, close-up of a small roadside tea stall closed for the day, grey metal rolling shutter pulled all the way down, a big padlock on the shutter, small steel cups stacked upside down on a wooden counter, a cold clay stove, street, soft morning light",
+  "seed": 13,
+  "w": 1216,
+  "h": 832,
+  "negative": "people, 1boy, 1girl, crowd, portal, vortex, door in wall, sign, text, signboard, night, lantern",
+  "before": [
+   {
+    "text": "The next morning."
+   }
+  ],
+  "after": [
+   {
+    "text": "For the first time, the tea stall did not open."
+   }
+  ]
+ },
+ {
+  "name": "p01_s31",
+  "prompt": "no humans, scenery, close-up of a small roadside tea stall closed for the day, grey metal rolling shutter pulled all the way down, a big padlock on the shutter, small steel cups stacked upside down on a wooden counter, a cold clay stove, street, soft morning light",
+  "seed": 31,
+  "w": 1216,
+  "h": 832,
+  "negative": "people, 1boy, 1girl, crowd, portal, vortex, door in wall, sign, text, signboard, night, lantern",
+  "before": [
+   {
+    "text": "The next morning."
+   }
+  ],
+  "after": [
+   {
+    "text": "For the first time, the tea stall did not open."
+   }
+  ]
+ }
+]

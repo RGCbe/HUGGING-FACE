@@ -1,0 +1,147 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "duration_ms": 3500,
+    "text": "[Intro]\n{spoon on glass, parai groove starts}",
+    "positive_styles": [
+     "raw live Chennai gaana recorded in one take in a small room",
+     "110 BPM, loose human swing",
+     "one real male street singer in a mid-low range, half teasing and half tired, acting an apartment night watchman questioning Santa at the gate",
+     "only parai, dholak, a tea-glass tapped with a spoon, and hand claps",
+     "a simple harmonium line",
+     "rough, warm, funny, slightly imperfect, audible breaths",
+     "original catchy melody",
+     "clear Chennai Tamil diction, dry vocal loud and in front"
+    ],
+    "negative_styles": [
+     "polished pop production",
+     "synthesizers",
+     "EDM",
+     "auto-tune",
+     "robotic singing",
+     "advert jingle",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 11500,
+    "text": "[Chorus]\nஓ டி பி சொல்லு சாண்டா!\nஓ டி பி சொல்லு சாண்டா!\nகேட்டத் திறக்க முடியாது\nஓ டி பி இல்லாம சாண்டா!",
+    "positive_styles": [
+     "raw live Chennai gaana recorded in one take in a small room",
+     "110 BPM, loose human swing",
+     "one real male street singer in a mid-low range, half teasing and half tired, acting an apartment night watchman questioning Santa at the gate",
+     "only parai, dholak, a tea-glass tapped with a spoon, and hand claps",
+     "a simple harmonium line",
+     "rough, warm, funny, slightly imperfect, audible breaths",
+     "original catchy melody",
+     "clear Chennai Tamil diction, dry vocal loud and in front",
+     "sung teasing hook"
+    ],
+    "negative_styles": [
+     "polished pop production",
+     "synthesizers",
+     "EDM",
+     "auto-tune",
+     "robotic singing",
+     "advert jingle",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 11500,
+    "text": "[Verse]\nபேரு என்ன? சாண்டா கிளாஸ்!\nஎந்த பிளாட்டு? எல்லா பிளாட்டும்!\nஎதுக்கு வந்த? கிப்ட்டு குடுக்க!\nடெலிவரின்னா லிப்ட்டு பின்னால!",
+    "positive_styles": [
+     "raw live Chennai gaana recorded in one take in a small room",
+     "110 BPM, loose human swing",
+     "one real male street singer in a mid-low range, half teasing and half tired, acting an apartment night watchman questioning Santa at the gate",
+     "only parai, dholak, a tea-glass tapped with a spoon, and hand claps",
+     "a simple harmonium line",
+     "rough, warm, funny, slightly imperfect, audible breaths",
+     "original catchy melody",
+     "clear Chennai Tamil diction, dry vocal loud and in front",
+     "quick questions and tired answers, sung"
+    ],
+    "negative_styles": [
+     "polished pop production",
+     "synthesizers",
+     "EDM",
+     "auto-tune",
+     "robotic singing",
+     "advert jingle",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 11500,
+    "text": "[Verse]\nமணி ரெண்டாச்சு, குளிருதுப்பா\nசேரப் போட்டு உக்காரு\nஎன் பொண்ணு ஒண்ணு கேட்டுச்சு\nசைக்கிள் இருக்கா மூட்டையில?",
+    "positive_styles": [
+     "raw live Chennai gaana recorded in one take in a small room",
+     "110 BPM, loose human swing",
+     "one real male street singer in a mid-low range, half teasing and half tired, acting an apartment night watchman questioning Santa at the gate",
+     "only parai, dholak, a tea-glass tapped with a spoon, and hand claps",
+     "a simple harmonium line",
+     "rough, warm, funny, slightly imperfect, audible breaths",
+     "original catchy melody",
+     "clear Chennai Tamil diction, dry vocal loud and in front",
+     "the drums thin out, quieter and gentler, a little shy on the last two lines"
+    ],
+    "negative_styles": [
+     "polished pop production",
+     "synthesizers",
+     "EDM",
+     "auto-tune",
+     "robotic singing",
+     "advert jingle",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 13000,
+    "text": "[Chorus]\nஓ டி பி வேண்டாம் சாண்டா!\nஉள்ள போயிட்டு வா சாண்டா!\nசத்தம் போடாம போயிட்டு வா\nசைக்கிள மறந்துறாத சாண்டா!",
+    "positive_styles": [
+     "raw live Chennai gaana recorded in one take in a small room",
+     "110 BPM, loose human swing",
+     "one real male street singer in a mid-low range, half teasing and half tired, acting an apartment night watchman questioning Santa at the gate",
+     "only parai, dholak, a tea-glass tapped with a spoon, and hand claps",
+     "a simple harmonium line",
+     "rough, warm, funny, slightly imperfect, audible breaths",
+     "original catchy melody",
+     "clear Chennai Tamil diction, dry vocal loud and in front",
+     "drums back, easy and friendly",
+     "ends suddenly with one laugh-like drum hit"
+    ],
+    "negative_styles": [
+     "polished pop production",
+     "synthesizers",
+     "EDM",
+     "auto-tune",
+     "robotic singing",
+     "advert jingle",
+     "backing vocals",
+     "crowd vocals",
+     "heavy reverb on vocals",
+     "mumbling",
+     "English accent"
+    ]
+   }
+  ]
+ }
+}

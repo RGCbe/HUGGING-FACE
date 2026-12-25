@@ -1,0 +1,265 @@
+[
+ {
+  "id": "p01",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "No shutter and no padlock. It is an empty, open-fronted stall: a kettle on a cold stove, steel pots and cups, no steam, no fire, nobody. It reads as 'nobody came to work' more than 'shut', so 'did not open' leans on the narration.",
+   "Verdict: the beat CARRIES. 'The next morning.' plus the empty, cold stall plus 'For the first time, the tea stall did not open.', then the queue and 'CLOSED?!' in p02, tell the story in that order. No text, logos or people. Of the round-3 takes, s31 is the clearest stall (s3 shows a bit of shutter, but its big drum confuses; s13 has a red-label stove)."
+  ],
+  "fix": "Accept and send to the owner. Optional polish only: a closed shutter painted in code over the right half (the street side) would make 'shut' literal. It is not needed for the story.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p02",
+  "ok": true,
+  "problems": [],
+  "notes": "Four hunters in a line, sweatdrops, and the leftmost holds the steel cup. The right bubble sits on the woman's hair, not her face. Both tails point at the right people."
+ },
+ {
+  "id": "p03",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Accepted by the maker: Arjun wears dark charcoal clothes, not the white kurta (he keeps the red sash). A careful reader may notice, because p05 shows him in white two panels later. It reads as work clothes and does not break the story.",
+   "Arjun looks about 25-30 here and is drawn more realistically than in p05/p07.",
+   "No pot is on the fire (the brazier holds only burning wood). Three or four pots stand around the courtyard, so 'Two pots' still works.",
+   "Fixed: Paati is present, old, wrinkled, with a grey bun and a white sari to her feet. Morning courtyard. The tail now points at Paati."
+  ],
+  "fix": "Accept for this episode (s23 is the best of the three takes: s11 adds an extra young woman, s41 ages Arjun to about 40). If the owner wants it closer: seed 23 with 'young man, 18 years old, youthful face, white kurta' added and negative 'black clothes, grey clothes, beard, old man'.",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p04",
+  "ok": true,
+  "problems": [],
+  "notes": "round 3, 2 Dec 2026: the 100 px left crop removed the ghost face; nothing important was lost. The finger into her chin is accepted. The tail end (0.39, 0.2) now falls inside the bubble, so no tail shows. She is the only person in the panel, so that is harmless.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p05",
+  "ok": true,
+  "problems": [],
+  "notes": "round 2, 2 Dec 2026: the tail now ends in his hair. The art is unchanged and on model.",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p06",
+  "ok": true,
+  "problems": [],
+  "notes": "round 3, 2 Dec 2026: the tail end moved to (0.45, 0.14) and is now hidden inside the bubble; nothing points at her eye. The oversized pod is accepted.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p07",
+  "ok": true,
+  "problems": [],
+  "notes": "Arjun is on model: hand at chin (looked at close up), steaming steel pot, red bracelet. The thought bubble is clear of his face."
+ },
+ {
+  "id": "p08",
+  "ok": true,
+  "problems": [],
+  "notes": "Arjun panicking, white foam spilling over, red sash, bracelet and black pants. Both hands are on the pot handles. 'BLUB BLUB BLUB' sits in empty space."
+ },
+ {
+  "id": "p09",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Viktor holds the whole tray of cups out like a waiter. He does not drink from one cup with the tray beside him.",
+   "No hiccup or puffed cheeks. The tray floats above his gloved hand, which shows about 4 digits.",
+   "Brown leather leggings; his sheet has black."
+  ],
+  "fix": "Optional redraw, seed 11: 'sitting on a small wooden stool, drinking from a small steel cup held in one hand, hiccup, cheeks puffed, sweatdrop, a tray of empty steel cups on a table beside him, black pants'. Lettering is fine."
+ },
+ {
+  "id": "p10",
+  "ok": true,
+  "problems": [],
+  "notes": "Viktor shocked, hair standing up, static bolts, on model. 'bzzt' is on his arm, clear of his face."
+ },
+ {
+  "id": "p11",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "A second braid tail hangs at her right hip. The front braid ends at her chest with a tie, so she has two braids.",
+   "She does not cover her mouth with her hand (she is laughing with her mouth open).",
+   "Lettering: the bubble covers the top of the staff head."
+  ],
+  "fix": "Optional redraw, seed 11: add 'single braid, hand over mouth'. Lettering: move the bubble to the empty upper left (x 0.22, y 0.1, tail 'to' (0.38, 0.2)) so the staff head shows."
+ },
+ {
+  "id": "p12",
+  "ok": true,
+  "problems": [],
+  "notes": "round 2, 2 Dec 2026: the 190 px crop removed the bare legs; the frame now ends at the kurta and red sash. The tail ends in his hair. The cuffs are still dark with a gold edge (small, accepted).",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p13",
+  "ok": true,
+  "problems": [],
+  "notes": "round 2, 2 Dec 2026: upper-body profile, kind closed-eye smile, deep wrinkles, grey bun, white robe, daytime window. No legs, no lanterns, no clones. The tail tip ends at her ear.",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p14",
+  "ok": false,
+  "severity": "major",
+  "problems": [
+   "NEW, lettering: the slice_09/slice_10 join (strip y 11520) runs through the FIRST LINE of the bubble. 'DON'T PUSH INTO THE POT,' is cut through its letters, with the bottom half in slice_10. Text split across two upload images is the same fault fixed in p29 last round. Cause: the p04 crop made p04 87 px taller in the strip (924 px wide scales to 887 high), which pushed p14 down onto the join.",
+   "Art fixed: the 90 px left crop removed the ghost face. The ear tap and the tail to her hair are fine. The finger into her chin is accepted."
+  ],
+  "fix": "Add gap=60 to p14 in make_episode.py and re-letter. I simulated every gap from 0 to 200 px: only about 60 clears all 20 joins (40 and below still cut this line; 80 and above put the 'That night. Red Lotus Tower.' box or p19's bubble on a join). Margins at 60 are tight: 8 px at join 17/18 and 12 px at join 9/10. So re-check the joins after re-lettering, ideally with an automatic check. Sturdier, and it ends this class of fault: make letter.py cut each slice at the last row at or before top+1280 that has no lettering on it (WEBTOON accepts slices shorter than 1280).",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p15",
+  "ok": true,
+  "problems": [],
+  "notes": "round 3, 2 Dec 2026: two thought dots now show between the bubble and his head. The art is accepted.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p16",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "The pouring vessel is a clear glass bubble-shaped jug, not a steel pot.",
+   "Both hands are light peach. Arjun is dark-skinned (compare p05, p12, p20). The red string bracelet does mark them as his.",
+   "Fixed: a small steel cup on a wooden table, a thin stream of tea, five fingers on the cup hand. The tail now points at the pouring hand."
+  ],
+  "fix": "Accept. If redrawn: seed 23 with 'brown skin, dark-skinned hands, steel teapot with a spout' and negative 'glass, glass jug, pale skin, light skin'.",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p17",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "The blue glow is a wisp rising from the mug and his mouth, not a soft glow from his chest. The beat is weak but readable."
+  ],
+  "fix": "Accept, or redraw with seed 11 and 'soft blue glow on his chest, blue aura rising from his body'. 'fwoosh...' placement is fine."
+ },
+ {
+  "id": "p18",
+  "ok": true,
+  "problems": [],
+  "notes": "round 3, 2 Dec 2026: PASS. A soft blue orb with a white core and rising specks sits between his cupped palms, with a smooth falloff and no banding. The blue wash on the breastplate ties it to the chest gem. The hands are untouched, whole, with five fingers. It reads clearly as his own blue power at strip size, and the acting (looking down, moved, closed mouth) fits 'It's mine'. Your move of the centre to (340, 800) was right. The tail now ends in his hair.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p19",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "Her hair reads grey-lavender, not blue-black, and her skin is lighter than meera_face.jpg (unchanged art).",
+   "The staff head looks like a gold spear blade, with no crystal (unchanged art).",
+   "Fixed: the tail now ends in her hair."
+  ],
+  "fix": "Accept for this episode. Optional redraw, seed 11: 'blue-black hair, dark skin, staff with a blue crystal', ref meera_face.jpg at 0.55.",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p20",
+  "ok": true,
+  "problems": [],
+  "notes": "round 2, 2 Dec 2026: the tail now ends in his hair. The art is unchanged and on model.",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p21",
+  "ok": true,
+  "problems": [],
+  "notes": "round 3, 2 Dec 2026: the 105 px left crop removed the clone; her thumb is still whole. The tail now ends on her hair above the ear.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p22",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "The centre banner crest is still a swoosh or bird in a circle that looks a little like a logo (about 60 px in the strip). Accepted in round 2.",
+   "Fixed: 'FINALLY!!' with its tail running off the right edge puts the waiting crowd just off panel. 'Sorry for the wait!' now has someone to answer it."
+  ],
+  "fix": "Accept. Optional: paint the centre crest to plain cloth with a small masked patch.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p23",
+  "ok": true,
+  "problems": [],
+  "notes": "round 3, 2 Dec 2026: 'Ten rupees a glass.' now sits on his breastplate, clear of the beard, with its tail off panel to the right (Arjun). 'Same price?' ends in his hair.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p24",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "The two front women (ash-blonde and pink) share the same face, and the two blue-haired hunters at the back look like twins.",
+   "The cups themselves do not glow: each PERSON has a coloured aura flame behind them (green, red, cyan, purple). The narration says 'Every glass glowed a different colour. Their own.', but the colours come out of the people, which still makes the point.",
+   "A gloved forearm comes out from under the ash-blonde woman's breastplate (small, in shadow).",
+   "Fixed: armoured hunters (plate and leather, swords on their backs), no helmets, faces visible, laughing, each holding a steel mug, in a daytime market. No uniforms, masks, neon, signs or creatures. s29 is the best of s5, s17 and s29."
+  ],
+  "fix": "Accept and send to the owner. Optional, one-word lettering change to match the art exactly: 'Every glass lit a different colour in them. Their own.', or leave as is.",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "id": "p25",
+  "ok": true,
+  "problems": [],
+  "notes": "round 2, 2 Dec 2026: low angle, red lights at the top, night, ominous. The flame sign and logo are gone. A small long-haired silhouette walks toward the tower (reads as the Boss arriving, from behind: fine).",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p26",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "No wooden box can be seen: her hands are hidden in front of her.",
+   "Her hair is a high top bun (ep04 p19 and the BOSS tags say a low bun). The room looks like a wooden cabin, not a tower office.",
+   "Good: only the back of her head is shown, so her face stays hidden. Red blazer and red earrings match."
+  ],
+  "fix": "Optional redraw, seed 11: 'seen from behind, over the shoulder, a small old wooden box open on the desk in front of her, her hands lifting the lid, low bun, dark office in a skyscraper at night, city lights through the window, red light'. Check that the face stays hidden."
+ },
+ {
+  "id": "p27",
+  "ok": true,
+  "problems": [],
+  "notes": "round 2, 2 Dec 2026: reads at once as an old sepia photograph (white border, worn corner mounts, slight tilt, drop shadow) lying on a dark surface in red light, and matches the narration 'An old photograph.'. Inside, a woman of about 35-40 with a bun holds a steel kettle beside a little girl holding a steaming cup at a roadside tea stall. Her wrap robe and bun match how Paati is drawn (ref/paati.jpg), so the young Kettle Queen reads, and the girl sets up 'Teacher'. Optional polish, not needed: a red-nailed fingertip at one edge would tie the photo to the Boss in p26.",
+  "checked": "round 2, 2 Dec 2026"
+ },
+ {
+  "id": "p28",
+  "ok": false,
+  "severity": "minor",
+  "problems": [
+   "A big red lotus floats over her eyes and most of her mouth, so the 'cold small smile' cannot be read.",
+   "Her hair hangs long and loose (p26 has a bun).",
+   "Good: her face stays hidden in shadow, and the red lips and lotus earring show. Both bubbles are clear of the lips."
+  ],
+  "fix": "Accept, or redraw with seed 11: 'extreme close-up of red lips with a cold small smile, lower face only, the face above the nose in deep shadow, red lotus earring, black hair in a low bun, red light'. No floating flower."
+ },
+ {
+  "id": "p29",
+  "ok": true,
+  "problems": [],
+  "notes": "round 3, 2 Dec 2026: gap=120 put the [WARNING] box wholly in slice_21; the slice_20/21 join now crosses art only (the eye orb). KRRRK at (0.84, 0.48) sits beside the eye, not on it, and is clear of every join. The art faults are accepted (star pupil, no tea stall below).",
+  "checked": "round 3, 2 Dec 2026"
+ },
+ {
+  "summary": "Checker 08 review of F-Rank Ep05 'The Second Recipe', started 28 Nov 2026 and finished 2 Dec 2026. Every one of the 29 panels (p01-p29) was looked at at full size, with close crops of hands, legs, props and crowds. All 21 lettered slices (slice_01-slice_21) were looked at. References compared: ref/arjun.jpg, arjun_face.jpg, viktor.jpg, meera.jpg, meera_face.jpg, ep03/out/img/p29.png (Paati), and ep04 contact sheets p01-p31. characters.json holds only Arjun/Viktor prompts, so Meera, Paati and the Boss were judged against the sheets and the series rules in the brief. RESULT: 4 pass (p02, p07, p08, p10). 10 MAJOR, must be redrawn before upload: p01 (no queue), p03 (Paati missing, Arjun's hair half grey), p04 (bare leg, two sticks, ghost faces), p13 and p14 (bare shins, the sari rule), p18 (white not blue power, angry not moved, malformed hands), p21 (bare knee, Paati clones, glasses), p22 (no shutter, stall or queue), p24 (faceless dark army, no glasses, not noon), p27 (not a photograph: a live young woman with her face shown). 15 MINOR, acceptable with faults or a lettering move: p05, p06, p09, p11, p12, p15, p16, p17, p19, p20, p23, p25, p26, p28, p29. Lettering-only fixes: p05, p20, p23; tail moves in p11, p12, p15, p16, p19. LETTERING: no text is cut off at any slice edge, and every narration and status box is whole. Faults: p03's tail points at Arjun for Paati's line (she is not drawn); p16's tail points into the pot, not at the speaker; p15's thought bubble rises about 20 px above the panel into the gutter, with one visible dot. Tail tips land on eyes or eyebrows in p04, p05, p12, p14, p19, p20 and p23: the 'to' y of 0.3 is eye level in square close-ups, so use about 0.16-0.22. ROOT CAUSES for the maker: (1) the ARJUN tag string contains 'solo' (and 'male focus'), which breaks every multi-person panel (p03, p22). (2) PAATI_REF is a night lantern alley with an old man in the background, which brought night lanterns and ghost old faces into p04, p06, p13, p14 and p21; crop it to Paati alone and add 'daytime'. (3) The PAATI string always adds the walking stick, which doubled it in the p04 close-up. (4) Paati sitting poses bare her legs (p13, p14); prefer upper-body framing. (5) draw.py sends an empty negative prompt to the Space; an optional per-panel 'negative' field (e.g. 'bare legs, knees, barefoot, glasses, extra people') would help with guidance 5, but that is a code change for the maker. After the redraws, re-letter and send only the changed panels and their slices back to the checker. Remakes can break other things (SKILL.md, 26 Nov). Nothing was fixed, redrawn, uploaded or committed by the checker.",
+  "round": 1
+ },
+ {
+  "round": 2,
+  "summary": "Checker 08, round 2 (2 Dec 2026). Looked at all 15 changed panels at full size (p01, p03, p04, p06, p12, p13, p14, p15, p16, p18, p21, p22, p24, p25, p27), with close crops of hands, chins, edges, signs and the photograph. Also looked at ref/paati.jpg, the takes in out/takes/ for p01, p03, p18, p22 and p24 (contact sheet, plus p18_s41 at full size), and slices 01-04 and 08-21 at full resolution. Slices 14, 20 and 21 were checked too, because the p12 crop moved everything below p12 up by 148 px. Every one of the 20 seams was zoomed. Unchanged panels keep their round-1 verdicts. RESULT for all 29 panels: 10 ok (p02, p05, p07, p08, p10, p12, p13, p20, p25, p27), 16 minor (p03, p04, p06, p09, p11, p14, p15, p16, p17, p19, p21, p22, p23, p26, p28, p29), 3 major (p01, p18, p24). FIXED since round 1: p03 (Paati present, tail on her), p04, p13, p14 and p21 (no bare legs, no lanterns, no double stick), p12 (crop), p15 (no wink), p16 (small cup, bracelet), p25 (no logo), p27 (now a real old photograph that reads as the young Kettle Queen with a little girl). The tails of p05, p12, p19, p20 and p23 are fixed. STILL MAJOR: p01 (no tea stall or shutter; the hunters face a portal door, which contradicts the narration), p18 (no blue glow; the acting and hands are fixed, so add the glow in code to seed 23 instead of redrawing), p24 (no hunters: schoolgirls in masks, glowing blob creatures with faces, neon signboards). NEW FAULT: the slice_20/21 seam cuts 'Gate Break in 7 days.' in half; add gap=120 to p29. SMALL LEFTOVERS: ghost or clone faces at the left edge of p04, p14 and p21 (crop or masked patch). Tail tips still on the eye in p06 and p18. Only one thought dot in p15. 'Ten rupees' still overlaps the beard in p23. A logo-like crest on the p22 banner. ACCEPTED ITEMS: p03's dark clothes are fine to keep. p22's empty street will be noticed by careful readers because the bubble says 'Sorry for the wait!'. A one-bubble off-panel crowd shout fixes it cheaply. After fixing p01, p18, p24 and the p29 gap, send those three panels and slices 01, 12-13 and 16-21 back for a check. Nothing was redrawn, uploaded or committed by the checker."
+ },
+ {
+  "round": 3,
+  "summary": "Checker 08, round 3, the final check (2 Dec 2026). Looked at p01, p18 and p24 at full size, with crops of the glow, hands, cups, faces and counter. Looked at p04, p14 and p21 after their left crops, both whole and at the left edge. Looked at the round-2 and round-3 takes for p01 (s3, s13, s31, s5, s17, s29) and p24 (s5, s17, s29), and at the code changes in finish_panels.py and make_episode.py. All 21 slices were viewed whole: 14 at full resolution, and 5-7, 12, 14 and 18-19 at 60%. All 20 joins were zoomed, and a pixel check comparing the strip with the bare panels was run on every join to catch lettering on a join. RESULT for all 29 panels: 17 ok, 11 minor (p01, p03, p09, p11, p16, p17, p19, p22, p24, p26, p28), 1 major (p14). VERDICTS on the three round-2 majors: p18 PASS (the code glow reads as his own blue power; hands and acting are right). p01 MINOR, acceptable: no shutter, but the empty, cold stall with the narration either side, then the queue in p02, carries the beat. p24 MINOR, acceptable: real armoured hunters with faces, laughing, with mugs and a colour each. Faults: two pairs of same faces, and the auras glow from the people, not the cups. MUST CHANGE BEFORE THE OWNER SEES IT: one thing only. p14's first bubble line 'DON'T PUSH INTO THE POT,' is cut across slice_09 and slice_10, because the p04 crop pushed p14 onto the join. Add gap=60 to p14 and re-letter (simulated: clears all 20 joins, with 8-12 px margins), then re-run the join check. Better, make letter.py choose cut rows free of lettering, because each layout change this episode has moved text onto a join (p29 in round 2, p14 now). Everything else from round 2 is fixed: the ghost and clone faces are gone (p04, p14, p21), the tails moved (p06, p18, p21), p15 shows two thought dots, p22 has 'FINALLY!!', p23 is clear of the beard, and the p29 warning box and KRRRK are off the join. Minor faults the owner can accept or ask about: p03 (Arjun in dark clothes, looks older), p09, p11, p16, p17, p19, p26, p28 (round-1 art faults), p22 (logo-like crest), p24 (same faces). Nothing was fixed, redrawn, uploaded or committed by the checker."
+ }
+]

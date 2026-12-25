@@ -1,0 +1,119 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "duration_ms": 17000,
+    "text": "[Chorus]\nசெவப்பு சட்ட இல்லயே\nவெள்ள தாடியும் இல்லயே\nஎங்க வீட்டு சாண்டா நீதான்\nஅப்பா எனக்கு தெரியலயே",
+    "positive_styles": [
+     "voice and one acoustic guitar only, home recording, no other instruments",
+     "a real male Tamil playback singer in his forties, warm slightly husky voice recorded close to the microphone, natural and unprocessed",
+     "sings the way people talk in Chennai, relaxed, words flow into each other",
+     "audible breath before each line",
+     "small slides between notes and light gamakam, vibrato only at the end of long notes",
+     "slightly behind the beat, voice gets softer and louder with the feeling, almost cracks on the word appa",
+     "original melody",
+     "intimate, tender, imperfect"
+    ],
+    "negative_styles": [
+     "auto-tune",
+     "pitch correction",
+     "robotic",
+     "over-enunciated",
+     "synthetic voice",
+     "polished pop vocal",
+     "choir",
+     "heavy reverb",
+     "constant vibrato",
+     "Hindi accent",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 16000,
+    "text": "[Verse]\nசாண்டா தந்த கார் பொம்ம\nபர்மா பஜார் ஸ்டிக்கரோட\nகேட்டா உடனே ஒரு இருமல்\nஅம்மா உள்ள சிரிச்சாளே",
+    "positive_styles": [
+     "voice and one acoustic guitar only, home recording, no other instruments",
+     "a real male Tamil playback singer in his forties, warm slightly husky voice recorded close to the microphone, natural and unprocessed",
+     "sings the way people talk in Chennai, relaxed, words flow into each other",
+     "audible breath before each line",
+     "small slides between notes and light gamakam, vibrato only at the end of long notes",
+     "slightly behind the beat, voice gets softer and louder with the feeling, almost cracks on the word appa",
+     "original melody",
+     "intimate, tender, imperfect",
+     "quieter, like telling a memory"
+    ],
+    "negative_styles": [
+     "auto-tune",
+     "pitch correction",
+     "robotic",
+     "over-enunciated",
+     "synthetic voice",
+     "polished pop vocal",
+     "choir",
+     "heavy reverb",
+     "constant vibrato",
+     "Hindi accent",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 17000,
+    "text": "[Verse]\nபையன் தூங்கி போனதும் நான்\nஸ்டிக்கர பிச்சு எடுத்தேனா\nகை அப்படியே நின்னுடுச்சு\nஉன் இருமல் கேட்டுச்சுப்பா",
+    "positive_styles": [
+     "voice and one acoustic guitar only, home recording, no other instruments",
+     "a real male Tamil playback singer in his forties, warm slightly husky voice recorded close to the microphone, natural and unprocessed",
+     "sings the way people talk in Chennai, relaxed, words flow into each other",
+     "audible breath before each line",
+     "small slides between notes and light gamakam, vibrato only at the end of long notes",
+     "slightly behind the beat, voice gets softer and louder with the feeling, almost cracks on the word appa",
+     "original melody",
+     "intimate, tender, imperfect",
+     "same melody as the first verse, even quieter, the guitar almost stops before the last line"
+    ],
+    "negative_styles": [
+     "auto-tune",
+     "pitch correction",
+     "robotic",
+     "over-enunciated",
+     "synthetic voice",
+     "polished pop vocal",
+     "choir",
+     "heavy reverb",
+     "constant vibrato",
+     "Hindi accent",
+     "English accent"
+    ]
+   },
+   {
+    "duration_ms": 19000,
+    "text": "[Chorus]\nசெவப்பு சட்ட இல்லயே\nவெள்ள தாடியும் இல்லயே\nஎங்க வீட்டு சாண்டா நீதான்\nஅப்பா ஒரு தடவ வாயேன்",
+    "positive_styles": [
+     "voice and one acoustic guitar only, home recording, no other instruments",
+     "a real male Tamil playback singer in his forties, warm slightly husky voice recorded close to the microphone, natural and unprocessed",
+     "sings the way people talk in Chennai, relaxed, words flow into each other",
+     "audible breath before each line",
+     "small slides between notes and light gamakam, vibrato only at the end of long notes",
+     "slightly behind the beat, voice gets softer and louder with the feeling, almost cracks on the word appa",
+     "original melody",
+     "intimate, tender, imperfect",
+     "same melody as the first chorus, voice a little broken",
+     "the last line slows down and the guitar rings out"
+    ],
+    "negative_styles": [
+     "auto-tune",
+     "pitch correction",
+     "robotic",
+     "over-enunciated",
+     "synthetic voice",
+     "polished pop vocal",
+     "choir",
+     "heavy reverb",
+     "constant vibrato",
+     "Hindi accent",
+     "English accent"
+    ]
+   }
+  ]
+ }
+}

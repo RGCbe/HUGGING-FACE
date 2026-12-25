@@ -1,0 +1,101 @@
+[
+ {
+  "name": "p01_s5",
+  "prompt": "close-up of a small tea stall, grey rolling shutter pulled down and padlocked, the armored legs and boots of a queue of hunters waiting in front of it, street, soft morning light",
+  "seed": 5,
+  "w": 1216,
+  "h": 832,
+  "negative": "portal, vortex, door in wall, sign, text, empty street",
+  "before": [
+   {
+    "text": "The next morning."
+   }
+  ],
+  "after": [
+   {
+    "text": "For the first time, the tea stall did not open."
+   }
+  ]
+ },
+ {
+  "name": "p01_s17",
+  "prompt": "close-up of a small tea stall, grey rolling shutter pulled down and padlocked, the armored legs and boots of a queue of hunters waiting in front of it, street, soft morning light",
+  "seed": 17,
+  "w": 1216,
+  "h": 832,
+  "negative": "portal, vortex, door in wall, sign, text, empty street",
+  "before": [
+   {
+    "text": "The next morning."
+   }
+  ],
+  "after": [
+   {
+    "text": "For the first time, the tea stall did not open."
+   }
+  ]
+ },
+ {
+  "name": "p01_s29",
+  "prompt": "close-up of a small tea stall, grey rolling shutter pulled down and padlocked, the armored legs and boots of a queue of hunters waiting in front of it, street, soft morning light",
+  "seed": 29,
+  "w": 1216,
+  "h": 832,
+  "negative": "portal, vortex, door in wall, sign, text, empty street",
+  "before": [
+   {
+    "text": "The next morning."
+   }
+  ],
+  "after": [
+   {
+    "text": "For the first time, the tea stall did not open."
+   }
+  ]
+ },
+ {
+  "name": "p24_s5",
+  "prompt": "many happy hunters in fantasy and leather armor without helmets, swords on their backs, laughing, each holding a small steel cup, each person with a soft aura of a different colour, red aura, blue aura, green aura, purple aura, in front of a small tea stall, crowd, noon",
+  "seed": 5,
+  "w": 1216,
+  "h": 832,
+  "negative": "school uniform, sailor collar, mask, neon, signboard, text, kanji, creature, monster, night, helmet",
+  "ref": "out/img/p02.png",
+  "ref_scale": 0.35,
+  "after": [
+   {
+    "text": "Every glass glowed a different colour. Their own."
+   }
+  ]
+ },
+ {
+  "name": "p24_s17",
+  "prompt": "many happy hunters in fantasy and leather armor without helmets, swords on their backs, laughing, each holding a small steel cup, each person with a soft aura of a different colour, red aura, blue aura, green aura, purple aura, in front of a small tea stall, crowd, noon",
+  "seed": 17,
+  "w": 1216,
+  "h": 832,
+  "negative": "school uniform, sailor collar, mask, neon, signboard, text, kanji, creature, monster, night, helmet",
+  "ref": "out/img/p02.png",
+  "ref_scale": 0.35,
+  "after": [
+   {
+    "text": "Every glass glowed a different colour. Their own."
+   }
+  ]
+ },
+ {
+  "name": "p24_s29",
+  "prompt": "many happy hunters in fantasy and leather armor without helmets, swords on their backs, laughing, each holding a small steel cup, each person with a soft aura of a different colour, red aura, blue aura, green aura, purple aura, in front of a small tea stall, crowd, noon",
+  "seed": 29,
+  "w": 1216,
+  "h": 832,
+  "negative": "school uniform, sailor collar, mask, neon, signboard, text, kanji, creature, monster, night, helmet",
+  "ref": "out/img/p02.png",
+  "ref_scale": 0.35,
+  "after": [
+   {
+    "text": "Every glass glowed a different colour. Their own."
+   }
+  ]
+ }
+]
