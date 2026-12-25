@@ -70,7 +70,7 @@ def words(p, path):
         f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n[V4+ Styles]\n"
         "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,"
         "StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-        + form.format("Line", 76, "&H00FFFFFF", 5, 2, 430) + form.format("Title", 104, "&H0066D9FF", 6, 8, 230)
+        + form.format("Line", 104, "&H00FFFFFF", 6, 2, 430) + form.format("Title", 150, "&H0066D9FF", 8, 8, 200)
         + "\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n" + "\n".join(ev) + "\n")
 
 
@@ -94,7 +94,7 @@ def main():
     words(p, ass)
     ff("-f", "concat", "-safe", "0", "-i", lst, "-i", p["song"], "-vf",
        f"ass={ass}:fontsdir={FONTS},fade=t=out:st={end - 1.2}:d=1.1", "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
-       "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-t", str(end),
+       "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-t", str(end),
        "-movflags", "+faststart", a.out)
     os.remove(lst)
 
